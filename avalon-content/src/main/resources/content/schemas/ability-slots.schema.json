@@ -43,9 +43,20 @@
     "abilities": {
       "type": "object",
       "additionalProperties": {
-        "type": "string",
-        "minLength": 1,
-        "pattern": "\\S"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "description"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "description": {
+            "$ref": "common.schema.json#/$defs/text"
+          }
+        }
       },
       "description": "特性说明，同一特性由各物种槽位引用"
     }

@@ -85,7 +85,7 @@ public class BattleViews {
 				actions.add(new BattleViewAction("DEFEND", "防御", "SELF", 0, 0, true));
 				for (var name : u.getSkills()) {
 					var skill = catalog.skill(name);
-					actions.add(new BattleViewAction(name, name, skill.target(), engine.manaCost(u, skill),
+					actions.add(new BattleViewAction(name, skill.name(), skill.target(), engine.manaCost(u, skill),
 							Math.max(0, u.getReady().getOrDefault(name, 0) - state.getRound()),
 							engine.available(u, skill, state.getRound())));
 				}

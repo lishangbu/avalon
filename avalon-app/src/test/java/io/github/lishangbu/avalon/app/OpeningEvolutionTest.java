@@ -82,7 +82,7 @@ class OpeningEvolutionTest extends SpringIntegrationTest {
 			int finalLevel) {
 		int firstLevel = source.equals("MOONLIGHT_MOTH") ? 15 : 12;
 		String name = "cat_" + UUID.randomUUID().toString().substring(0, 8);
-		registrations.register(name, "Opening-evolution-1234", "测试");
+		registrations.register(name, "Opening-evolution-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "MAGE");
 		transactions.run(() -> characters.grantExperience(owner, Math.toIntExact(growth.threshold(firstLevel))));

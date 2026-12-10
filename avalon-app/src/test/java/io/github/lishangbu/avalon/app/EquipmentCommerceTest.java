@@ -55,7 +55,7 @@ class EquipmentCommerceTest extends SpringIntegrationTest {
 
 	private long ready() {
 		String name = "trade_" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
-		registrations.register(name, "Commerce-test-1234", "测试");
+		registrations.register(name, "Commerce-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> {

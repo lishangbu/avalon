@@ -7,6 +7,7 @@ import io.github.lishangbu.avalon.content.battle.GrowthRules;
 import io.github.lishangbu.avalon.content.creature.model.EvolutionRoute;
 import io.github.lishangbu.avalon.content.creature.model.LearningBook;
 import io.github.lishangbu.avalon.content.creature.model.LearningDefinition;
+import io.github.lishangbu.avalon.content.creature.model.LearningSource;
 import io.github.lishangbu.avalon.content.item.ItemCatalog;
 import io.github.lishangbu.avalon.content.item.model.ItemCategory;
 import java.util.HashSet;
@@ -29,7 +30,8 @@ public class LearningCatalog {
 	private final Map<String, LearningBook> bySkill;
 
 	public LearningCatalog(ItemCatalog items, CreatureCatalog creatures, BattleCatalog battle) {
-		definition = ContentLoader.read("/content/creatures/learning.json", LearningDefinition.class);
+		definition = new LearningDefinition(
+				LearningPools.expand(ContentLoader.read("/content/creatures/learning.json", LearningSource.class)));
 		var books = items.ofCategory(ItemCategory.SKILL_BOOK)
 			.stream()
 			.map(i -> new LearningBook(i.id(), i.book().skill(), i.book().level()))
@@ -43,9 +45,17 @@ public class LearningCatalog {
 				throw new IllegalArgumentException("技能书配置无效：" + book.code());
 		}
 		definition.pools().forEach((species, pool) -> {
-			if (!creatures.contains(species) || pool.isEmpty() || pool.size() != new HashSet<>(pool).size()
-					|| !skills.containsAll(pool) || !pool.containsAll(creatures.pet(species).skills()))
-				throw new IllegalArgumentException("物种技能池无效：" + species);
+			if (!creatures.contains(species))
+				throw ContentChecks.invalid("/content/creatures/learning.json", species, "pools." + species, species,
+						"物种引用不存在");
+			for (String skill : pool)
+				if (!skills.contains(skill))
+					throw ContentChecks.invalid("/content/creatures/learning.json", species,
+							"pools." + species + ".additions", skill, "技能引用不存在或没有技能书");
+			if (pool.isEmpty() || pool.size() != new HashSet<>(pool).size()
+					|| !pool.containsAll(creatures.pet(species).skills()))
+				throw ContentChecks.invalid("/content/creatures/learning.json", species, "pools." + species, pool,
+						"学习池为空、重复或不包含初始技能");
 		});
 		// 每一步都必须保留源形态全部可学资格；保留个体技能不应生成池外技能。
 		var evolution = creatures.evolutionDefinition();

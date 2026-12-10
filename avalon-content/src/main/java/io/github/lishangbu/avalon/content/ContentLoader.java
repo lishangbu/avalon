@@ -77,7 +77,7 @@ public final class ContentLoader {
 			validate(resource, document);
 			// Schema已校验编辑器元数据，领域模型仅接收业务字段。
 			((ObjectNode) document).remove("$schema");
-			return MAPPER.treeToValue(document, type);
+			return MAPPER.treeToValue(ContentReferences.compile(document), type);
 		}
 		catch (Exception error) {
 			throw new IllegalStateException("内容解析失败：" + resource + "；" + error.getMessage(), error);
@@ -149,7 +149,7 @@ public final class ContentLoader {
 	public static <T> T convert(JsonNode document, Class<T> type) {
 		ObjectNode value = (ObjectNode) document.deepCopy();
 		value.remove("$schema");
-		return MAPPER.treeToValue(value, type);
+		return MAPPER.treeToValue(ContentReferences.compile(value), type);
 	}
 
 	public static Map<String, JsonNode> documents(String directory) {

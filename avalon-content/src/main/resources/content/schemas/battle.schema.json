@@ -204,6 +204,9 @@
                 "power"
               ]
             }
+          },
+          "name": {
+            "$ref": "common.schema.json#/$defs/text"
           }
         },
         "required": [
@@ -211,7 +214,8 @@
           "mana",
           "target",
           "description",
-          "effects"
+          "effects",
+          "name"
         ],
         "additionalProperties": false
       },

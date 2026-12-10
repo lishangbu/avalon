@@ -47,7 +47,7 @@ class CharacterCombatProfileTest extends SpringIntegrationTest {
 	@Test
 	void profileReflectsEquipmentAndLearnedSkillsWithoutRestoringResources() {
 		String name = "profile_" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
-		var tokens = registrations.register(name, "Profile-test-1234", "测试");
+		var tokens = registrations.register(name, "Profile-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		client.get()

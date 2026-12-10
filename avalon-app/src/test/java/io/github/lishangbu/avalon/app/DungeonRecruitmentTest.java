@@ -61,7 +61,7 @@ class DungeonRecruitmentTest extends SpringIntegrationTest {
 
 	private Player player(boolean eligible) {
 		String name = "recruit_" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
-		var tokens = registrations.register(name, "Dungeon-test-1234", "测试");
+		var tokens = registrations.register(name, "Dungeon-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		if (eligible)

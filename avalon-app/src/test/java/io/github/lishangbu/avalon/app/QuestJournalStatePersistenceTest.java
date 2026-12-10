@@ -34,7 +34,7 @@ class QuestJournalStatePersistenceTest extends SpringIntegrationTest {
 	@Test
 	void persistsTransitionsAndRollsBackFailureWithoutDuplicatingParticipation() {
 		String name = "qp" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
-		registration.register(name, "Quest-test-1234", "测试");
+		registration.register(name, "Quest-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		long[] id = new long[1];

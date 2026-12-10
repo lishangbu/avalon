@@ -50,7 +50,7 @@ class CraftingFlowTest extends SpringIntegrationTest {
 
 	private long ready(int fragments, int equipment, int gold) {
 		String name = "craft_" + UUID.randomUUID().toString().replace("-", "").substring(0, 10);
-		registrations.register(name, "Craft-test-12345", "测试");
+		registrations.register(name, "Craft-test-12345", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> {

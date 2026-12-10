@@ -38,14 +38,12 @@
             "minLength": 1
           },
           "closedByFact": {
-            "type": "string",
-            "minLength": 1
+            "$ref": "common.schema.json#/$defs/factReference"
           },
           "requires": {
             "type": "array",
             "items": {
-              "type": "string",
-              "minLength": 1
+              "$ref": "common.schema.json#/$defs/factReference"
             },
             "uniqueItems": true
           }
@@ -82,12 +80,12 @@
           "requires": {
             "type": "array",
             "items": {
-              "$ref": "common.schema.json#/$defs/text"
+              "$ref": "common.schema.json#/$defs/factReference"
             },
             "uniqueItems": true
           },
           "closedByFact": {
-            "$ref": "common.schema.json#/$defs/text"
+            "$ref": "common.schema.json#/$defs/factReference"
           },
           "npcId": {
             "$ref": "common.schema.json#/$defs/text"

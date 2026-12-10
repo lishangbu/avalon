@@ -48,7 +48,7 @@ class QuestOpeningRuntimeTest extends QuestRuntimeTestSupport {
 	void rewrittenOpeningRegistersPartnerAndActualThreePieceLoadout(String profession) {
 		doReturn(Instant.now().plusSeconds(60)).when(clock).now();
 		String name = "op" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
-		registration.register(name, "Quest-test-1234", "测试");
+		registration.register(name, "Quest-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, profession);
 		characters.move(owner, "STONE_PATH", queries.find(owner).revision());

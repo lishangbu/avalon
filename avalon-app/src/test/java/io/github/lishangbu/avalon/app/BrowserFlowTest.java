@@ -44,7 +44,7 @@ class BrowserFlowTest extends SpringIntegrationTest {
 	}
 
 	private Map<String, String> credentials() {
-		return Map.of("username", "u_" + unique(), "password", "Test-password-123", "device", "集成测试");
+		return Map.of("username", "u_" + unique(), "password", "Test-password-123", "device", "晨露浏览器");
 	}
 
 	private Map<String, String> register(Map<String, String> body) {

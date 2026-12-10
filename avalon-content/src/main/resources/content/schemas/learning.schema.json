@@ -11,12 +11,34 @@
     "pools": {
       "type": "object",
       "additionalProperties": {
-        "type": "array",
-        "items": {
-          "$ref": "common.schema.json#/$defs/text"
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "inherits": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "additions": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "common.schema.json#/$defs/text"
+            },
+            "default": [],
+            "description": "本形态新增的可学习技能稳定编号。"
+          }
         },
-        "uniqueItems": true,
-        "description": "允许操作的地点编号列表。"
+        "anyOf": [
+          {
+            "required": [
+              "inherits"
+            ]
+          },
+          {
+            "required": [
+              "additions"
+            ]
+          }
+        ]
       },
       "description": "按物种编号索引的可学习技能池。"
     }

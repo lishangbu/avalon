@@ -87,9 +87,9 @@ class LifeSkillsBrowserIT extends SpringIntegrationTest {
 		for (String device : new String[] { "desktop", "mobile" }) {
 			prepareCooperation(prefix, device);
 			String seller = prefix + "_market_" + device;
-			registrations.register(seller, "Life-browser-1234", "测试");
+			registrations.register(seller, "Life-browser-1234", "晨露浏览器");
 			long sellerOwner = accounts.accountId(seller);
-			characters.create(sellerOwner, "材料交易测试_" + device, "WARRIOR");
+			characters.create(sellerOwner, "材料交易旅人_" + device, "WARRIOR");
 			transactions.run(() -> {
 				characters.grantExperience(sellerOwner, Math.toIntExact(growth.threshold(11)));
 				jdbc.sql("UPDATE player_character SET location='CITY_SHOP' WHERE id=:id")
@@ -100,9 +100,9 @@ class LifeSkillsBrowserIT extends SpringIntegrationTest {
 				inventory.grantStrict(sellerOwner, "MARKET_BOUND", "LIFE_ORE_1", 99, false, true);
 			});
 			String fisher = prefix + "_fish_" + device;
-			registrations.register(fisher, "Life-browser-1234", "测试");
+			registrations.register(fisher, "Life-browser-1234", "晨露浏览器");
 			long fishingOwner = accounts.accountId(fisher);
-			characters.create(fishingOwner, "钓鱼测试_" + device, "WARRIOR");
+			characters.create(fishingOwner, "钓鱼旅人_" + device, "WARRIOR");
 			transactions.run(() -> {
 				characters.grantExperience(fishingOwner, 7380);
 				inventory.grantWithBinding(fishingOwner, "FISH_BROWSER", "FISH_BAIT", 3, false, false);
@@ -113,9 +113,9 @@ class LifeSkillsBrowserIT extends SpringIntegrationTest {
 			skills.change(fishingOwner,
 					new LifeSkillRequest(UUID.randomUUID().toString(), LifeSkillRulesSkill.FISHING, false), false);
 			String farmer = prefix + "_farm_" + device;
-			registrations.register(farmer, "Life-browser-1234", "测试");
+			registrations.register(farmer, "Life-browser-1234", "晨露浏览器");
 			long farmingOwner = accounts.accountId(farmer);
-			characters.create(farmingOwner, "种植测试_" + device, "WARRIOR");
+			characters.create(farmingOwner, "种植旅人_" + device, "WARRIOR");
 			transactions.run(() -> {
 				characters.grantExperience(farmingOwner, 7380);
 				characters.changeGold(farmingOwner, 200);
@@ -131,14 +131,14 @@ class LifeSkillsBrowserIT extends SpringIntegrationTest {
 			skills.change(farmingOwner,
 					new LifeSkillRequest(UUID.randomUUID().toString(), LifeSkillRulesSkill.FARMING, false), false);
 			String username = prefix + "_" + device;
-			registrations.register(username, "Life-browser-1234", "测试");
+			registrations.register(username, "Life-browser-1234", "晨露浏览器");
 			long owner = accounts.accountId(username);
-			characters.create(owner, "生活测试_" + device, "WARRIOR");
+			characters.create(owner, "生活旅人_" + device, "WARRIOR");
 			transactions.run(() -> characters.grantExperience(owner, 7380));
 			String maker = prefix + "_craft_" + device;
-			registrations.register(maker, "Life-browser-1234", "测试");
+			registrations.register(maker, "Life-browser-1234", "晨露浏览器");
 			long craftingOwner = accounts.accountId(maker);
-			characters.create(craftingOwner, "制造测试_" + device, "WARRIOR");
+			characters.create(craftingOwner, "制造旅人_" + device, "WARRIOR");
 			transactions.run(() -> {
 				characters.grantExperience(craftingOwner, 7380);
 				jdbc.sql("UPDATE player_character SET location='GNOME_FORGE' WHERE id=:id")
@@ -149,9 +149,9 @@ class LifeSkillsBrowserIT extends SpringIntegrationTest {
 			skills.change(craftingOwner,
 					new LifeSkillRequest(UUID.randomUUID().toString(), LifeSkillRulesSkill.ARTISAN, false), false);
 			String gearMaker = prefix + "_gear_" + device;
-			registrations.register(gearMaker, "Life-browser-1234", "测试");
+			registrations.register(gearMaker, "Life-browser-1234", "晨露浏览器");
 			long gearOwner = accounts.accountId(gearMaker);
-			characters.create(gearOwner, "装备测试_" + device, "WARRIOR");
+			characters.create(gearOwner, "装备旅人_" + device, "WARRIOR");
 			transactions.run(() -> characters.grantExperience(gearOwner, 7380));
 			skills.change(gearOwner,
 					new LifeSkillRequest(UUID.randomUUID().toString(), LifeSkillRulesSkill.ARTISAN, false), false);
@@ -166,9 +166,9 @@ class LifeSkillsBrowserIT extends SpringIntegrationTest {
 				proficiencies.progress(id, LifeSkillRulesSkill.ARTISAN, 768);
 			});
 			String gatherer = prefix + "_gather_" + device;
-			registrations.register(gatherer, "Life-browser-1234", "测试");
+			registrations.register(gatherer, "Life-browser-1234", "晨露浏览器");
 			long gatheringOwner = accounts.accountId(gatherer);
-			characters.create(gatheringOwner, "采集测试_" + device, "WARRIOR");
+			characters.create(gatheringOwner, "采集旅人_" + device, "WARRIOR");
 			transactions.run(() -> {
 				characters.grantExperience(gatheringOwner, 7380);
 				creatures.grant(gatheringOwner, "GATHER_BROWSER", "SPROUT");
@@ -217,7 +217,7 @@ class LifeSkillsBrowserIT extends SpringIntegrationTest {
 	private void prepareCooperation(String prefix, String device) {
 		for (String role : new String[] { "miner", "buyer", "poor", "full" }) {
 			String username = prefix + "_c_" + role + "_" + device;
-			registrations.register(username, "Life-browser-1234", "测试");
+			registrations.register(username, "Life-browser-1234", "晨露浏览器");
 			long owner = accounts.accountId(username);
 			characters.create(owner, "合作_" + role + "_" + device, "WARRIOR");
 			transactions.run(() -> characters.grantExperience(owner, Math.toIntExact(growth.threshold(11))));

@@ -10,24 +10,21 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "S046",
-          "quest": "S046",
           "title": "材料缺口",
           "location": "SYLPH_CITY",
           "npcId": "SYLPH_ROADKEEPER",
           "label": "交付制造原料（消耗）",
           "dialogue": "材料已按数量收下，领取报酬。",
           "requires": [
-            "N025"
+            {
+              "type": "STEP",
+              "target": "N025"
+            }
           ],
           "completes": true,
           "effects": [
@@ -49,19 +46,18 @@
             {
               "id": "material",
               "measure": "HOLDING",
-              "code": "ITEM:LIFE_ORE_0",
+              "code": {
+                "type": "ITEM",
+                "target": "LIFE_ORE_0"
+              },
               "amount": 8
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SYLPH_CITY",
             "npcId": "SYLPH_ROADKEEPER"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "交付八份基础矿石，来源不限，交付消耗八份。",
             "accepted": "交付八份基础矿石，来源不限，交付消耗八份。",
@@ -82,24 +78,21 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "S047",
-          "quest": "S047",
           "title": "狩猎材料",
           "location": "SYLPH_CITY",
           "npcId": "SYLPH_ROADKEEPER",
           "label": "交付制造原料（消耗）",
           "dialogue": "材料已按数量收下，领取报酬。",
           "requires": [
-            "S046"
+            {
+              "type": "STEP",
+              "target": "S046"
+            }
           ],
           "completes": true,
           "effects": [
@@ -121,19 +114,18 @@
             {
               "id": "material",
               "measure": "HOLDING",
-              "code": "ITEM:LIFE_HIDE_0",
+              "code": {
+                "type": "ITEM",
+                "target": "LIFE_HIDE_0"
+              },
               "amount": 8
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SYLPH_CITY",
             "npcId": "SYLPH_ROADKEEPER"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "交付八份基础兽皮，来源不限，交付消耗八份。",
             "accepted": "交付八份基础兽皮，来源不限，交付消耗八份。",
@@ -154,24 +146,21 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "S048",
-          "quest": "S048",
           "title": "采集材料",
           "location": "SYLPH_CITY",
           "npcId": "SYLPH_ROADKEEPER",
           "label": "交付制造原料（消耗）",
           "dialogue": "材料已按数量收下，领取报酬。",
           "requires": [
-            "S047"
+            {
+              "type": "STEP",
+              "target": "S047"
+            }
           ],
           "completes": true,
           "effects": [
@@ -193,19 +182,18 @@
             {
               "id": "material",
               "measure": "HOLDING",
-              "code": "ITEM:LIFE_WOOD_0",
+              "code": {
+                "type": "ITEM",
+                "target": "LIFE_WOOD_0"
+              },
               "amount": 8
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SYLPH_CITY",
             "npcId": "SYLPH_ROADKEEPER"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "交付八份基础木材，来源不限，交付消耗八份。",
             "accepted": "交付八份基础木材，来源不限，交付消耗八份。",
@@ -226,24 +214,21 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "S049",
-          "quest": "S049",
           "title": "制造人物装备",
           "location": "SYLPH_CITY",
           "npcId": "SYLPH_ROADKEEPER",
           "label": "确认装备成果",
           "dialogue": "实际制造或装备战斗成果已确认，装备保留。",
           "requires": [
-            "S048"
+            {
+              "type": "STEP",
+              "target": "S048"
+            }
           ],
           "completes": true,
           "effects": [
@@ -260,25 +245,27 @@
             {
               "id": "craft",
               "measure": "EVENT",
-              "code": "CRAFT_PRODUCT:CRAFT_4_LEGS",
+              "code": {
+                "type": "CRAFT_PRODUCT",
+                "target": "CRAFT_4_LEGS"
+              },
               "amount": 1
             },
             {
               "id": "legs",
               "measure": "HOLDING",
-              "code": "ITEM:CRAFT_4_LEGS",
+              "code": {
+                "type": "ITEM",
+                "target": "CRAFT_4_LEGS"
+              },
               "amount": 1
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SYLPH_CITY",
             "npcId": "SYLPH_ROADKEEPER"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后在诺姆制皮工坊制造完整20级人物护腿CRAFT_4_LEGS，并持有成品。制皮等级4自动解锁基础配方；已有或购买成品不能代替新制造，成品保留。",
             "accepted": "接取后在诺姆制皮工坊制造完整20级人物护腿CRAFT_4_LEGS，并持有成品。制皮等级4自动解锁基础配方；已有或购买成品不能代替新制造，成品保留。",
@@ -299,24 +286,21 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "S050",
-          "quest": "S050",
           "title": "验证装备",
           "location": "SYLPH_CITY",
           "npcId": "SYLPH_ROADKEEPER",
           "label": "确认装备成果",
           "dialogue": "实际制造或装备战斗成果已确认，装备保留。",
           "requires": [
-            "S049"
+            {
+              "type": "STEP",
+              "target": "S049"
+            }
           ],
           "completes": true,
           "effects": [
@@ -333,19 +317,18 @@
             {
               "id": "victory",
               "measure": "EVENT",
-              "code": "VICTORY_EQUIPPED_SLOT:LEGS",
+              "code": {
+                "type": "VICTORY_EQUIPPED_SLOT",
+                "target": "LEGS"
+              },
               "amount": 1
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SYLPH_CITY",
             "npcId": "SYLPH_ROADKEEPER"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后穿戴人物护腿赢得一场普通战斗，按开战LEGS槽快照确认。护腿保留。",
             "accepted": "接取后穿戴人物护腿赢得一场普通战斗，按开战LEGS槽快照确认。护腿保留。",

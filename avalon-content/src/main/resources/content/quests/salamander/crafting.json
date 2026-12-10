@@ -10,24 +10,21 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F041",
-          "quest": "F041",
           "title": "制造等级目标",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "工匠已核对订单成果，继续完成高阶防具委托。",
           "requires": [
-            "F005"
+            {
+              "type": "STEP",
+              "target": "F005"
+            }
           ],
           "objectives": [],
           "effects": [
@@ -53,9 +50,6 @@
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "将制皮提升至7级，再向工匠确认。基础完整35级人物护衣配方随等级自动学会，无须副本图纸。",
             "accepted": "将制皮提升至7级，再向工匠确认。基础完整35级人物护衣配方随等级自动学会，无须副本图纸。",
@@ -76,30 +70,30 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F042",
-          "quest": "F042",
           "title": "收集矿材",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "工匠已核对订单成果，继续完成高阶防具委托。",
           "requires": [
-            "F041"
+            {
+              "type": "STEP",
+              "target": "F041"
+            }
           ],
           "objectives": [
             {
               "id": "ore",
               "measure": "HOLDING",
-              "code": "ITEM:LIFE_ORE_3",
+              "code": {
+                "type": "ITEM",
+                "target": "LIFE_ORE_3"
+              },
               "amount": 12
             }
           ],
@@ -119,15 +113,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "交付十二份银矿制作隔热扣件，采集或交易来源均可，交付消费十二份。",
             "accepted": "交付十二份银矿制作隔热扣件，采集或交易来源均可，交付消费十二份。",
@@ -148,30 +138,30 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F043",
-          "quest": "F043",
           "title": "收集战斗材料",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "工匠已核对订单成果，继续完成高阶防具委托。",
           "requires": [
-            "F042"
+            {
+              "type": "STEP",
+              "target": "F042"
+            }
           ],
           "objectives": [
             {
               "id": "hide",
               "measure": "HOLDING",
-              "code": "ITEM:F_HEAT_RESISTANT_HIDE",
+              "code": {
+                "type": "ITEM",
+                "target": "F_HEAT_RESISTANT_HIDE"
+              },
               "amount": 6
             }
           ],
@@ -191,15 +181,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "交付六份工坊耐热兽皮，工坊遗迹巡猎每场胜利回收两份，捕捉与撤退没有战利品，交付消费六份。",
             "accepted": "交付六份工坊耐热兽皮，工坊遗迹巡猎每场胜利回收两份，捕捉与撤退没有战利品，交付消费六份。",
@@ -220,36 +206,39 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F044",
-          "quest": "F044",
           "title": "制造完整装备",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "工匠已核对订单成果，继续完成高阶防具委托。",
           "requires": [
-            "F043"
+            {
+              "type": "STEP",
+              "target": "F043"
+            }
           ],
           "objectives": [
             {
               "id": "craft",
               "measure": "EVENT",
-              "code": "CRAFT_PRODUCT:CRAFT_7_BODY",
+              "code": {
+                "type": "CRAFT_PRODUCT",
+                "target": "CRAFT_7_BODY"
+              },
               "amount": 1
             },
             {
               "id": "body",
               "measure": "HOLDING",
-              "code": "ITEM:CRAFT_7_BODY",
+              "code": {
+                "type": "ITEM",
+                "target": "CRAFT_7_BODY"
+              },
               "amount": 1
             }
           ],
@@ -264,15 +253,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后在沙拉曼达城或诺姆制皮工坊制造一件完整35级人物护衣，并持有成品。需要7级制皮及配方列出的全部材料；购买或掉落成品不能代替本次制造，检查后保留。",
             "accepted": "接取后在沙拉曼达城或诺姆制皮工坊制造一件完整35级人物护衣，并持有成品。需要7级制皮及配方列出的全部材料；购买或掉落成品不能代替本次制造，检查后保留。",
@@ -293,30 +278,30 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F045",
-          "quest": "F045",
           "title": "高阶装备实战",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "人物防具实战记录已确认，护衣仍归你。完整基础装备可以继续制造，更特殊的遗物仍需深入副本寻找。",
           "requires": [
-            "F044"
+            {
+              "type": "STEP",
+              "target": "F044"
+            }
           ],
           "objectives": [
             {
               "id": "victory",
               "measure": "EVENT",
-              "code": "VICTORY_EQUIPPED_SLOT:BODY",
+              "code": {
+                "type": "VICTORY_EQUIPPED_SLOT",
+                "target": "BODY"
+              },
               "amount": 1
             }
           ],
@@ -331,15 +316,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后穿戴人物护衣赢得一场正常战斗，按开战时BODY槽快照确认。完成后装备保留。",
             "accepted": "接取后穿戴人物护衣赢得一场正常战斗，按开战时BODY槽快照确认。完成后装备保留。",

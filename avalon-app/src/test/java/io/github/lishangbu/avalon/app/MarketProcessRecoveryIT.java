@@ -89,7 +89,7 @@ class MarketProcessRecoveryIT extends SpringIntegrationTest {
 		Process child = null;
 		try {
 			String name = "recover_" + UUID.randomUUID().toString().substring(0, 8);
-			registrations.register(name, "Recovery-test-1234", "测试");
+			registrations.register(name, "Recovery-test-1234", "晨露浏览器");
 			long owner = accounts.accountId(name);
 			characters.create(owner, name, "WARRIOR");
 			transactions.run(() -> {

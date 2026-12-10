@@ -128,7 +128,7 @@ class EvolutionFlowTest extends SpringIntegrationTest {
 
 	private Fixture ready() {
 		String name = "evo_" + UUID.randomUUID().toString().substring(0, 8);
-		registrations.register(name, "Evolution-test-1234", "测试");
+		registrations.register(name, "Evolution-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		var fixture = transactions.call(() -> {
@@ -300,7 +300,7 @@ class EvolutionFlowTest extends SpringIntegrationTest {
 		creatures.position(f.owner(), f.pet(), 4);
 		market(f.owner());
 		String name = "evobuy_" + UUID.randomUUID().toString().substring(0, 7);
-		registrations.register(name, "Evolution-test-1234", "测试");
+		registrations.register(name, "Evolution-test-1234", "晨露浏览器");
 		long buyer = accounts.accountId(name);
 		characters.create(buyer, name, "WARRIOR");
 		transactions.run(() -> characters.changeGold(buyer, 1000));

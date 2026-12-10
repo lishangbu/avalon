@@ -89,7 +89,7 @@ class StoryBrowserIT extends SpringIntegrationTest {
 
 	/** 仅为页面分支边界准备前置与四份木材，不作为自然成长证据。 */
 	private void prepareBranch(String username) {
-		registrations.register(username, "Story-branch-1234", "分支页面测试");
+		registrations.register(username, "Story-branch-1234", "晨露浏览器");
 		long owner = accounts.accountId(username);
 		characters.create(owner, "分支" + username.substring(7, 15) + username.substring(username.length() - 3),
 				"WARRIOR");

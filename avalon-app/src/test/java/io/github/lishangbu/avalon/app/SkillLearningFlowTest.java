@@ -63,7 +63,7 @@ class SkillLearningFlowTest extends SpringIntegrationTest {
 
 	private Player ready() {
 		String name = "learn_" + UUID.randomUUID().toString().replace("-", "").substring(0, 10);
-		var tokens = registrations.register(name, "Learning-test-1234", "测试");
+		var tokens = registrations.register(name, "Learning-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> {

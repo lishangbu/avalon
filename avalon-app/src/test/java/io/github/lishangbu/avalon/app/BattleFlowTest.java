@@ -334,7 +334,7 @@ class BattleFlowTest extends SpringIntegrationTest {
 
 	Player ready(String profession) {
 		String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, 10);
-		var tokens = registrations.register("battle_" + suffix, "Battle-test-1234", "测试");
+		var tokens = registrations.register("battle_" + suffix, "Battle-test-1234", "晨露浏览器");
 		long owner = accounts.accountId("battle_" + suffix);
 		characters.create(owner, "捕捉" + suffix, profession);
 		move(owner, "STONE_PATH");

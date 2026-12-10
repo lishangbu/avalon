@@ -413,7 +413,7 @@ class LifeCooperationTest extends SpringIntegrationTest {
 
 	private long ready(LifeSkillRulesSkill skill, Map<String, Integer> raw) {
 		String name = "coop_" + UUID.randomUUID().toString().substring(0, 8);
-		registrations.register(name, "Life-test-12345", "测试");
+		registrations.register(name, "Life-test-12345", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> characters.grantExperience(owner, Math.toIntExact(growth.threshold(11))));

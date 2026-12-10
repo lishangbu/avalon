@@ -85,6 +85,18 @@ JSON 是正式内容的唯一维护来源，配置直接编辑维护。
 
 ## 校验与启动
 
+### 人工编辑格式
+
+稳定编号与显示名分开维护，中文编号合法且不随文案改名；编号禁止空白和不可见格式字符。技能填写独立 `id`、`name`，特性以稳定编号作为字典键，值为 `name`、`description`。引用始终使用编号。
+
+任务步骤不填写 `quest`，所属任务由所在父节点确定。`policy.repeatPolicy` 决定字段：`ONCE` 不接受时区和周期次数，`DAILY`、`WEEKLY`、`RING` 显式填写 `timezone`、`limit`，只有 `RING` 填写 `ringSize`、`ringRewards`。`retryable` 缺省为 false；步骤空的 `requires`、`conditions`、`acceptEffects`、`effects` 可省略，由 `QuestDocuments` 统一补齐。地点、交付方式、目标和非空奖励等玩法声明保持显式。
+
+任务、世界、场景和学院配置中的事实引用使用 `{"type":"QUEST_ACCEPT","target":"N011"}`；步骤依赖使用 `{"type":"STEP","target":"N011"}`。任务目标的 `code` 同样使用结构化事件引用。Schema 限制类型和目标形状，目录检查真实引用；加载器再编译为运行时事实键。编辑格式不接受旧字符串。
+
+`learning.json` 的池为 `{"inherits":"前身编号","additions":["新增技能编号"]}`；基础池只填 additions，无新增时可省略。加载时展开继承并检查未知父池、循环和重复新增，最终学习池仍须满足物种初始技能和进化规则。
+
+套装效果数值只在 `equipment-sets.json` 维护，物品 description 保留背景说明；`ItemDescriptions` 生成件数、生命和护盾效果文案。
+
 1. `ContentLoader` 严格解析 JSON，拒绝重复字段和尾随内容。
 2. 根据领域路径选择本地 Schema：任务链使用 quest-chain，副本使用 dungeon-bundle，标签使用 quest-tags，其他文件使用同名 Schema。检查必填字段、类型、枚举、范围和集合限制；`$schema` 必须指向选定的本地契约，不能更换为其他规则。
 3. 校验通过后移除编辑器元数据 `$schema`，转换为有类型记录，再执行各 `Catalog` 的跨目录引用、唯一编号和组合规则校验。

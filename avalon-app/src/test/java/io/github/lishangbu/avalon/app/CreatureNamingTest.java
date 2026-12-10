@@ -54,7 +54,7 @@ class CreatureNamingTest extends SpringIntegrationTest {
 
 	Player ready() {
 		String name = "name_" + UUID.randomUUID().toString().substring(0, 8);
-		var token = registrations.register(name, "Naming-test-123", "测试").accessToken();
+		var token = registrations.register(name, "Naming-test-123", "晨露浏览器").accessToken();
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> {

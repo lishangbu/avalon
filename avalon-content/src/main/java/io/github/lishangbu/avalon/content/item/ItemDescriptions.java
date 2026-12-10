@@ -9,8 +9,11 @@ public final class ItemDescriptions {
 
 	private final ItemCatalog items;
 
-	public ItemDescriptions(ItemCatalog items) {
+	private final EquipmentSetCatalog sets;
+
+	public ItemDescriptions(ItemCatalog items, EquipmentSetCatalog sets) {
 		this.items = items;
+		this.sets = sets;
 	}
 
 	public String description(String code) {
@@ -22,6 +25,15 @@ public final class ItemDescriptions {
 		if (tool != null)
 			text += "覆盖生活技能" + LifeSkillRules.firstToolLevel(tool.tier()) + "至"
 					+ LifeSkillRules.lastToolLevel(tool.tier()) + "级。";
+		for (var set : sets.sets()) {
+			if (!set.pieces().contains(code) && !set.weapons().contains(code))
+				continue;
+			text += set.name() + "：" + set.healthPieces() + "件防具增加" + set.health() + "生命，" + set.shieldPieces()
+					+ "件防具使人物防御时为本人生命比例最低的出战伙伴提供等级×" + set.shieldPerLevel() + "护盾（最高" + set.shieldLevelCap() + "级）。";
+			if (!set.weapons().isEmpty())
+				text += "全套防具与配套武器再增加" + set.weaponHealth() + "人物生命及" + set.weaponShield() + "伙伴护盾。";
+			text += "同类防御护盾取最高值。";
+		}
 		return text;
 	}
 

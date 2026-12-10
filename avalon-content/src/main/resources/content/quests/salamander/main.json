@@ -10,25 +10,25 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F001",
-          "quest": "F001",
           "title": "工坊委托",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认工坊行动成果",
           "dialogue": "行动成果已确认，领取报酬，继续工坊调查。",
           "requires": [
-            "U025",
-            "S025"
+            {
+              "type": "STEP",
+              "target": "U025"
+            },
+            {
+              "type": "STEP",
+              "target": "S025"
+            }
           ],
           "completes": true,
           "effects": [
@@ -45,19 +45,18 @@
             {
               "id": "arrival",
               "measure": "EVENT",
-              "code": "VISIT:SALAMANDER_ASH_ROAD",
+              "code": {
+                "type": "VISIT",
+                "target": "SALAMANDER_ASH_ROAD"
+              },
               "amount": 1
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "两城记录共同指向工坊核心。接取后亲自前往灰烬工道确认修复队的路线，再回城报告。",
             "accepted": "两城记录共同指向工坊核心。接取后亲自前往灰烬工道确认修复队的路线，再回城报告。",
@@ -78,24 +77,21 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F002",
-          "quest": "F002",
           "title": "清除外围威胁",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认工坊行动成果",
           "dialogue": "行动成果已确认，领取报酬，继续工坊调查。",
           "requires": [
-            "F001"
+            {
+              "type": "STEP",
+              "target": "F001"
+            }
           ],
           "completes": true,
           "effects": [
@@ -112,19 +108,18 @@
             {
               "id": "defeats",
               "measure": "EVENT",
-              "code": "KILL_LOCATION:SALAMANDER_ASH_ROAD",
+              "code": {
+                "type": "KILL_LOCATION",
+                "target": "SALAMANDER_ASH_ROAD"
+              },
               "amount": 10
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后在灰烬工道实际击败十只敌人。捕捉与撤退不计，可以和部件回收同时进行。",
             "accepted": "接取后在灰烬工道实际击败十只敌人。捕捉与撤退不计，可以和部件回收同时进行。",
@@ -145,24 +140,21 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F003",
-          "quest": "F003",
           "title": "回收古代部件",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "交付古代部件（消耗）",
           "dialogue": "四份古代部件已收下，修复队开始准备封存工具。",
           "requires": [
-            "F001"
+            {
+              "type": "STEP",
+              "target": "F001"
+            }
           ],
           "completes": true,
           "effects": [
@@ -184,19 +176,18 @@
             {
               "id": "parts",
               "measure": "HOLDING",
-              "code": "ITEM:F_ANCIENT_PART",
+              "code": {
+                "type": "ITEM",
+                "target": "F_ANCIENT_PART"
+              },
               "amount": 4
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "交付四份火山工坊古代部件。每场灰烬工道清理战胜利取得一份，已有库存可用，交付消耗四份。",
             "accepted": "交付四份火山工坊古代部件。每场灰烬工道清理战胜利取得一份，已有库存可用，交付消耗四份。",
@@ -217,25 +208,25 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F004",
-          "quest": "F004",
           "title": "火山道路首领",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认工坊行动成果",
           "dialogue": "行动成果已确认，领取报酬，继续工坊调查。",
           "requires": [
-            "F002",
-            "F003"
+            {
+              "type": "STEP",
+              "target": "F002"
+            },
+            {
+              "type": "STEP",
+              "target": "F003"
+            }
           ],
           "completes": true,
           "effects": [
@@ -257,19 +248,18 @@
             {
               "id": "keeper",
               "measure": "EVENT",
-              "code": "VICTORY:F_ROAD_KEEPER",
+              "code": {
+                "type": "VICTORY",
+                "target": "F_ROAD_KEEPER"
+              },
               "amount": 1
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "清敌与部件都交接后，接取并击败30级工道镇守构装体。它不可捕捉，胜利后回城领取完整人物护衣。",
             "accepted": "清敌与部件都交接后，接取并击败30级工道镇守构装体。它不可捕捉，胜利后回城领取完整人物护衣。",
@@ -290,24 +280,21 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F005",
-          "quest": "F005",
           "title": "进入封存设施",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认工坊行动成果",
           "dialogue": "设施仍在抽取封印力量，试验记录必须从内部取回。各城修复人员会维护退路，你继续深入封存工坊。",
           "requires": [
-            "F004"
+            {
+              "type": "STEP",
+              "target": "F004"
+            }
           ],
           "completes": true,
           "effects": [
@@ -324,25 +311,27 @@
             {
               "id": "arrival",
               "measure": "EVENT",
-              "code": "VISIT:SALAMANDER_SEALED_WORKS",
+              "code": {
+                "type": "VISIT",
+                "target": "SALAMANDER_SEALED_WORKS"
+              },
               "amount": 1
             },
             {
               "id": "opened",
               "measure": "HISTORY",
-              "code": "SCENE:F005_OPEN",
+              "code": {
+                "type": "SCENE",
+                "target": "F005_OPEN"
+              },
               "amount": 1
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后进入封存工坊入口，并现场解除机械锁。两项都完成后回城报告。",
             "accepted": "接取后进入封存工坊入口，并现场解除机械锁。两项都完成后回城报告。",
@@ -363,24 +352,21 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F006",
-          "quest": "F006",
           "title": "核对核心记录",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认工坊调查成果",
           "dialogue": "工程证据与准备成果已确认。修复队维护退路，你继续查明核心装置的影响。",
           "requires": [
-            "F005"
+            {
+              "type": "STEP",
+              "target": "F005"
+            }
           ],
           "completes": true,
           "effects": [
@@ -397,19 +383,18 @@
             {
               "id": "inspection",
               "measure": "HISTORY",
-              "code": "SCENE:F006_RECORDS",
+              "code": {
+                "type": "SCENE",
+                "target": "F006_RECORDS"
+              },
               "amount": 1
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后进入封存工坊入口，现场核对核心运行记录，再回城报告。",
             "accepted": "接取后进入封存工坊入口，现场核对核心运行记录，再回城报告。",
@@ -430,24 +415,21 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F007",
-          "quest": "F007",
           "title": "取回旧图纸",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认工坊调查成果",
           "dialogue": "工程证据与准备成果已确认。修复队维护退路，你继续查明核心装置的影响。",
           "requires": [
-            "F006"
+            {
+              "type": "STEP",
+              "target": "F006"
+            }
           ],
           "completes": true,
           "effects": [
@@ -469,25 +451,27 @@
             {
               "id": "inspection",
               "measure": "HISTORY",
-              "code": "SCENE:F007_BLUEPRINT",
+              "code": {
+                "type": "SCENE",
+                "target": "F007_BLUEPRINT"
+              },
               "amount": 1
             },
             {
               "id": "blueprint",
               "measure": "HOLDING",
-              "code": "ITEM:F_CORE_BLUEPRINT",
+              "code": {
+                "type": "ITEM",
+                "target": "F_CORE_BLUEPRINT"
+              },
               "amount": 1
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "进入封存工坊入口取回核心设施旧图纸，现场回收和持有实物都需要，回城交付收走一份。",
             "accepted": "进入封存工坊入口取回核心设施旧图纸，现场回收和持有实物都需要，回城交付收走一份。",
@@ -508,24 +492,21 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F008",
-          "quest": "F008",
           "title": "击败设施守卫",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认工坊调查成果",
           "dialogue": "工程证据与准备成果已确认。修复队维护退路，你继续查明核心装置的影响。",
           "requires": [
-            "F007"
+            {
+              "type": "STEP",
+              "target": "F007"
+            }
           ],
           "completes": true,
           "effects": [
@@ -542,19 +523,18 @@
             {
               "id": "guard",
               "measure": "EVENT",
-              "code": "VICTORY:F_FACILITY_GUARD",
+              "code": {
+                "type": "VICTORY",
+                "target": "F_FACILITY_GUARD"
+              },
               "amount": 1
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后击败入口的31级封存设施守卫，历史胜利和其他敌人不计。",
             "accepted": "接取后击败入口的31级封存设施守卫，历史胜利和其他敌人不计。",
@@ -575,24 +555,21 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F009",
-          "quest": "F009",
           "title": "收集替换材料",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认工坊调查成果",
           "dialogue": "工程证据与准备成果已确认。修复队维护退路，你继续查明核心装置的影响。",
           "requires": [
-            "F008"
+            {
+              "type": "STEP",
+              "target": "F008"
+            }
           ],
           "completes": true,
           "effects": [
@@ -619,25 +596,27 @@
             {
               "id": "ore",
               "measure": "HOLDING",
-              "code": "ITEM:LIFE_ORE_0",
+              "code": {
+                "type": "ITEM",
+                "target": "LIFE_ORE_0"
+              },
               "amount": 10
             },
             {
               "id": "wood",
               "measure": "HOLDING",
-              "code": "ITEM:LIFE_WOOD_0",
+              "code": {
+                "type": "ITEM",
+                "target": "LIFE_WOOD_0"
+              },
               "amount": 6
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "交付十份基础矿石和六份基础木材，供修复队制作封存支架；已有库存可用，两种材料同时齐备才扣除。",
             "accepted": "交付十份基础矿石和六份基础木材，供修复队制作封存支架；已有库存可用，两种材料同时齐备才扣除。",
@@ -658,24 +637,21 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F010",
-          "quest": "F010",
           "title": "查明封印连接",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认工坊调查成果",
           "dialogue": "连接记录证实停机无法阻止回流。各城工匠准备两种停用方案，你负责进入设施切断扩散源。",
           "requires": [
-            "F009"
+            {
+              "type": "STEP",
+              "target": "F009"
+            }
           ],
           "completes": true,
           "effects": [
@@ -697,25 +673,27 @@
             {
               "id": "inspection",
               "measure": "HISTORY",
-              "code": "SCENE:F010_CONNECTION",
+              "code": {
+                "type": "SCENE",
+                "target": "F010_CONNECTION"
+              },
               "amount": 1
             },
             {
               "id": "record",
               "measure": "HOLDING",
-              "code": "ITEM:F_SEAL_CONNECTION",
+              "code": {
+                "type": "ITEM",
+                "target": "F_SEAL_CONNECTION"
+              },
               "amount": 1
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "进入封存工坊入口查验连接管线，取得封印连接记录后回城消费交付。",
             "accepted": "进入封存工坊入口查验连接管线，取得封印连接记录后回城消费交付。",
@@ -736,30 +714,30 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F011",
-          "quest": "F011",
           "title": "选择停用办法",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "停用行动成果已确认，修复队继续维护通路。",
           "requires": [
-            "F010"
+            {
+              "type": "STEP",
+              "target": "F010"
+            }
           ],
           "objectives": [
             {
               "id": "survey",
               "measure": "EVENT",
-              "code": "VISIT:SALAMANDER_SEALED_WORKS",
+              "code": {
+                "type": "VISIT",
+                "target": "SALAMANDER_SEALED_WORKS"
+              },
               "amount": 1
             }
           ],
@@ -774,15 +752,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后到封存工坊入口检查停用位置，再回城。随后可选择击败旁路守卫强制断流，或交付十份基础矿石加固泄压旁路；准备完成前可以切换。",
             "accepted": "接取后到封存工坊入口检查停用位置，再回城。随后可选择击败旁路守卫强制断流，或交付十份基础矿石加固泄压旁路；准备完成前可以切换。",
@@ -803,25 +777,25 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F012",
-          "quest": "F012",
           "title": "完成所选准备",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "停用行动成果已确认，修复队继续维护通路。",
           "requires": [
-            "F012_FIGHT",
-            "F012_REPAIR"
+            {
+              "type": "STEP",
+              "target": "F012_FIGHT"
+            },
+            {
+              "type": "STEP",
+              "target": "F012_REPAIR"
+            }
           ],
           "objectives": [],
           "effects": [
@@ -835,15 +809,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "AUTO",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "击败旁路守卫或交付十份基础矿石，任选一种准备即可。完成前可切换，公共奖励只领取一次。",
             "accepted": "击败旁路守卫或交付十份基础矿石，任选一种准备即可。完成前可切换，公共奖励只领取一次。",
@@ -855,38 +825,39 @@
         },
         {
           "id": "F012_FIGHT",
-          "quest": "F012",
           "title": "强制断流准备",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "停用行动成果已确认，修复队继续维护通路。",
           "requires": [
-            "F011"
+            {
+              "type": "STEP",
+              "target": "F011"
+            }
           ],
           "objectives": [
             {
               "id": "guard",
               "measure": "EVENT",
-              "code": "VICTORY:F_BYPASS_GUARD",
+              "code": {
+                "type": "VICTORY",
+                "target": "F_BYPASS_GUARD"
+              },
               "amount": 1
             }
           ],
-          "effects": [],
           "completes": false,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
           "branch": {
             "group": "F_SHUTDOWN_ROUTE",
             "option": "FIGHT",
             "mode": "SWITCHABLE"
           },
-          "timeout": null,
           "conversations": {
             "offer": "接取后击败入口的32级旁路守卫，再回城确认，无须矿石。完成前可改选加固方案。",
             "accepted": "接取后击败入口的32级旁路守卫，再回城确认，无须矿石。完成前可改选加固方案。",
@@ -898,20 +869,25 @@
         },
         {
           "id": "F012_REPAIR",
-          "quest": "F012",
           "title": "加固泄压旁路",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "停用行动成果已确认，修复队继续维护通路。",
           "requires": [
-            "F011"
+            {
+              "type": "STEP",
+              "target": "F011"
+            }
           ],
           "objectives": [
             {
               "id": "ore",
               "measure": "HOLDING",
-              "code": "ITEM:LIFE_ORE_0",
+              "code": {
+                "type": "ITEM",
+                "target": "LIFE_ORE_0"
+              },
               "amount": 10
             }
           ],
@@ -923,19 +899,16 @@
             }
           ],
           "completes": false,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
           "branch": {
             "group": "F_SHUTDOWN_ROUTE",
             "option": "REPAIR",
             "mode": "SWITCHABLE"
           },
-          "timeout": null,
           "conversations": {
             "offer": "交付十份基础矿石加固泄压旁路，确认时消耗，无须击败旁路守卫。完成前可改选战斗方案。",
             "accepted": "交付十份基础矿石加固泄压旁路，确认时消耗，无须击败旁路守卫。完成前可改选战斗方案。",
@@ -956,30 +929,30 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F013",
-          "quest": "F013",
           "title": "清除灾厄怪群",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "停用行动成果已确认，修复队继续维护通路。",
           "requires": [
-            "F012"
+            {
+              "type": "STEP",
+              "target": "F012"
+            }
           ],
           "objectives": [
             {
               "id": "defeats",
               "measure": "EVENT",
-              "code": "KILL_LOCATION:F_CORE_APPROACH",
+              "code": {
+                "type": "KILL_LOCATION",
+                "target": "F_CORE_APPROACH"
+              },
               "amount": 10
             }
           ],
@@ -994,15 +967,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后在熔流管廊实际击败十只敌人。异地击败、捕捉和撤退不计。",
             "accepted": "接取后在熔流管廊实际击败十只敌人。异地击败、捕捉和撤退不计。",
@@ -1023,36 +992,39 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F014",
-          "quest": "F014",
           "title": "停用危险节点",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "停用行动成果已确认，修复队继续维护通路。",
           "requires": [
-            "F013"
+            {
+              "type": "STEP",
+              "target": "F013"
+            }
           ],
           "objectives": [
             {
               "id": "spawn",
               "measure": "EVENT",
-              "code": "VICTORY:F_OVERFLOW_SPAWN",
+              "code": {
+                "type": "VICTORY",
+                "target": "F_OVERFLOW_SPAWN"
+              },
               "amount": 1
             },
             {
               "id": "shutdown",
               "measure": "HISTORY",
-              "code": "SCENE:F014_SHUTDOWN",
+              "code": {
+                "type": "SCENE",
+                "target": "F014_SHUTDOWN"
+              },
               "amount": 1
             }
           ],
@@ -1067,15 +1039,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后击败33级回流灾厄衍生体，并现场关闭回流节点。胜利与操作缺一不可，再回城报告。",
             "accepted": "接取后击败33级回流灾厄衍生体，并现场关闭回流节点。胜利与操作缺一不可，再回城报告。",
@@ -1096,30 +1064,30 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F015",
-          "quest": "F015",
           "title": "打开核心设施",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "回流节点已经切断，核心设施入口已打开。各城工匠稳固退路，下一步进入核心查明残余过载。",
           "requires": [
-            "F014"
+            {
+              "type": "STEP",
+              "target": "F014"
+            }
           ],
           "objectives": [
             {
               "id": "unlock",
               "measure": "HISTORY",
-              "code": "SCENE:F015_UNLOCK",
+              "code": {
+                "type": "SCENE",
+                "target": "F015_UNLOCK"
+              },
               "amount": 1
             }
           ],
@@ -1134,15 +1102,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后亲自前往熔流管廊，打开核心设施机械门，再回城确认。",
             "accepted": "接取后亲自前往熔流管廊，打开核心设施机械门，再回城确认。",
@@ -1163,36 +1127,39 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F016",
-          "quest": "F016",
           "title": "采集修补材料",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "停用行动成果已确认，修复队继续维护通路。",
           "requires": [
-            "F015"
+            {
+              "type": "STEP",
+              "target": "F015"
+            }
           ],
           "objectives": [
             {
               "id": "gather",
               "measure": "EVENT",
-              "code": "GATHER_NODE:F_REPAIR_ORE",
+              "code": {
+                "type": "GATHER_NODE",
+                "target": "F_REPAIR_ORE"
+              },
               "amount": 3
             },
             {
               "id": "ore",
               "measure": "HOLDING",
-              "code": "ITEM:LIFE_ORE_0",
+              "code": {
+                "type": "ITEM",
+                "target": "LIFE_ORE_0"
+              },
               "amount": 3
             }
           ],
@@ -1212,15 +1179,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "使用木镐与采矿伙伴，在城内工坊回收矿料成功自动采集三轮，并交付三份基础矿石。空产出不计成功，已有库存不能代替本次三轮采集；交付消耗三矿石。",
             "accepted": "使用木镐与采矿伙伴，在城内工坊回收矿料成功自动采集三轮，并交付三份基础矿石。空产出不计成功，已有库存不能代替本次三轮采集；交付消耗三矿石。",
@@ -1241,30 +1204,30 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F017",
-          "quest": "F017",
           "title": "火山精英",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "停用行动成果已确认，修复队继续维护通路。",
           "requires": [
-            "F016"
+            {
+              "type": "STEP",
+              "target": "F016"
+            }
           ],
           "objectives": [
             {
               "id": "elite",
               "measure": "EVENT",
-              "code": "VICTORY:F_VOLCANIC_ELITE",
+              "code": {
+                "type": "VICTORY",
+                "target": "F_VOLCANIC_ELITE"
+              },
               "amount": 1
             }
           ],
@@ -1279,15 +1242,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后前往火山封印前庭，击败34级火山裂隙精英，再回城报告。指定精英无法捕捉。",
             "accepted": "接取后前往火山封印前庭，击败34级火山裂隙精英，再回城报告。指定精英无法捕捉。",
@@ -1308,30 +1267,30 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F018",
-          "quest": "F018",
           "title": "解除普通幻兽异常",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "停用行动成果已确认，修复队继续维护通路。",
           "requires": [
-            "F017"
+            {
+              "type": "STEP",
+              "target": "F017"
+            }
           ],
           "objectives": [
             {
               "id": "pack",
               "measure": "EVENT",
-              "code": "VICTORY:F_AFFECTED_PACK",
+              "code": {
+                "type": "VICTORY",
+                "target": "F_AFFECTED_PACK"
+              },
               "amount": 2
             }
           ],
@@ -1346,15 +1305,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后在火山封印前庭赢得两场指定失控幻兽战，为工匠安装隔离支架争取时间。普通清敌、捕捉结束、撤退与历史胜利均不计。",
             "accepted": "接取后在火山封印前庭赢得两场指定失控幻兽战，为工匠安装隔离支架争取时间。普通清敌、捕捉结束、撤退与历史胜利均不计。",
@@ -1375,36 +1330,39 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F019",
-          "quest": "F019",
           "title": "突破地下入口",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "停用行动成果已确认，修复队继续维护通路。",
           "requires": [
-            "F018"
+            {
+              "type": "STEP",
+              "target": "F018"
+            }
           ],
           "objectives": [
             {
               "id": "guard",
               "measure": "EVENT",
-              "code": "VICTORY:F_UNDERGROUND_GUARD",
+              "code": {
+                "type": "VICTORY",
+                "target": "F_UNDERGROUND_GUARD"
+              },
               "amount": 1
             },
             {
               "id": "entrance",
               "measure": "HISTORY",
-              "code": "SCENE:F019_UNLOCK",
+              "code": {
+                "type": "SCENE",
+                "target": "F019_UNLOCK"
+              },
               "amount": 1
             }
           ],
@@ -1419,15 +1377,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后击败35级地下封印守卫，并在前庭现场固定地下入口。战斗与操作都完成后回城报告。",
             "accepted": "接取后击败35级地下封印守卫，并在前庭现场固定地下入口。战斗与操作都完成后回城报告。",
@@ -1448,30 +1402,30 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F020",
-          "quest": "F020",
           "title": "开启主线副本",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "停用行动成果已确认，修复队继续维护通路。",
           "requires": [
-            "F019"
+            {
+              "type": "STEP",
+              "target": "F019"
+            }
           ],
           "objectives": [
             {
               "id": "arrival",
               "measure": "EVENT",
-              "code": "VISIT:F_SEAL_FORECOURT",
+              "code": {
+                "type": "VISIT",
+                "target": "F_SEAL_FORECOURT"
+              },
               "amount": 1
             }
           ],
@@ -1486,15 +1440,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后到火山封印前庭确认补给与退路，再回城报告，开放36级单人三首领火山封印室。",
             "accepted": "接取后到火山封印前庭确认补给与退路，再回城报告，开放36级单人三首领火山封印室。",
@@ -1515,30 +1465,29 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F021",
-          "quest": "F021",
           "title": "设施守卫",
           "location": "F_SEAL_FORECOURT",
-          "npcId": null,
           "label": "确认停用行动成果",
           "dialogue": "熔门设施守卫已被击败，节点行动成果已记录。",
           "requires": [
-            "F020"
+            {
+              "type": "STEP",
+              "target": "F020"
+            }
           ],
           "objectives": [
             {
               "id": "stage",
               "measure": "EVENT",
-              "code": "VICTORY:F_SEAL_OUTER",
+              "code": {
+                "type": "VICTORY",
+                "target": "F_SEAL_OUTER"
+              },
               "amount": 1
             }
           ],
@@ -1553,15 +1502,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "AUTO",
           "acceptance": {
             "location": "F_SEAL_FORECOURT",
             "npcId": null
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "environmental": true,
           "conversations": {
             "offer": "在前庭接取本阶段任务，进入单人火山封印室击败熔门设施守卫。只记录接取后的指定阶段胜利，获胜自动结算，下一场前接取下一阶段任务。",
@@ -1583,30 +1528,29 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F022",
-          "quest": "F022",
           "title": "灾厄造物",
           "location": "F_SEAL_FORECOURT",
-          "npcId": null,
           "label": "确认停用行动成果",
           "dialogue": "灼裂灾厄造物已被击败，节点行动成果已记录。",
           "requires": [
-            "F021"
+            {
+              "type": "STEP",
+              "target": "F021"
+            }
           ],
           "objectives": [
             {
               "id": "stage",
               "measure": "EVENT",
-              "code": "VICTORY:F_SEAL_CREATION",
+              "code": {
+                "type": "VICTORY",
+                "target": "F_SEAL_CREATION"
+              },
               "amount": 1
             }
           ],
@@ -1621,15 +1565,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "AUTO",
           "acceptance": {
             "location": "F_SEAL_FORECOURT",
             "npcId": null
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "environmental": true,
           "conversations": {
             "offer": "在前庭接取本阶段任务，进入单人火山封印室击败灼裂灾厄造物。只记录接取后的指定阶段胜利，获胜自动结算，下一场前接取下一阶段任务。",
@@ -1651,30 +1591,29 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F023",
-          "quest": "F023",
           "title": "火山节点首领",
           "location": "F_SEAL_FORECOURT",
-          "npcId": null,
           "label": "确认停用行动成果",
           "dialogue": "过载火山节点已被击败，节点行动成果已记录。",
           "requires": [
-            "F022"
+            {
+              "type": "STEP",
+              "target": "F022"
+            }
           ],
           "objectives": [
             {
               "id": "stage",
               "measure": "EVENT",
-              "code": "VICTORY:F_SEAL_CORE",
+              "code": {
+                "type": "VICTORY",
+                "target": "F_SEAL_CORE"
+              },
               "amount": 1
             }
           ],
@@ -1689,15 +1628,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "AUTO",
           "acceptance": {
             "location": "F_SEAL_FORECOURT",
             "npcId": null
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "environmental": true,
           "conversations": {
             "offer": "在前庭接取本阶段任务，进入单人火山封印室击败过载火山节点。只记录接取后的指定阶段胜利，获胜自动结算，下一场前接取下一阶段任务。",
@@ -1719,36 +1654,39 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F024",
-          "quest": "F024",
           "title": "取得核心位置",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "核心位置记录已接收。四城节点连接同一处灾厄核心，工匠已整理联合准备档案。",
           "requires": [
-            "F023"
+            {
+              "type": "STEP",
+              "target": "F023"
+            }
           ],
           "objectives": [
             {
               "id": "recovered",
               "measure": "HISTORY",
-              "code": "SCENE:F024_RECOVER",
+              "code": {
+                "type": "SCENE",
+                "target": "F024_RECOVER"
+              },
               "amount": 1
             },
             {
               "id": "record",
               "measure": "HOLDING",
-              "code": "ITEM:F_CORE_LOCATION",
+              "code": {
+                "type": "ITEM",
+                "target": "F_CORE_LOCATION"
+              },
               "amount": 1
             }
           ],
@@ -1773,15 +1711,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "在火山封印前庭现场取出核心位置记录，带回城里交付。现场回收和持有实物都需要，交付消费记录并领取联合准备档案。",
             "accepted": "在火山封印前庭现场取出核心位置记录，带回城里交付。现场回收和持有实物都需要，交付消费记录并领取联合准备档案。",
@@ -1802,30 +1736,30 @@
       ],
       "abandonable": false,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F025",
-          "quest": "F025",
           "title": "发起联合准备",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认停用行动成果",
           "dialogue": "火山节点已稳定，四城共同启动联合准备。你将独自进入灾厄核心，其他人负责物资与修复通路。",
           "requires": [
-            "F024"
+            {
+              "type": "STEP",
+              "target": "F024"
+            }
           ],
           "objectives": [
             {
               "id": "dossier",
               "measure": "HOLDING",
-              "code": "ITEM:F_JOINT_DOSSIER",
+              "code": {
+                "type": "ITEM",
+                "target": "F_JOINT_DOSSIER"
+              },
               "amount": 1
             }
           ],
@@ -1840,15 +1774,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "持有四城联合准备档案，向赫尔曼确认行动计划。档案保留，各城将共同准备修复物资，你继续独自深入灾厄核心。",
             "accepted": "持有四城联合准备档案，向赫尔曼确认行动计划。档案保留，各城将共同准备修复物资，你继续独自深入灾厄核心。",

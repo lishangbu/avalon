@@ -41,7 +41,7 @@ class StoryOpeningQuestRuntimeTest extends SpringIntegrationTest {
 	@Test
 	void openingRequiresFormalAcceptanceAndNewArrivalAndReplaysWithoutReward() {
 		String name = "op_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
-		registrations.register(name, "Opening-test-1234", "开篇测试");
+		registrations.register(name, "Opening-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		move(owner, "STONE_PATH");

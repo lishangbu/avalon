@@ -75,7 +75,8 @@ public class BattleSkillEffects {
 				actor.setCleanseRound(state.getRound());
 			}
 			state.getLog()
-				.add(actor.getName() + "使用" + context.skill().id() + "，恢复" + target.getName() + " " + healing + "生命。");
+				.add(actor.getName() + "使用" + context.skill().name() + "，恢复" + target.getName() + " " + healing
+						+ "生命。");
 		}));
 		handlers.add(handler("COVER", (effect, context) -> {
 			var state = context.state();
@@ -107,7 +108,7 @@ public class BattleSkillEffects {
 		var original = context.skill();
 		var skill = new BattleSkill(original.id(), List.of(effect), original.element(), original.attack(),
 				original.defense(), original.mana(), original.cooldown(), original.priority(), original.target(),
-				original.lowHealthPower(), original.description());
+				original.lowHealthPower(), original.description(), original.name());
 		// 每项攻击仍抽取一次波动值，保持已有种子对应的抽样顺序及战斗结果。
 		attacks.apply(context.state(), context.actor(), context.targets(), skill, context.area(),
 				.9375 + context.random().nextDouble() * .125, context.defending(), context.covers());

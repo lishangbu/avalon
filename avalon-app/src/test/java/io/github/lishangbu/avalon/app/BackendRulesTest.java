@@ -98,7 +98,7 @@ class BackendRulesTest extends SpringIntegrationTest {
 	@Test
 	void tenthLevelOpensSixthPositionAndFullFailureRollsBack() {
 		String name = "cap_" + UUID.randomUUID().toString().replace("-", "").substring(0, 10);
-		registration.register(name, "Capacity-test-123", "test");
+		registration.register(name, "Capacity-test-123", "晨露浏览器");
 		long owner = accountQueries.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> {
@@ -134,7 +134,7 @@ class BackendRulesTest extends SpringIntegrationTest {
 		String username = "atomic_" + UUID.randomUUID().toString().replace("-", "").substring(0, 10);
 		transactions.run(() -> {
 			em.createNativeQuery("CREATE FUNCTION reject_test_session() RETURNS trigger"
-					+ " LANGUAGE plpgsql AS $$ BEGIN IF" + " NEW.label='reject-registration-test' THEN RAISE"
+					+ " LANGUAGE plpgsql AS $$ BEGIN IF" + " NEW.label='reject-registration-device' THEN RAISE"
 					+ " EXCEPTION 'test session failure'; END IF;" + " RETURN NEW; END $$")
 				.executeUpdate();
 			em.createNativeQuery("CREATE TRIGGER reject_test_session BEFORE INSERT ON"
@@ -143,7 +143,7 @@ class BackendRulesTest extends SpringIntegrationTest {
 		});
 		try {
 			assertThrows(RuntimeException.class,
-					() -> registration.register(username, "Atomic-test-1234", "reject-registration-test"));
+					() -> registration.register(username, "Atomic-test-1234", "reject-registration-device"));
 			transactions.run(() -> assertEquals(0L,
 					em.createQuery("select count(a) from Account a where" + " username=:name", Long.class)
 						.setParameter("name", username)
@@ -155,7 +155,7 @@ class BackendRulesTest extends SpringIntegrationTest {
 				em.createNativeQuery("DROP FUNCTION reject_test_session()").executeUpdate();
 			});
 		}
-		assertNotNull(registration.register(username, "Atomic-test-1234", "test").accessToken());
+		assertNotNull(registration.register(username, "Atomic-test-1234", "晨露浏览器").accessToken());
 	}
 
 	/**
@@ -166,7 +166,7 @@ class BackendRulesTest extends SpringIntegrationTest {
 		client.get().uri("/api/inventory").exchange().expectStatus().isEqualTo(401);
 		client.get().uri("/api/creatures").exchange().expectStatus().isEqualTo(401);
 		String name = "empty_" + UUID.randomUUID().toString().replace("-", "").substring(0, 10);
-		var tokens = registration.register(name, "Domain-test-1234", "test");
+		var tokens = registration.register(name, "Domain-test-1234", "晨露浏览器");
 		for (String route : List.of("/api/inventory", "/api/creatures"))
 			client.get()
 				.uri(route)

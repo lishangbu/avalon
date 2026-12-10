@@ -123,7 +123,7 @@ class ManufacturingInventoryTest extends SpringIntegrationTest {
 	/** 局部资产回归只准备角色和商店地点，正式丢弃仍执行完整事务校验。 */
 	private long discardActor() {
 		String username = "discard_" + UUID.randomUUID().toString().substring(0, 8);
-		registrations.register(username, "Inventory-test-1234", "测试");
+		registrations.register(username, "Inventory-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(username);
 		characters.create(owner, "丢弃" + username.substring(8), "WARRIOR");
 		transactions.run(() -> jdbc.sql("UPDATE player_character SET location='CITY_SHOP' WHERE account_id=:owner")
@@ -139,7 +139,7 @@ class ManufacturingInventoryTest extends SpringIntegrationTest {
 	@Test
 	void collectionCleanupReturnsToQuestCity() {
 		String username = "rare_city_" + UUID.randomUUID().toString().substring(0, 8);
-		registrations.register(username, "Inventory-test-1234", "测试");
+		registrations.register(username, "Inventory-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(username);
 		characters.create(owner, "收藏地点回归", "WARRIOR");
 		transactions.run(() -> {
@@ -157,7 +157,7 @@ class ManufacturingInventoryTest extends SpringIntegrationTest {
 	@Test
 	void rareCollectionOnlyPurchasesMissingSealsInOccupiedBag() {
 		String username = "rare_bag_" + UUID.randomUUID().toString().substring(0, 8);
-		registrations.register(username, "Inventory-test-1234", "测试");
+		registrations.register(username, "Inventory-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(username);
 		characters.create(owner, "收藏补给库存回归", "WARRIOR");
 		transactions.run(() -> {
@@ -185,7 +185,7 @@ class ManufacturingInventoryTest extends SpringIntegrationTest {
 	@Test
 	void stageCleanupPreservesReservesToolsPotionsAndBlueprintAndPaysConfiguredPrices() {
 		String username = "bag_stage_0" + UUID.randomUUID().toString().substring(0, 8);
-		registrations.register(username, "Inventory-test-1234", "测试");
+		registrations.register(username, "Inventory-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(username);
 		characters.create(owner, "制造库存回归", "WARRIOR");
 		transactions.run(() -> {
@@ -224,7 +224,7 @@ class ManufacturingInventoryTest extends SpringIntegrationTest {
 	@Test
 	void jointCleanupFreesHistoricalMaterialSlotsAndKeepsDeliverySupplies() {
 		String username = "joint_bag_0" + UUID.randomUUID().toString().substring(0, 8);
-		registrations.register(username, "Inventory-test-1234", "测试");
+		registrations.register(username, "Inventory-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(username);
 		characters.create(owner, "联合物资库存回归", "WARRIOR");
 		transactions.run(() -> {

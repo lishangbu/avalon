@@ -53,7 +53,7 @@ class AcademyTrainingFlowTest extends SpringIntegrationTest {
 	@Test
 	void captureProjectionUsesTemporaryItemsAndNeverCreatesAssets() {
 		String name = "cap_" + UUID.randomUUID().toString().replace("-", "").substring(0, 9);
-		registrations.register(name, "Academy-test-1234", "测试");
+		registrations.register(name, "Academy-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "MAGE");
 		transactions.run(() -> {
@@ -122,7 +122,7 @@ class AcademyTrainingFlowTest extends SpringIntegrationTest {
 	@Test
 	void borrowedCourseUsesItsOwnFactsAndNeverCreatesRealPetsOrRewards() {
 		String name = "aca_" + UUID.randomUUID().toString().replace("-", "").substring(0, 9);
-		registrations.register(name, "Academy-test-1234", "测试");
+		registrations.register(name, "Academy-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "MAGE");
 		transactions.run(() -> {

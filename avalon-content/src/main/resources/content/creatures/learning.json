@@ -1,300 +1,306 @@
 {
   "$schema": "../schemas/learning.schema.json",
   "pools": {
-    "GALE_FALCON": [
-      "风刃",
-      "逆风",
-      "水弹",
-      "光幕",
-      "疾风刃"
-    ],
-    "FLAME_SPIRIT_RABBIT": [
-      "火球术",
-      "烈焰冲击",
-      "暗影箭",
-      "微疗",
-      "烈焰风暴"
-    ],
-    "CLAW_CAT": [
-      "水弹",
-      "微疗",
-      "惩击",
-      "光幕"
-    ],
-    "STONE_GOLEM": [
-      "碎岩击",
-      "掩护",
-      "雷牙",
-      "光幕"
-    ],
-    "SPROUT": [
-      "藤鞭",
-      "微疗",
-      "水弹",
-      "光幕"
-    ],
-    "THUNDER_LIZARD": [
-      "雷牙",
-      "掩护",
-      "碎岩击",
-      "藤鞭"
-    ],
-    "GALE_SPARROW": [
-      "风刃",
-      "逆风",
-      "水弹",
-      "光幕"
-    ],
-    "FLAME_RABBIT": [
-      "火球术",
-      "烈焰冲击",
-      "暗影箭",
-      "微疗"
-    ],
-    "SHADOWTAIL_FOX": [
-      "暗影箭",
-      "微疗",
-      "火球术",
-      "惩击"
-    ],
-    "DUSKTAIL_FOX": [
-      "暗影箭",
-      "微疗",
-      "火球术",
-      "惩击"
-    ],
-    "NIGHTSHADOW_FOX": [
-      "暗影箭",
-      "微疗",
-      "火球术",
-      "惩击"
-    ],
-    "SILVERWING_MOTH": [
-      "惩击",
-      "光幕",
-      "风刃",
-      "微疗"
-    ],
-    "MOONHALO_MOTH": [
-      "惩击",
-      "光幕",
-      "风刃",
-      "微疗"
-    ],
-    "MOONLIGHT_MOTH": [
-      "惩击",
-      "光幕",
-      "风刃",
-      "微疗"
-    ],
-    "STREAM_CLAW_CAT": [
-      "水弹",
-      "微疗",
-      "惩击",
-      "光幕"
-    ],
-    "TIDAL_CLAW_CAT": [
-      "水弹",
-      "微疗",
-      "惩击",
-      "光幕",
-      "掩护"
-    ],
-    "BRANCH_SPIRIT": [
-      "藤鞭",
-      "微疗",
-      "水弹",
-      "光幕"
-    ],
-    "ANCIENT_WOOD_GUARD": [
-      "藤鞭",
-      "微疗",
-      "水弹",
-      "光幕",
-      "掩护"
-    ],
-    "STONE_ARMOR_GOLEM": [
-      "碎岩击",
-      "掩护",
-      "雷牙",
-      "光幕"
-    ],
-    "ROCK_GIANT": [
-      "碎岩击",
-      "掩护",
-      "雷牙",
-      "光幕"
-    ],
-    "THUNDERCREST_LIZARD": [
-      "雷牙",
-      "掩护",
-      "碎岩击",
-      "藤鞭"
-    ],
-    "THUNDERHORN_LIZARD": [
-      "雷牙",
-      "掩护",
-      "碎岩击",
-      "藤鞭",
-      "光幕"
-    ],
-    "BROOK_SPRITE": [
-      "水弹",
-      "微疗",
-      "逆风",
-      "光幕"
-    ],
-    "GREENBEAK": [
-      "藤鞭",
-      "掩护",
-      "雷牙",
-      "碎岩击"
-    ],
-    "HORN_FOAL": [
-      "惩击",
-      "微疗",
-      "水弹",
-      "光幕"
-    ],
-    "ROCKPLATE_BEAST": [
-      "碎岩击",
-      "掩护",
-      "藤鞭",
-      "光幕"
-    ],
-    "SAND_HAWK": [
-      "风刃",
-      "逆风",
-      "掩护",
-      "碎岩击"
-    ],
-    "SHELL_TURTLE": [
-      "水弹",
-      "掩护",
-      "碎岩击",
-      "光幕"
-    ],
-    "THUNDER_LEOPARD": [
-      "雷牙",
-      "掩护",
-      "藤鞭",
-      "碎岩击"
-    ],
-    "WATER_VINE": [
-      "水弹",
-      "藤鞭",
-      "微疗",
-      "掩护"
-    ],
-    "WHIRL_SPIRIT": [
-      "风刃",
-      "逆风",
-      "水弹",
-      "光幕"
-    ],
-    "WHITE_CRANE": [
-      "风刃",
-      "微疗",
-      "惩击",
-      "光幕"
-    ],
-    "CLEARWATER_SPRITE": [
-      "水弹",
-      "微疗",
-      "逆风",
-      "光幕"
-    ],
-    "RIVER_VINE": [
-      "水弹",
-      "藤鞭",
-      "微疗",
-      "掩护"
-    ],
-    "BLUEFIN_FISH": [
-      "水弹",
-      "微疗",
-      "逆风",
-      "暗影箭"
-    ],
-    "BLUE_SPIDER": [
-      "水弹",
-      "掩护",
-      "雷牙",
-      "逆风",
-      "毒液"
-    ],
-    "EMBER_SPIRIT": [
-      "火球术",
-      "微疗",
-      "烈焰冲击",
-      "惩击"
-    ],
-    "MARSH_SCALE": [
-      "碎岩击",
-      "掩护",
-      "水弹",
-      "藤鞭"
-    ],
-    "MUDSTONE_SPIRIT": [
-      "碎岩击",
-      "掩护",
-      "雷牙",
-      "光幕"
-    ],
-    "RED_BEAR": [
-      "火球术",
-      "掩护",
-      "碎岩击",
-      "雷牙",
-      "烈焰爪"
-    ],
-    "SOFTEAR_BEAST": [
-      "风刃",
-      "掩护",
-      "逆风",
-      "惩击"
-    ],
-    "SPRING_SPIRIT": [
-      "水弹",
-      "微疗",
-      "藤鞭",
-      "光幕"
-    ],
-    "THUNDER_ORB": [
-      "雷牙",
-      "掩护",
-      "藤鞭",
-      "碎岩击"
-    ],
-    "TUSK_BOAR": [
-      "碎岩击",
-      "掩护",
-      "藤鞭",
-      "雷牙"
-    ],
-    "BRISTLE_BOAR": [
-      "碎岩击",
-      "掩护",
-      "藤鞭",
-      "雷牙"
-    ],
-    "SPRING_KEEPER": [
-      "水弹",
-      "微疗",
-      "藤鞭",
-      "光幕"
-    ],
-    "MUD_ARMOR_SPIRIT": [
-      "碎岩击",
-      "掩护",
-      "雷牙",
-      "光幕"
-    ],
-    "LONGFIN_FISH": [
-      "水弹",
-      "微疗",
-      "逆风",
-      "暗影箭"
-    ]
+    "GALE_FALCON": {
+      "inherits": "GALE_SPARROW",
+      "additions": [
+        "疾风刃"
+      ]
+    },
+    "FLAME_SPIRIT_RABBIT": {
+      "inherits": "FLAME_RABBIT",
+      "additions": [
+        "烈焰风暴"
+      ]
+    },
+    "CLAW_CAT": {
+      "additions": [
+        "水弹",
+        "微疗",
+        "惩击",
+        "光幕"
+      ]
+    },
+    "STONE_GOLEM": {
+      "additions": [
+        "碎岩击",
+        "掩护",
+        "雷牙",
+        "光幕"
+      ]
+    },
+    "SPROUT": {
+      "additions": [
+        "藤鞭",
+        "微疗",
+        "水弹",
+        "光幕"
+      ]
+    },
+    "THUNDER_LIZARD": {
+      "additions": [
+        "雷牙",
+        "掩护",
+        "碎岩击",
+        "藤鞭"
+      ]
+    },
+    "GALE_SPARROW": {
+      "additions": [
+        "风刃",
+        "逆风",
+        "水弹",
+        "光幕"
+      ]
+    },
+    "FLAME_RABBIT": {
+      "additions": [
+        "火球术",
+        "烈焰冲击",
+        "暗影箭",
+        "微疗"
+      ]
+    },
+    "SHADOWTAIL_FOX": {
+      "additions": [
+        "暗影箭",
+        "微疗",
+        "火球术",
+        "惩击"
+      ]
+    },
+    "DUSKTAIL_FOX": {
+      "inherits": "SHADOWTAIL_FOX"
+    },
+    "NIGHTSHADOW_FOX": {
+      "inherits": "DUSKTAIL_FOX"
+    },
+    "SILVERWING_MOTH": {
+      "inherits": "MOONLIGHT_MOTH"
+    },
+    "MOONHALO_MOTH": {
+      "inherits": "SILVERWING_MOTH"
+    },
+    "MOONLIGHT_MOTH": {
+      "additions": [
+        "惩击",
+        "光幕",
+        "风刃",
+        "微疗"
+      ]
+    },
+    "STREAM_CLAW_CAT": {
+      "inherits": "CLAW_CAT"
+    },
+    "TIDAL_CLAW_CAT": {
+      "inherits": "STREAM_CLAW_CAT",
+      "additions": [
+        "掩护"
+      ]
+    },
+    "BRANCH_SPIRIT": {
+      "inherits": "SPROUT"
+    },
+    "ANCIENT_WOOD_GUARD": {
+      "inherits": "BRANCH_SPIRIT",
+      "additions": [
+        "掩护"
+      ]
+    },
+    "STONE_ARMOR_GOLEM": {
+      "inherits": "STONE_GOLEM"
+    },
+    "ROCK_GIANT": {
+      "inherits": "STONE_ARMOR_GOLEM"
+    },
+    "THUNDERCREST_LIZARD": {
+      "inherits": "THUNDER_LIZARD"
+    },
+    "THUNDERHORN_LIZARD": {
+      "inherits": "THUNDERCREST_LIZARD",
+      "additions": [
+        "光幕"
+      ]
+    },
+    "BROOK_SPRITE": {
+      "additions": [
+        "水弹",
+        "微疗",
+        "逆风",
+        "光幕"
+      ]
+    },
+    "GREENBEAK": {
+      "additions": [
+        "藤鞭",
+        "掩护",
+        "雷牙",
+        "碎岩击"
+      ]
+    },
+    "HORN_FOAL": {
+      "additions": [
+        "惩击",
+        "微疗",
+        "水弹",
+        "光幕"
+      ]
+    },
+    "ROCKPLATE_BEAST": {
+      "additions": [
+        "碎岩击",
+        "掩护",
+        "藤鞭",
+        "光幕"
+      ]
+    },
+    "SAND_HAWK": {
+      "additions": [
+        "风刃",
+        "逆风",
+        "掩护",
+        "碎岩击"
+      ]
+    },
+    "SHELL_TURTLE": {
+      "additions": [
+        "水弹",
+        "掩护",
+        "碎岩击",
+        "光幕"
+      ]
+    },
+    "THUNDER_LEOPARD": {
+      "additions": [
+        "雷牙",
+        "掩护",
+        "藤鞭",
+        "碎岩击"
+      ]
+    },
+    "WATER_VINE": {
+      "additions": [
+        "水弹",
+        "藤鞭",
+        "微疗",
+        "掩护"
+      ]
+    },
+    "WHIRL_SPIRIT": {
+      "additions": [
+        "风刃",
+        "逆风",
+        "水弹",
+        "光幕"
+      ]
+    },
+    "WHITE_CRANE": {
+      "additions": [
+        "风刃",
+        "微疗",
+        "惩击",
+        "光幕"
+      ]
+    },
+    "CLEARWATER_SPRITE": {
+      "inherits": "BROOK_SPRITE"
+    },
+    "RIVER_VINE": {
+      "inherits": "WATER_VINE"
+    },
+    "BLUEFIN_FISH": {
+      "additions": [
+        "水弹",
+        "微疗",
+        "逆风",
+        "暗影箭"
+      ]
+    },
+    "BLUE_SPIDER": {
+      "additions": [
+        "水弹",
+        "掩护",
+        "雷牙",
+        "逆风",
+        "毒液"
+      ]
+    },
+    "EMBER_SPIRIT": {
+      "additions": [
+        "火球术",
+        "微疗",
+        "烈焰冲击",
+        "惩击"
+      ]
+    },
+    "MARSH_SCALE": {
+      "additions": [
+        "碎岩击",
+        "掩护",
+        "水弹",
+        "藤鞭"
+      ]
+    },
+    "MUDSTONE_SPIRIT": {
+      "additions": [
+        "碎岩击",
+        "掩护",
+        "雷牙",
+        "光幕"
+      ]
+    },
+    "RED_BEAR": {
+      "additions": [
+        "火球术",
+        "掩护",
+        "碎岩击",
+        "雷牙",
+        "烈焰爪"
+      ]
+    },
+    "SOFTEAR_BEAST": {
+      "additions": [
+        "风刃",
+        "掩护",
+        "逆风",
+        "惩击"
+      ]
+    },
+    "SPRING_SPIRIT": {
+      "additions": [
+        "水弹",
+        "微疗",
+        "藤鞭",
+        "光幕"
+      ]
+    },
+    "THUNDER_ORB": {
+      "additions": [
+        "雷牙",
+        "掩护",
+        "藤鞭",
+        "碎岩击"
+      ]
+    },
+    "TUSK_BOAR": {
+      "additions": [
+        "碎岩击",
+        "掩护",
+        "藤鞭",
+        "雷牙"
+      ]
+    },
+    "BRISTLE_BOAR": {
+      "inherits": "TUSK_BOAR"
+    },
+    "SPRING_KEEPER": {
+      "inherits": "SPRING_SPIRIT"
+    },
+    "MUD_ARMOR_SPIRIT": {
+      "inherits": "MUDSTONE_SPIRIT"
+    },
+    "LONGFIN_FISH": {
+      "inherits": "BLUEFIN_FISH"
+    }
   }
 }

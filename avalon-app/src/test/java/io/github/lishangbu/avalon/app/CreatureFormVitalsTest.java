@@ -51,7 +51,7 @@ class CreatureFormVitalsTest extends SpringIntegrationTest {
 	private CreatureFormChanged ready() {
 		// 测试账号使用数字隔开前缀和随机串，避免严格短词在拼接处随机命中。
 		String name = "form_0" + UUID.randomUUID().toString().substring(0, 8);
-		registrations.register(name, "Form-test-1234", "测试");
+		registrations.register(name, "Form-test-1234", "晨露浏览器");
 		owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		return transactions.call(() -> {

@@ -67,8 +67,8 @@ class ContentDetailsTest extends SpringIntegrationTest {
 	@Test
 	void individualStatsRequireOwnershipAndExposeSevenIntegers() {
 		String suffix = UUID.randomUUID().toString().substring(0, 8);
-		var first = registrations.register("detail_a_" + suffix, "Details-test-1234", "测试");
-		var second = registrations.register("detail_b_" + suffix, "Details-test-1234", "测试");
+		var first = registrations.register("detail_a_" + suffix, "Details-test-1234", "晨露浏览器");
+		var second = registrations.register("detail_b_" + suffix, "Details-test-1234", "晨露浏览器");
 		long owner = accounts.accountId("detail_a_" + suffix);
 		characters.create(owner, "图鉴甲" + suffix, "WARRIOR");
 		characters.create(accounts.accountId("detail_b_" + suffix), "图鉴乙" + suffix, "MAGE");
@@ -95,9 +95,9 @@ class ContentDetailsTest extends SpringIntegrationTest {
 	void readingKnownRewardDoesNotAcceptAndFutureRewardsStayHidden() {
 		// 测试账号使用数字隔开前缀和随机串，避免严格短词在拼接处随机命中。
 		String username = "details_0" + UUID.randomUUID().toString().substring(0, 8);
-		registrations.register(username, "Details-test-1234", "测试");
+		registrations.register(username, "Details-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(username);
-		characters.create(owner, "说明测试", "WARRIOR");
+		characters.create(owner, "晨露旅人", "WARRIOR");
 		var before = quests.state(owner);
 		assertTrue(rewards.items(owner, "O001").isEmpty());
 		assertEquals(before, quests.state(owner));

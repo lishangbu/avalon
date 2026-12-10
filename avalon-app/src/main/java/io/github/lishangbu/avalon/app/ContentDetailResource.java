@@ -77,7 +77,7 @@ public class ContentDetailResource {
 			var text = abilitySlots.description(code);
 			if (text == null)
 				throw new BusinessException(404, "特性不存在");
-			return new ContentDetailDetail(code, text, List.of());
+			return new ContentDetailDetail(abilitySlots.name(code), text, List.of());
 		}
 		if ("skill".equals(kind)) {
 			var skill = battles.skill(code);
@@ -109,7 +109,7 @@ public class ContentDetailResource {
 				rules.add("命中时目标生命不高于" + skill.lowHealthPower().percent() + "%时，威力为" + skill.lowHealthPower().power());
 			if ("SLOW".equals(skill.primaryKind()))
 				rules.add("目标速度降低20%，持续本回合及随后两回合；本回合已经确定的行动顺序不重排");
-			return new ContentDetailDetail(code, battles.skill(code).description(), rules);
+			return new ContentDetailDetail(skill.name(), skill.description(), rules);
 		}
 		if (!"item".equals(kind))
 			throw new BusinessException(404, "详情类型不存在");
@@ -126,7 +126,7 @@ public class ContentDetailResource {
 			rules.add("穿戴等级：" + equipment.level());
 			stats.forEach((key, value) -> rules.add("基础" + labels.get(key) + "：+" + value));
 			return new ContentDetailDetail(equipment.names().getOrDefault(profession, equipment.name()),
-					"穿戴后提供装备属性。以下为适用当前职业的未强化基础属性；已有装备的强化、职业限制、绑定与回收价格以实例详情为准。", rules);
+					itemDescriptions.description(code) + "以下为适用当前职业的未强化基础属性；已有装备的强化、职业限制、绑定与回收价格以实例详情为准。", rules);
 		}
 		if (!items.hasItem(code))
 			throw new BusinessException(404, "道具不存在");

@@ -47,7 +47,7 @@ class ProductionCreatureResourceTest extends SpringIntegrationTest {
 
 	private long owner() {
 		String name = "gather_" + UUID.randomUUID().toString().substring(0, 8);
-		registrations.register(name, "Gather-test-12345", "测试");
+		registrations.register(name, "Gather-test-12345", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> creatures.grant(owner, "GATHER_PET", "SPROUT"));

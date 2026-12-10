@@ -68,7 +68,7 @@ class CreatureCustodyTest extends SpringIntegrationTest {
 
 	private long ready() {
 		String name = "cust_" + UUID.randomUUID().toString().replace("-", "").substring(0, 10);
-		registrations.register(name, "Custody-test-1234", "测试");
+		registrations.register(name, "Custody-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		// 保留一只同级出战伙伴，托管测试不能通过清空全部可用伙伴来绕过恢复路线保护。

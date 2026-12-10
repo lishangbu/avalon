@@ -148,7 +148,7 @@ class EquipmentFlowTest extends SpringIntegrationTest {
 
 	private long ready(String profession) {
 		String name = "gear_" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
-		registrations.register(name, "Equipment-test-1234", "测试");
+		registrations.register(name, "Equipment-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, profession);
 		return owner;

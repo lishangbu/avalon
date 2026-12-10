@@ -192,7 +192,7 @@ class ContentLoaderTest {
 		document.put("start", "DOES_NOT_EXIST");
 		assertDoesNotThrow(() -> ContentLoader.validate("/content/world/opening.json", document));
 		document.remove("$schema");
-		var definition = MAPPER.convertValue(document, WorldDefinition.class);
+		var definition = ContentLoader.convert(document, WorldDefinition.class);
 		assertThrows(IllegalArgumentException.class, () -> WorldCatalog.validate(definition));
 	}
 

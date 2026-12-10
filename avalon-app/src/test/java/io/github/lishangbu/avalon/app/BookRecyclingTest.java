@@ -50,7 +50,7 @@ class BookRecyclingTest extends SpringIntegrationTest {
 
 	Player ready() {
 		String name = "book_" + UUID.randomUUID().toString().substring(0, 8);
-		var token = registration.register(name, "Book-recycle-123", "测试").accessToken();
+		var token = registration.register(name, "Book-recycle-123", "晨露浏览器").accessToken();
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		location(owner, "SUPPLY_SHOP");

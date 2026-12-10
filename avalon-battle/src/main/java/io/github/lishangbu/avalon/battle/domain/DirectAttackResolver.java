@@ -75,7 +75,7 @@ public class DirectAttackResolver {
 			if (DefensiveAbilityPolicy.absorb(receiver, skill)) {
 				if (!receiver.getObservedImmunities().contains(skill.element()))
 					receiver.getObservedImmunities().add(skill.element());
-				state.getLog().add(receiver.getName() + "的" + receiver.effect() + "使" + skill.id() + "无效。");
+				state.getLog().add(receiver.getName() + "的" + receiver.effect() + "使" + skill.name() + "无效。");
 				continue;
 			}
 			// 复制等临时免疫消失后，以已观察到的正常命中更新野生决策记忆。
@@ -111,8 +111,8 @@ public class DirectAttackResolver {
 			if ("铁刺".equals(receiver.effect()) && Set.of("普攻", "藤鞭", "雷牙", "烈焰爪").contains(skill.id()))
 				thorns.put(receiver.getId(), receiver);
 			state.getLog()
-				.add(attacker.getName() + "使用" + skill.id() + "，" + (covered ? "由" : "命中") + receiver.getName() + "承受 "
-						+ loss + "伤害" + (absorbed + ward > 0 ? "，护盾吸收 " + (absorbed + ward) : "") + "。");
+				.add(attacker.getName() + "使用" + skill.name() + "，" + (covered ? "由" : "命中") + receiver.getName()
+						+ "承受 " + loss + "伤害" + (absorbed + ward > 0 ? "，护盾吸收 " + (absorbed + ward) : "") + "。");
 			if (skill.primaryKind().equals("SLOW") && !receiver.isMechanism() && !"强行".equals(attacker.effect()))
 				receiver.installStatus(new CombatStatus("SLOW", attacker.getId(), state.getRound(),
 						state.getRound() + 2, 20, Map.of(), Map.of()), CombatStatusStacking.REPLACE, 20);

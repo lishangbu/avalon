@@ -87,7 +87,7 @@ class DungeonPersistenceTest extends SpringIntegrationTest {
 		List<Long> heroes = new ArrayList<>();
 		for (int i = 0; i < 3; i++) {
 			String name = "d_" + UUID.randomUUID().toString().replace("-", "").substring(0, 10);
-			registration.register(name, "Dungeon-database-123", "test");
+			registration.register(name, "Dungeon-database-123", "晨露浏览器");
 			long owner = accounts.accountId(name);
 			long character = Long.parseLong(characters.create(owner, name, "WARRIOR").id());
 			owners.add(owner);

@@ -118,10 +118,10 @@
                   "$ref": "common.schema.json#/$defs/text"
                 },
                 "requiredFact": {
-                  "$ref": "common.schema.json#/$defs/text"
+                  "$ref": "common.schema.json#/$defs/factReference"
                 },
                 "closedByFact": {
-                  "$ref": "common.schema.json#/$defs/text"
+                  "$ref": "common.schema.json#/$defs/factReference"
                 }
               },
               "required": [
@@ -147,13 +147,12 @@
             "description": "相邻地点编号，只允许沿已配置道路移动。"
           },
           "requiredFact": {
-            "$ref": "common.schema.json#/$defs/text",
-            "description": "进入地点需要的事实编号。"
+            "$ref": "common.schema.json#/$defs/factReference"
           },
           "requiredFacts": {
             "type": "array",
             "items": {
-              "$ref": "common.schema.json#/$defs/text"
+              "$ref": "common.schema.json#/$defs/factReference"
             },
             "uniqueItems": true,
             "description": "进入地点需要满足其中一个正式任务或场景事实；同时仍需满足requiredFact。"
@@ -173,8 +172,7 @@
             "description": "地点提供的补给、恢复或仓库服务。"
           },
           "closedByFact": {
-            "$ref": "common.schema.json#/$defs/text",
-            "description": "使地点关闭的事实编号。"
+            "$ref": "common.schema.json#/$defs/factReference"
           }
         },
         "required": [

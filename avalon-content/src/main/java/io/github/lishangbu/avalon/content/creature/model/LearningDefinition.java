@@ -5,9 +5,9 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * LearningCatalog 使用的类型化配置，声明pools等数据。 目录加载器负责引用及组合规则校验；此模型保留原字段、默认值和构造约束。
+ * 学习池继承展开后的运行投影；磁盘编辑格式由 LearningSource 声明。
  *
- * @param pools 奖池声明列表
+ * @param pools 按物种编号索引的完整技能学习池
  */
 public record LearningDefinition(Map<String, List<String>> pools) {
 	public LearningDefinition {

@@ -33,7 +33,7 @@ class CultivationMaterialTest extends SpringIntegrationTest {
 
 	private long ready() {
 		String name = "mat_" + UUID.randomUUID().toString().substring(0, 8);
-		registrations.register(name, "Material-test-1234", "测试");
+		registrations.register(name, "Material-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> {

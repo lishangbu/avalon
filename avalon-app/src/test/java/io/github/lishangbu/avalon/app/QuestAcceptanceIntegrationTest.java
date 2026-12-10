@@ -368,7 +368,7 @@ class QuestAcceptanceIntegrationTest {
 
 	private long create(boolean prerequisite) {
 		String name = "accept_" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
-		registration.register(name, "Accept-test-1234", "测试");
+		registration.register(name, "Accept-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		characters.move(owner, "STONE_PATH", charactersRead.find(owner).revision());

@@ -1,0 +1,22 @@
+
+     /\      __     __     /\      _        ___      _   _
+    /  \     \ \   / /    /  \    | |      / _ \    | \ | |
+   / /\ \     \ \ / /    / /\ \   | |     | | | |   |  \| |
+  / ____ \     \ V /    / ____ \  | |___  | |_| |   | |\  |
+ /_/    \_\     \_/    /_/    \_\ |_____|  \___/    |_| \_|
+
+                         /\
+                        /  \
+                        |  |
+                        |  |
+                     ___|  |___
+                    /___    ___\
+                        |  |
+                        |__|
+                       /____\
+
+              The sword is loaded. Roll for initiative!
+              May your loot be epic and your bugs be few.
+
+ :: ${spring.application.name} :: Spring Boot ${spring-boot.version}
+

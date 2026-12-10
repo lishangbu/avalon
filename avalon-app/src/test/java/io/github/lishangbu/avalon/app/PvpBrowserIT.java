@@ -72,7 +72,7 @@ class PvpBrowserIT extends SpringIntegrationTest {
 	JdbcTemplate jdbc;
 
 	private long player(String name) {
-		registrations.register(name, "Pvp-browser-1234", "测试");
+		registrations.register(name, "Pvp-browser-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> {

@@ -52,7 +52,7 @@ class CqrsConcurrencyTest extends SpringIntegrationTest {
 	void queriesDoNotWaitForCharacterWriteLock() throws Exception {
 		// 测试账号使用数字隔开前缀和随机串，避免严格短词在拼接处随机命中。
 		String name = "cqrs_0" + UUID.randomUUID().toString().replace("-", "").substring(0, 10);
-		registration.register(name, "Cqrs-test-password-123", "test");
+		registration.register(name, "Cqrs-test-password-123", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		commands.create(owner, name, "WARRIOR");
 		CountDownLatch locked = new CountDownLatch(1);

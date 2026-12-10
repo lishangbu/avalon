@@ -110,7 +110,8 @@ public class BattleEngine {
 						? new BattleSkillEffect("DAMAGE", Math.addExact(effect.power(), 40)) : effect)
 				.toList();
 			return new BattleSkill(skill.id(), effects, skill.element(), skill.attack(), skill.defense(), skill.mana(),
-					skill.cooldown(), skill.priority(), skill.target(), skill.lowHealthPower(), skill.description());
+					skill.cooldown(), skill.priority(), skill.target(), skill.lowHealthPower(), skill.description(),
+					skill.name());
 		}
 		return skill;
 	}

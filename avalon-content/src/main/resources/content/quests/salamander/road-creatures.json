@@ -10,30 +10,30 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F031",
-          "quest": "F031",
           "title": "工道獠牙野猪",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认火域训练成果",
           "dialogue": "训练成果已记录。工坊停机后，各城训练师正在为幻兽重新确认安全的活动区域。",
           "requires": [
-            "F001"
+            {
+              "type": "STEP",
+              "target": "F001"
+            }
           ],
           "objectives": [
             {
               "id": "capture",
               "measure": "EVENT",
-              "code": "CAPTURE_ENCOUNTER:F_CAPTURE_31",
+              "code": {
+                "type": "CAPTURE_ENCOUNTER",
+                "target": "F_CAPTURE_31"
+              },
               "amount": 1
             }
           ],
@@ -48,15 +48,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后在灰烬工道指定栖息地新捕捉一只獠牙野猪，协助训练师记录停机后的普通幻兽分布。已有、购买或赠送均不能代替，其他遭遇也不计；捕获伙伴归你，高价值影尾狐另行展示。",
             "accepted": "接取后在灰烬工道指定栖息地新捕捉一只獠牙野猪，协助训练师记录停机后的普通幻兽分布。已有、购买或赠送均不能代替，其他遭遇也不计；捕获伙伴归你，高价值影尾狐另行展示。",
@@ -77,30 +73,30 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F032",
-          "quest": "F032",
           "title": "捕捉火域幻兽",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认火域训练成果",
           "dialogue": "训练成果已记录。工坊停机后，各城训练师正在为幻兽重新确认安全的活动区域。",
           "requires": [
-            "F031"
+            {
+              "type": "STEP",
+              "target": "F031"
+            }
           ],
           "objectives": [
             {
               "id": "capture",
               "measure": "EVENT",
-              "code": "CAPTURE_ENCOUNTER:F_CAPTURE_32",
+              "code": {
+                "type": "CAPTURE_ENCOUNTER",
+                "target": "F_CAPTURE_32"
+              },
               "amount": 1
             }
           ],
@@ -115,15 +111,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后在灰烬工道指定栖息地新捕捉一只紫炎兔，协助训练师记录停机后的普通幻兽分布。已有、购买或赠送均不能代替，其他遭遇也不计；捕获伙伴归你，高价值影尾狐另行展示。",
             "accepted": "接取后在灰烬工道指定栖息地新捕捉一只紫炎兔，协助训练师记录停机后的普通幻兽分布。已有、购买或赠送均不能代替，其他遭遇也不计；捕获伙伴归你，高价值影尾狐另行展示。",
@@ -144,30 +136,30 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F033",
-          "quest": "F033",
           "title": "准备高级封印球",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认火域训练成果",
           "dialogue": "训练成果已记录。工坊停机后，各城训练师正在为幻兽重新确认安全的活动区域。",
           "requires": [
-            "F032"
+            {
+              "type": "STEP",
+              "target": "F032"
+            }
           ],
           "objectives": [
             {
               "id": "seals",
               "measure": "HOLDING",
-              "code": "ITEM:SEAL_IV",
+              "code": {
+                "type": "ITEM",
+                "target": "SEAL_IV"
+              },
               "amount": 3
             }
           ],
@@ -182,15 +174,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "准备三个四级封印球，核对持有后保留，适用于后续30至33级普通幻兽，实际捕捉按正常规则消耗。",
             "accepted": "准备三个四级封印球，核对持有后保留，适用于后续30至33级普通幻兽，实际捕捉按正常规则消耗。",
@@ -211,30 +199,30 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F034",
-          "quest": "F034",
           "title": "条件捕捉",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "确认火域训练成果",
           "dialogue": "训练成果已记录。工坊停机后，各城训练师正在为幻兽重新确认安全的活动区域。",
           "requires": [
-            "F033"
+            {
+              "type": "STEP",
+              "target": "F033"
+            }
           ],
           "objectives": [
             {
               "id": "capture",
               "measure": "EVENT",
-              "code": "CAPTURE_ENCOUNTER:F_CAPTURE_34",
+              "code": {
+                "type": "CAPTURE_ENCOUNTER",
+                "target": "F_CAPTURE_34"
+              },
               "amount": 1
             }
           ],
@@ -249,15 +237,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后在灰烬工道指定栖息地新捕捉一只火苗灵，协助训练师记录停机后的普通幻兽分布。已有、购买或赠送均不能代替，其他遭遇也不计；捕获伙伴归你，高价值影尾狐另行展示。",
             "accepted": "接取后在灰烬工道指定栖息地新捕捉一只火苗灵，协助训练师记录停机后的普通幻兽分布。已有、购买或赠送均不能代替，其他遭遇也不计；捕获伙伴归你，高价值影尾狐另行展示。",
@@ -278,30 +262,30 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "F035",
-          "quest": "F035",
           "title": "展示火域伙伴",
           "location": "SALAMANDER_CITY",
           "npcId": "SALAMANDER_FOREMAN",
           "label": "展示已有伙伴（保留）",
           "dialogue": "火苗灵已展示，伙伴仍归你。训练师继续记录封存后的栖息变化。",
           "requires": [
-            "F034"
+            {
+              "type": "STEP",
+              "target": "F034"
+            }
           ],
           "objectives": [
             {
               "id": "owned",
               "measure": "HOLDING",
-              "code": "PET:EMBER_SPIRIT",
+              "code": {
+                "type": "PET",
+                "target": "EMBER_SPIRIT"
+              },
               "amount": 1
             }
           ],
@@ -316,15 +300,11 @@
             }
           ],
           "completes": true,
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "SALAMANDER_CITY",
             "npcId": "SALAMANDER_FOREMAN"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "展示当前拥有的火苗灵。捕捉、交易、赠送及仓库持有均可，无须本次捕捉，不收走伙伴。",
             "accepted": "展示当前拥有的火苗灵。捕捉、交易、赠送及仓库持有均可，无须本次捕捉，不收走伙伴。",

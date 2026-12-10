@@ -91,7 +91,7 @@ class ChatIntegrationTest extends SpringIntegrationTest {
 	private Player player() {
 		String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
 		String name = "聊友0" + suffix;
-		var tokens = registrations.register("chat_0" + suffix, "Chat-test-1234", "聊天测试");
+		var tokens = registrations.register("chat_0" + suffix, "Chat-test-1234", "晨露浏览器");
 		long owner = accounts.accountId("chat_0" + suffix);
 		var c = characters.create(owner, name, "WARRIOR");
 		return new Player(owner, Long.parseLong(c.id()), name, tokens.accessToken());

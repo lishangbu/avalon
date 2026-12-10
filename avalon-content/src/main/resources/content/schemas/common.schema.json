@@ -116,6 +116,45 @@
       },
       "required": [],
       "additionalProperties": false
+    },
+    "factReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "target"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "ACTION",
+            "CAPTURE",
+            "CAPTURE_ENCOUNTER",
+            "CAPTURE_WILD_LOCATION",
+            "CRAFT_PRODUCT",
+            "CRAFT_SUCCESS",
+            "GATHER_NODE",
+            "GATHER_SUCCESS",
+            "ITEM",
+            "KILL_LOCATION",
+            "PET",
+            "QUEST",
+            "QUEST_ACCEPT",
+            "SCENE",
+            "STEP",
+            "TRAINING",
+            "VICTORY",
+            "VICTORY_EQUIPPED_SLOT",
+            "VISIT"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$"
+        }
+      },
+      "description": "结构化条件或事件引用；type 为种类，target 为稳定内容编号。"
     }
   }
 }

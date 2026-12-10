@@ -343,7 +343,7 @@ abstract class QuestRuntimeTestSupport extends SpringIntegrationTest {
 
 	long create() {
 		String name = "qr" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
-		registration.register(name, "Quest-test-1234", "测试");
+		registration.register(name, "Quest-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		return owner;

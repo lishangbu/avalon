@@ -16,6 +16,20 @@ import tools.jackson.databind.json.JsonMapper;
 class ItemDescriptionsTest {
 
 	@Test
+	void setDescriptionsComeFromStructuredBonusesRatherThanRawItemText() {
+		var items = new ItemCatalog(new WorldCatalog());
+		var sets = new EquipmentSetCatalog(items);
+		var descriptions = new ItemDescriptions(items, sets);
+		for (var set : sets.sets()) {
+			for (String code : set.pieces()) {
+				assertFalse(items.item(code).description().contains(set.name() + "："));
+				assertTrue(descriptions.description(code).contains(set.healthPieces() + "件防具增加" + set.health() + "生命"));
+				assertTrue(descriptions.description(code).contains("等级×" + set.shieldPerLevel()));
+			}
+		}
+	}
+
+	@Test
 	void allKindsUseOneEntryAndRawRecordsRoundTripWithoutAddingText() {
 		var world = new WorldCatalog();
 		var potion = new ItemItem("P", "药", "补给。", ItemCategory.CONSUMABLE, ItemConsumableType.POTION,
@@ -27,7 +41,7 @@ class ItemDescriptionsTest {
 		var material = new ItemItem("M", "材料", "材料。", ItemCategory.MATERIAL, null, ItemScope.GENERAL, false, null, null,
 				null, null, null, null);
 		var items = new ItemCatalog(new ItemDefinition(List.of(potion, meal, tool, material)), world);
-		var descriptions = new ItemDescriptions(items);
+		var descriptions = new ItemDescriptions(items, new EquipmentSetCatalog(new ItemCatalog(world)));
 		for (int repeat = 0; repeat < 2; repeat++) {
 			assertEquals("补给。恢复13生命、7魔力。", descriptions.description("P"));
 			assertEquals("食用。恢复17生命、9魔力。", descriptions.description("F"));

@@ -84,7 +84,8 @@ public class BattleQueryService {
 		var skills = hero.getSkills()
 			.stream()
 			.map(catalog::skill)
-			.map(skill -> new CharacterCombatProfileSkill(skill.id(), skill.element(), skill.mana(), skill.cooldown()))
+			.map(skill -> new CharacterCombatProfileSkill(skill.id(), skill.name(), skill.element(), skill.mana(),
+					skill.cooldown()))
 			.toList();
 		return new CharacterCombatProfile(hero.getStats(), skills);
 	}

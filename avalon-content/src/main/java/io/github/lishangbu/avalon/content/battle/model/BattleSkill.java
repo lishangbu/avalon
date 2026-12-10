@@ -7,9 +7,19 @@ import java.util.List;
  * 技能费用与冷却只支付一次，组合效果各自执行；不接受旧effect或顶层power字段。
  */
 public record BattleSkill(String id, List<BattleSkillEffect> effects, String element, String attack, String defense,
-		int mana, int cooldown, int priority, String target, BattleLowHealthPower lowHealthPower, String description) {
+		int mana, int cooldown, int priority, String target, BattleLowHealthPower lowHealthPower, String description,
+		String name) {
+	/** 代码内临时动作以编号作为默认名称；磁盘配置由 Schema 强制提供独立显示名。 */
+	public BattleSkill(String id, List<BattleSkillEffect> effects, String element, String attack, String defense,
+			int mana, int cooldown, int priority, String target, BattleLowHealthPower lowHealthPower,
+			String description) {
+		this(id, effects, element, attack, defense, mana, cooldown, priority, target, lowHealthPower, description, id);
+	}
+
 	/** 防御复制效果列表，空技能拒绝；具体组合约束由宿主启动校验。 */
 	public BattleSkill {
+		if (name == null || name.isBlank())
+			throw new IllegalArgumentException("技能显示名不能为空");
 		effects = List.copyOf(effects);
 		if (effects.isEmpty())
 			throw new IllegalArgumentException("技能必须声明效果");

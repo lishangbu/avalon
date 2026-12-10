@@ -114,7 +114,7 @@ class EnhancementFlowTest extends SpringIntegrationTest {
 
 	private long ready(boolean boundStone) {
 		String name = "enh_" + UUID.randomUUID().toString().substring(0, 8);
-		var token = registrations.register(name, "Enhance-test-1234", "测试").accessToken();
+		var token = registrations.register(name, "Enhance-test-1234", "晨露浏览器").accessToken();
 		long owner = accounts.accountId(name);
 		tokens.put(owner, token);
 		characters.create(owner, name, "WARRIOR");

@@ -68,9 +68,9 @@ async function revoke(device: Awaited<ReturnType<typeof listDevices>>[number]) {
       </section>
       <section aria-label="职业技能">
         <h2>职业技能</h2>
-        <article v-for="skill in profile.data.value.skills" :key="skill.name" class="row">
+        <article v-for="skill in profile.data.value.skills" :key="skill.id" class="row">
           <div class="row-title">
-            <ContentLink kind="skill" :code="skill.name" /><span>{{ skill.element }}</span>
+            <ContentLink kind="skill" :code="skill.id" :name="skill.name" /><span>{{ skill.element }}</span>
           </div>
           <p>魔力 {{ skill.mana }} · {{ skill.cooldown ? `冷却 ${skill.cooldown} 回合` : '无冷却' }}</p>
         </article>

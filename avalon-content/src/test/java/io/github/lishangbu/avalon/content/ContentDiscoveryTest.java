@@ -42,8 +42,8 @@ class ContentDiscoveryTest {
 		var error = assertThrows(IllegalArgumentException.class,
 				() -> QuestDocuments.fromDocuments(Map.of("/content/quests/nom/main.json", document)));
 		assertTrue(error.getMessage().contains("main.json"));
-		assertTrue(error.getMessage().contains(".quest"));
-		step.put("quest", document.path("quests").get(0).path("id").asString());
+		assertTrue(error.getMessage().contains("quest"));
+		step.remove("quest");
 		((ObjectNode) step.path("conversations")).put("offre", "typo");
 		error = assertThrows(IllegalArgumentException.class,
 				() -> QuestDocuments.fromDocuments(Map.of("/content/quests/nom/main.json", document)));

@@ -1,6 +1,7 @@
 package io.github.lishangbu.avalon.content.quest;
 
 import io.github.lishangbu.avalon.content.ContentLoader;
+import io.github.lishangbu.avalon.content.ContentReferences;
 import io.github.lishangbu.avalon.content.quest.model.*;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -43,18 +44,31 @@ public record QuestDocuments(QuestContentDefinition content, QuestRulesDefinitio
 				continue;
 			}
 			for (var raw : document.path("quests")) {
-				ObjectNode task = (ObjectNode) raw.deepCopy();
+				ObjectNode task = (ObjectNode) ContentReferences.compile(raw);
 				var taskSteps = task.remove("steps");
+				// 编辑格式按重复策略省略无关字段，运行模型在此唯一入口补齐。
+				ObjectNode policy = (ObjectNode) task.path("policy");
+				if (!policy.has("timezone"))
+					policy.put("timezone", "UTC");
+				if (!policy.has("limit"))
+					policy.put("limit", 1);
+				if (!policy.has("ringSize"))
+					policy.put("ringSize", 1);
+				if (!policy.has("retryable"))
+					policy.put("retryable", false);
+				if (!policy.has("ringRewards"))
+					policy.putArray("ringRewards");
 				var rule = ContentLoader.convert(task, QuestRule.class);
 				register(sources, "quest:" + rule.id(), path);
 				rules.add(rule);
 				for (var rawStep : taskSteps) {
 					ObjectNode step = (ObjectNode) rawStep.deepCopy();
+					step.put("quest", rule.id());
+					for (String field : List.of("requires", "conditions", "acceptEffects", "effects"))
+						if (!step.has(field))
+							step.putArray(field);
 					var text = ContentLoader.convert(step.remove("conversations"), QuestDialogue.class);
 					var definition = ContentLoader.convert(step, QuestContentStep.class);
-					if (!definition.quest().equals(rule.id()))
-						throw new IllegalArgumentException(
-								path + " quests[" + rule.id() + "].steps[" + definition.id() + "].quest：必须属于所在任务");
 					register(sources, "step:" + definition.id(), path);
 					steps.add(definition);
 					dialogues.put(definition.id(), text);

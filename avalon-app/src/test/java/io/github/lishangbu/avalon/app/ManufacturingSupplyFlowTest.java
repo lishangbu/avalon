@@ -298,7 +298,7 @@ class ManufacturingSupplyFlowTest extends SpringIntegrationTest {
 	/** 夹具只提供本项回归的明确前置，不参加完整自然旅程的累计投入统计。 */
 	private long actor(String skill) {
 		String username = "late_supply_0" + UUID.randomUUID().toString().substring(0, 8);
-		registrations.register(username, "Supply-test-1234", "测试");
+		registrations.register(username, "Supply-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(username);
 		journey.characters.create(owner, "供料_0" + username.substring(username.length() - 8), "WARRIOR");
 		transactions.run(() -> {

@@ -269,7 +269,7 @@ class LifeCraftingFlowTest extends SpringIntegrationTest {
 
 	private long ready(boolean learnArtisan) {
 		String name = "craft_" + UUID.randomUUID().toString().substring(0, 8);
-		accessToken = registrations.register(name, "Life-test-12345", "测试").accessToken();
+		accessToken = registrations.register(name, "Life-test-12345", "晨露浏览器").accessToken();
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> characters.grantExperience(owner, 7380));

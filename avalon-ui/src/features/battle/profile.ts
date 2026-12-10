@@ -13,7 +13,7 @@ export interface CharacterCombatProfile {
         magicDefense: number
         speed: number
     }
-    skills: {name: string; element: string | null; mana: number; cooldown: number}[]
+    skills: {id: string; name: string; element: string | null; mana: number; cooldown: number}[]
 }
 
 export function useCharacterCombatProfile(enabled: Ref<boolean>) {

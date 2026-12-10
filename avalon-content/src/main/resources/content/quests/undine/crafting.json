@@ -10,24 +10,21 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "U041",
-          "quest": "U041",
           "title": "材料委托",
           "location": "UNDINE_CITY",
           "npcId": "UNDINE_ENGINEER",
           "label": "交付订单材料（消耗）",
           "dialogue": "材料已按数量接收，领取报酬，继续处理订单。",
           "requires": [
-            "N025"
+            {
+              "type": "STEP",
+              "target": "N025"
+            }
           ],
           "completes": true,
           "effects": [
@@ -49,19 +46,18 @@
             {
               "id": "LIFE_ORE_0",
               "measure": "HOLDING",
-              "code": "ITEM:LIFE_ORE_0",
+              "code": {
+                "type": "ITEM",
+                "target": "LIFE_ORE_0"
+              },
               "amount": 8
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "UNDINE_CITY",
             "npcId": "UNDINE_ENGINEER"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "交付八份基础矿石，为人物装备订单补充原料。库存、购买和采集均可，交付消耗八份。",
             "accepted": "交付八份基础矿石，为人物装备订单补充原料。库存、购买和采集均可，交付消耗八份。",
@@ -82,24 +78,21 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "U042",
-          "quest": "U042",
           "title": "狩猎材料",
           "location": "UNDINE_CITY",
           "npcId": "UNDINE_ENGINEER",
           "label": "交付订单材料（消耗）",
           "dialogue": "材料已按数量接收，领取报酬，继续处理订单。",
           "requires": [
-            "U041"
+            {
+              "type": "STEP",
+              "target": "U041"
+            }
           ],
           "completes": true,
           "effects": [
@@ -121,19 +114,18 @@
             {
               "id": "LIFE_HIDE_0",
               "measure": "HOLDING",
-              "code": "ITEM:LIFE_HIDE_0",
+              "code": {
+                "type": "ITEM",
+                "target": "LIFE_HIDE_0"
+              },
               "amount": 6
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "UNDINE_CITY",
             "npcId": "UNDINE_ENGINEER"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "交付六份基础兽皮，来源不限，交付消耗六份。",
             "accepted": "交付六份基础兽皮，来源不限，交付消耗六份。",
@@ -154,24 +146,21 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "U043",
-          "quest": "U043",
           "title": "采集加工材料",
           "location": "UNDINE_CITY",
           "npcId": "UNDINE_ENGINEER",
           "label": "交付订单材料（消耗）",
           "dialogue": "材料已按数量接收，领取报酬，继续处理订单。",
           "requires": [
-            "U042"
+            {
+              "type": "STEP",
+              "target": "U042"
+            }
           ],
           "completes": true,
           "effects": [
@@ -198,25 +187,27 @@
             {
               "id": "LIFE_PART_0",
               "measure": "HOLDING",
-              "code": "ITEM:LIFE_PART_0",
+              "code": {
+                "type": "ITEM",
+                "target": "LIFE_PART_0"
+              },
               "amount": 2
             },
             {
               "id": "LIFE_WRAP_0",
               "measure": "HOLDING",
-              "code": "ITEM:LIFE_WRAP_0",
+              "code": {
+                "type": "ITEM",
+                "target": "LIFE_WRAP_0"
+              },
               "amount": 2
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "UNDINE_CITY",
             "npcId": "UNDINE_ENGINEER"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "交付两份木级部件和两份木级包材。可在对应工坊加工或交易取得，交付消耗各两份。",
             "accepted": "交付两份木级部件和两份木级包材。可在对应工坊加工或交易取得，交付消耗各两份。",
@@ -237,24 +228,21 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "U044",
-          "quest": "U044",
           "title": "制造完整装备",
           "location": "UNDINE_CITY",
           "npcId": "UNDINE_ENGINEER",
           "label": "确认委托成果",
           "dialogue": "实际行动成果已确认，领取报酬。",
           "requires": [
-            "U043"
+            {
+              "type": "STEP",
+              "target": "U043"
+            }
           ],
           "completes": true,
           "effects": [
@@ -271,25 +259,27 @@
             {
               "id": "craft",
               "measure": "EVENT",
-              "code": "CRAFT_PRODUCT:CRAFT_4_BODY",
+              "code": {
+                "type": "CRAFT_PRODUCT",
+                "target": "CRAFT_4_BODY"
+              },
               "amount": 1
             },
             {
               "id": "body",
               "measure": "HOLDING",
-              "code": "ITEM:CRAFT_4_BODY",
+              "code": {
+                "type": "ITEM",
+                "target": "CRAFT_4_BODY"
+              },
               "amount": 1
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "UNDINE_CITY",
             "npcId": "UNDINE_ENGINEER"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "在诺姆对应工坊实际制造一件20级完整人物护衣CRAFT_4_BODY，并持有成品。接取前制造不计，成品保留；基础配方随制造等级解锁。",
             "accepted": "在诺姆对应工坊实际制造一件20级完整人物护衣CRAFT_4_BODY，并持有成品。接取前制造不计，成品保留；基础配方随制造等级解锁。",
@@ -310,24 +300,21 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "U045",
-          "quest": "U045",
           "title": "装备实战",
           "location": "UNDINE_CITY",
           "npcId": "UNDINE_ENGINEER",
           "label": "确认委托成果",
           "dialogue": "委托已完成。人物装备和工具仍归你，领取报酬。",
           "requires": [
-            "U044"
+            {
+              "type": "STEP",
+              "target": "U044"
+            }
           ],
           "completes": true,
           "effects": [
@@ -344,19 +331,18 @@
             {
               "id": "equippedVictory",
               "measure": "EVENT",
-              "code": "VICTORY_EQUIPPED_SLOT:BODY",
+              "code": {
+                "type": "VICTORY_EQUIPPED_SLOT",
+                "target": "BODY"
+              },
               "amount": 1
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "UNDINE_CITY",
             "npcId": "UNDINE_ENGINEER"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后穿戴任意人物护衣赢得一场正常战斗。按开战时BODY槽快照确认，战后才穿上不能代替。",
             "accepted": "接取后穿戴任意人物护衣赢得一场正常战斗。按开战时BODY槽快照确认，战后才穿上不能代替。",

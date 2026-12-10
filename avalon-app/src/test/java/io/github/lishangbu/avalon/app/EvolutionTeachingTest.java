@@ -60,7 +60,7 @@ class EvolutionTeachingTest extends SpringIntegrationTest {
 
 	private long ready() {
 		String name = "teach_" + UUID.randomUUID().toString().substring(0, 8);
-		registrations.register(name, "Teaching-test-1234", "测试");
+		registrations.register(name, "Teaching-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> characters.grantExperience(owner, Math.toIntExact(growth.threshold(11))));

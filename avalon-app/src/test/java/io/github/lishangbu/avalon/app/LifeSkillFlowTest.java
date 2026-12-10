@@ -91,7 +91,7 @@ class LifeSkillFlowTest extends SpringIntegrationTest {
 	void httpCommandsReturnNoContentAndOnlyExposeAuthenticatedSkills() {
 		client.get().uri("/api/life/skills").exchange().expectStatus().isEqualTo(401);
 		String name = "life_" + UUID.randomUUID().toString().substring(0, 8);
-		String token = registrations.register(name, "Life-test-12345", "测试").accessToken();
+		String token = registrations.register(name, "Life-test-12345", "晨露浏览器").accessToken();
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> characters.grantExperience(owner, 7380));
@@ -118,7 +118,7 @@ class LifeSkillFlowTest extends SpringIntegrationTest {
 
 	private long ready(boolean unlocked) {
 		String name = "life_" + UUID.randomUUID().toString().substring(0, 8);
-		registrations.register(name, "Life-test-12345", "测试");
+		registrations.register(name, "Life-test-12345", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		if (unlocked)

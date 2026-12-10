@@ -23,9 +23,9 @@ class NavigationTest extends SpringIntegrationTest {
 	@Test
 	void preferencesAreAuthenticatedIsolatedValidatedAndPersistent() {
 		var first = registrations.register("nav_" + UUID.randomUUID().toString().substring(0, 8), "Navigation-test-123",
-				"测试");
+				"晨露浏览器");
 		var second = registrations.register("nav_" + UUID.randomUUID().toString().substring(0, 8),
-				"Navigation-test-123", "测试");
+				"Navigation-test-123", "晨露浏览器");
 		client.get().uri("/api/account/navigation").exchange().expectStatus().isEqualTo(401);
 		client.get()
 			.uri("/api/account/navigation")

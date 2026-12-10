@@ -14,12 +14,12 @@ public final class ContentChecks {
 	}
 
 	public static void checkId(Set<String> ids, String id) {
-		if (id == null || id.isBlank() || !ids.add(id))
+		if (!validId(id) || !ids.add(id))
 			throw new IllegalArgumentException("内容编号重复或为空：" + id);
 	}
 
 	public static void checkId(String resource, String field, Set<String> ids, String id) {
-		if (id == null || id.isBlank() || !ids.add(id))
+		if (!validId(id) || !ids.add(id))
 			throw invalid(resource, id, field, id, "内容编号重复或为空");
 	}
 
@@ -38,10 +38,18 @@ public final class ContentChecks {
 		var index = new LinkedHashMap<String, T>();
 		for (var value : values) {
 			String id = key.apply(value);
-			if (id == null || id.isBlank() || index.putIfAbsent(id, value) != null)
+			if (!validId(id) || index.putIfAbsent(id, value) != null)
 				throw invalid(resource, id, field, id, "编号为空或重复");
 		}
 		return Collections.unmodifiableMap(index);
+	}
+
+	/** 中文编号与英文编号一视同仁；空白和不可见格式字符不能成为标识的一部分。 */
+	public static boolean validId(String id) {
+		return id != null && !id.isBlank()
+				&& id.codePoints()
+					.noneMatch(c -> Character.isWhitespace(c) || Character.isSpaceChar(c)
+							|| Character.getType(c) == Character.FORMAT);
 	}
 
 }

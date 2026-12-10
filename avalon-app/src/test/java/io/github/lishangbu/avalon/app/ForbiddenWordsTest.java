@@ -61,7 +61,7 @@ class ForbiddenWordsTest extends SpringIntegrationTest {
 	/** 正常账号准备只调用正式注册服务；无需直接插入密码摘要或令牌。 */
 	private Player register() {
 		String username = "text_" + unique();
-		var tokens = registrations.register(username, PASSWORD, "文字测试");
+		var tokens = registrations.register(username, PASSWORD, "晨露浏览器");
 		return new Player(username, accounts.accountId(username), tokens.accessToken(), tokens.refreshToken());
 	}
 
@@ -104,7 +104,7 @@ class ForbiddenWordsTest extends SpringIntegrationTest {
 	/** 名称包含匹配和下划线逃避都必须拒绝；拒绝响应不带令牌，也不写账号。 */
 	@Test
 	void registrationRejectsNewForbiddenUsernamesAndRollsBackForbiddenDevices() {
-		for (String prefix : new String[] { "aDmIn_", "f_u_c_k_", "wx_" }) {
+		for (String prefix : new String[] { "aDmIn_", "f_u_c_k_", "wx_", "TeSt_", "t_e_s_t_" }) {
 			String username = prefix + unique();
 			var error = post("/api/auth/register", null,
 					Map.of("username", username, "password", PASSWORD, "device", "正常设备"), 400);
@@ -112,7 +112,7 @@ class ForbiddenWordsTest extends SpringIntegrationTest {
 			assertFalse(error.has("accessToken"));
 			assertEquals(0, accountCount(username));
 		}
-		for (String label : new String[] { "官 方_客 服", "ｆ\u200bu_c-k", "桌面".repeat(45) + "微信" }) {
+		for (String label : new String[] { "官 方_客 服", "ｆ\u200bu_c-k", "桌面".repeat(45) + "微信", "集成测试", "TeSt" }) {
 			String username = "text_" + unique();
 			post("/api/auth/register", null, Map.of("username", username, "password", PASSWORD, "device", label), 400);
 			assertEquals(0, accountCount(username), "首次会话被拒绝时必须回滚已写入的账号");

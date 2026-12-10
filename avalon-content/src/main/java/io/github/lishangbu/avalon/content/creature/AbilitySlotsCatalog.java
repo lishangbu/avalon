@@ -3,6 +3,7 @@ package io.github.lishangbu.avalon.content.creature;
 import io.github.lishangbu.avalon.content.ContentChecks;
 import io.github.lishangbu.avalon.content.ContentLoader;
 import io.github.lishangbu.avalon.content.creature.model.CreaturePet;
+import io.github.lishangbu.avalon.content.creature.model.AbilityDefinition;
 import java.util.Map;
 import io.github.lishangbu.avalon.content.creature.model.AbilitySlotsDefinition;
 import java.util.Set;
@@ -17,7 +18,7 @@ public class AbilitySlotsCatalog {
 
 	private final Map<String, Map<String, String>> species;
 
-	private final Map<String, String> abilities;
+	private final Map<String, AbilityDefinition> abilities;
 
 	@Autowired
 	public AbilitySlotsCatalog(CreatureCatalog creatures) {
@@ -31,9 +32,9 @@ public class AbilitySlotsCatalog {
 				throw ContentChecks.invalid("/content/creatures/ability-slots.json", id, "species.slots",
 						slots.keySet(), "必须恰好提供A/B/H槽位");
 		});
-		abilities.forEach((id, description) -> {
-			if (id.isBlank() || description.isBlank())
-				throw ContentChecks.invalid("/content/creatures/ability-slots.json", id, "abilities", description,
+		abilities.forEach((id, definition) -> {
+			if (!ContentChecks.validId(id))
+				throw ContentChecks.invalid("/content/creatures/ability-slots.json", id, "abilities", definition,
 						"特性编号及说明不能为空白");
 		});
 		var referenced = data.species()
@@ -68,7 +69,15 @@ public class AbilitySlotsCatalog {
 	}
 
 	public String description(String ability) {
-		return abilities.get(ability);
+		var definition = abilities.get(ability);
+		return definition == null ? null : definition.description();
+	}
+
+	public String name(String ability) {
+		var definition = abilities.get(ability);
+		if (definition == null)
+			throw new IllegalArgumentException("特性编号不存在：" + ability);
+		return definition.name();
 	}
 
 }

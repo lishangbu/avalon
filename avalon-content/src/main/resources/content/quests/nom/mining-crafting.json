@@ -10,24 +10,21 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "N031",
-          "quest": "N031",
           "title": "第一处矿脉",
           "location": "CITY_SHOP",
           "npcId": "CITY_SHOPKEEPER",
           "label": "确认采集成果",
           "dialogue": "成功采集已确认，产出的矿石归你。这是你的报酬。",
           "requires": [
-            "O015"
+            {
+              "type": "STEP",
+              "target": "O015"
+            }
           ],
           "completes": true,
           "effects": [
@@ -40,19 +37,18 @@
             {
               "id": "capture",
               "measure": "EVENT",
-              "code": "GATHER_SUCCESS:MINING",
+              "code": {
+                "type": "GATHER_SUCCESS",
+                "target": "MINING"
+              },
               "amount": 1
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "CITY_SHOP",
             "npcId": "CITY_SHOPKEEPER"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后在矿脉完成一个真正产出物品的自动采集周期。购买或已有矿石不能代替这次采集。",
             "accepted": "接取后在矿脉完成一个真正产出物品的自动采集周期。购买或已有矿石不能代替这次采集。",
@@ -73,24 +69,21 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "N032",
-          "quest": "N032",
           "title": "第一批矿石",
           "location": "CITY_SHOP",
           "npcId": "CITY_SHOPKEEPER",
           "label": "交付材料（确认后扣除）",
           "dialogue": "材料已经收齐并交付。这是你的报酬。",
           "requires": [
-            "O015"
+            {
+              "type": "STEP",
+              "target": "O015"
+            }
           ],
           "completes": true,
           "effects": [
@@ -108,19 +101,18 @@
             {
               "id": "LIFE_ORE_0",
               "measure": "HOLDING",
-              "code": "ITEM:LIFE_ORE_0",
+              "code": {
+                "type": "ITEM",
+                "target": "LIFE_ORE_0"
+              },
               "amount": 8
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "CITY_SHOP",
             "npcId": "CITY_SHOPKEEPER"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "带回八份矿石，确认交付时扣除八份。已有库存也可以，途中受袭不会清空已入库的矿石。",
             "accepted": "带回八份矿石，确认交付时扣除八份。已有库存也可以，途中受袭不会清空已入库的矿石。",
@@ -141,24 +133,21 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "N033",
-          "quest": "N033",
           "title": "工坊订单",
           "location": "CITY_SHOP",
           "npcId": "CITY_SHOPKEEPER",
           "label": "确认制造成果",
           "dialogue": "工坊已确认这次实际制造，成品归你。这是订单报酬。",
           "requires": [
-            "O015"
+            {
+              "type": "STEP",
+              "target": "O015"
+            }
           ],
           "completes": true,
           "effects": [
@@ -171,19 +160,18 @@
             {
               "id": "capture",
               "measure": "EVENT",
-              "code": "CRAFT_SUCCESS:ARTISAN",
+              "code": {
+                "type": "CRAFT_SUCCESS",
+                "target": "ARTISAN"
+              },
               "amount": 1
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "CITY_SHOP",
             "npcId": "CITY_SHOPKEEPER"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "学习工匠专业后，在诺姆工坊实际制造一件物品。基础配方随专业等级开放，购买或已有工具不能代替制造。",
             "accepted": "学习工匠专业后，在诺姆工坊实际制造一件物品。基础配方随专业等级开放，购买或已有工具不能代替制造。",
@@ -204,24 +192,21 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "N034",
-          "quest": "N034",
           "title": "自己的装备",
           "location": "CITY_SHOP",
           "npcId": "CITY_SHOPKEEPER",
           "label": "确认制造成果",
           "dialogue": "工坊已确认这次实际制造，成品归你。这是订单报酬。",
           "requires": [
-            "N033"
+            {
+              "type": "STEP",
+              "target": "N033"
+            }
           ],
           "completes": true,
           "effects": [
@@ -234,25 +219,27 @@
             {
               "id": "capture",
               "measure": "EVENT",
-              "code": "CRAFT_PRODUCT:CRAFT_1_SWORD",
+              "code": {
+                "type": "CRAFT_PRODUCT",
+                "target": "CRAFT_1_SWORD"
+              },
               "amount": 1
             },
             {
               "id": "equipment",
               "measure": "HOLDING",
-              "code": "ITEM:CRAFT_1_SWORD",
+              "code": {
+                "type": "ITEM",
+                "target": "CRAFT_1_SWORD"
+              },
               "amount": 1
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "CITY_SHOP",
             "npcId": "CITY_SHOPKEEPER"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后在诺姆锻造坊制造一把基础人物长剑，再带来检查。工匠1级自动开放配方，需要24份基础矿石和12份基础木材。成品归你，购买或已有装备不能代替这次制造。",
             "accepted": "接取后在诺姆锻造坊制造一把基础人物长剑，再带来检查。工匠1级自动开放配方，需要24份基础矿石和12份基础木材。成品归你，购买或已有装备不能代替这次制造。",
@@ -273,24 +260,21 @@
       ],
       "abandonable": true,
       "policy": {
-        "repeatPolicy": "ONCE",
-        "timezone": "Asia/Hong_Kong",
-        "limit": 1,
-        "ringSize": 10,
-        "retryable": false,
-        "ringRewards": []
+        "repeatPolicy": "ONCE"
       },
       "steps": [
         {
           "id": "N035",
-          "quest": "N035",
           "title": "装备实战",
           "location": "CITY_SHOP",
           "npcId": "CITY_SHOPKEEPER",
           "label": "确认战斗成果",
           "dialogue": "战斗成果已确认，可以领取赏金。",
           "requires": [
-            "O015"
+            {
+              "type": "STEP",
+              "target": "O015"
+            }
           ],
           "completes": true,
           "effects": [
@@ -303,19 +287,18 @@
             {
               "id": "battle",
               "measure": "EVENT",
-              "code": "VICTORY_EQUIPPED_SLOT:WEAPON",
+              "code": {
+                "type": "VICTORY_EQUIPPED_SLOT",
+                "target": "WEAPON"
+              },
               "amount": 1
             }
           ],
-          "conditions": [],
           "delivery": "MANUAL",
           "acceptance": {
             "location": "CITY_SHOP",
             "npcId": "CITY_SHOPKEEPER"
           },
-          "acceptEffects": [],
-          "branch": null,
-          "timeout": null,
           "conversations": {
             "offer": "接取后，穿戴一件适合自己职业的人物武器，赢得一场普通战斗。只持有武器、战后才穿戴、捕捉或撤退都不能代替。回商店领取30金币，装备仍归你。",
             "accepted": "委托已接取。完成一次真实战斗后回来确认。",

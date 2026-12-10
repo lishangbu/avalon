@@ -115,7 +115,7 @@ class PhaseTwoBrowserIT extends SpringIntegrationTest {
 	private Player player() {
 		String username = "browser_" + UUID.randomUUID().toString().substring(0, 8);
 		String password = "Browser-phase-two-1234";
-		registrations.register(username, password, "测试");
+		registrations.register(username, password, "晨露浏览器");
 		long owner = accounts.accountId(username);
 		characters.create(owner, username, "WARRIOR");
 		transactions.run(() -> {

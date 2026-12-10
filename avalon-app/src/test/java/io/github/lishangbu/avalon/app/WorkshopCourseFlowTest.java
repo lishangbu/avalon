@@ -65,7 +65,7 @@ class WorkshopCourseFlowTest extends SpringIntegrationTest {
 
 	private long ready(String profession) {
 		String name = "course_" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
-		registrations.register(name, "Course-test-1234", "测试");
+		registrations.register(name, "Course-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, profession);
 		transactions.run(() -> {

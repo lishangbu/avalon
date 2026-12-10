@@ -55,12 +55,7 @@
             "type": "object",
             "additionalProperties": false,
             "required": [
-              "limit",
-              "ringSize",
-              "repeatPolicy",
-              "timezone",
-              "retryable",
-              "ringRewards"
+              "repeatPolicy"
             ],
             "properties": {
               "timezone": {
@@ -76,7 +71,8 @@
                 "minimum": 1
               },
               "retryable": {
-                "type": "boolean"
+                "type": "boolean",
+                "default": false
               },
               "timeout": {
                 "type": "object",
@@ -128,7 +124,66 @@
                   "RING"
                 ]
               }
-            }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "repeatPolicy": {
+                      "const": "ONCE"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "timezone": false,
+                    "limit": false,
+                    "ringSize": false,
+                    "ringRewards": false
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "repeatPolicy": {
+                      "enum": [
+                        "DAILY",
+                        "WEEKLY",
+                        "RING"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "timezone",
+                    "limit"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "repeatPolicy": {
+                      "const": "RING"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "ringSize",
+                    "ringRewards"
+                  ]
+                },
+                "else": {
+                  "properties": {
+                    "ringSize": false,
+                    "ringRewards": false
+                  }
+                }
+              }
+            ]
           },
           "steps": {
             "type": "array",
@@ -137,25 +192,17 @@
               "type": "object",
               "required": [
                 "id",
-                "quest",
                 "title",
                 "location",
                 "label",
                 "dialogue",
                 "objectives",
-                "conditions",
                 "delivery",
                 "acceptance",
-                "acceptEffects",
-                "requires",
                 "conversations"
               ],
               "properties": {
                 "id": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "quest": {
                   "type": "string",
                   "minLength": 1
                 },
@@ -208,9 +255,10 @@
                 "requires": {
                   "type": "array",
                   "items": {
-                    "type": "string"
+                    "$ref": "common.schema.json#/$defs/factReference"
                   },
-                  "uniqueItems": true
+                  "uniqueItems": true,
+                  "default": []
                 },
                 "completes": {
                   "type": "boolean"
@@ -330,7 +378,8 @@
                         ]
                       }
                     ]
-                  }
+                  },
+                  "default": []
                 },
                 "acceptEffects": {
                   "type": "array",
@@ -347,19 +396,21 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "default": []
                 },
                 "objectives": {
                   "type": "array",
                   "items": {
-                    "$ref": "quests.schema.json#/$defs/objective"
+                    "$ref": "#/$defs/objective"
                   }
                 },
                 "conditions": {
                   "type": "array",
                   "items": {
                     "$ref": "quests.schema.json#/$defs/condition"
-                  }
+                  },
+                  "default": []
                 },
                 "delivery": {
                   "enum": [
@@ -463,8 +514,13 @@
                         "items": {
                           "properties": {
                             "code": {
-                              "not": {
-                                "pattern": "^QUEST:"
+                              "$ref": "common.schema.json#/$defs/factReference",
+                              "properties": {
+                                "type": {
+                                  "not": {
+                                    "const": "QUEST"
+                                  }
+                                }
                               }
                             }
                           }
@@ -506,6 +562,38 @@
             }
           }
         ]
+      }
+    }
+  },
+  "$defs": {
+    "objective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "measure",
+        "code",
+        "amount"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "measure": {
+          "enum": [
+            "EVENT",
+            "HOLDING",
+            "HISTORY"
+          ]
+        },
+        "code": {
+          "$ref": "common.schema.json#/$defs/factReference"
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 1
+        }
       }
     }
   }

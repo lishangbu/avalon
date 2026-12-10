@@ -381,7 +381,10 @@
       "x": 1,
       "y": 3,
       "requiredFacts": [
-        "QUEST:O005"
+        {
+          "type": "QUEST",
+          "target": "O005"
+        }
       ],
       "exits": [
         "RIVERSIDE",
@@ -399,7 +402,10 @@
       "x": 2,
       "y": 3,
       "requiredFacts": [
-        "QUEST:O008"
+        {
+          "type": "QUEST",
+          "target": "O008"
+        }
       ],
       "exits": [
         "FOREST_EDGE"
@@ -533,7 +539,10 @@
       "x": 1,
       "y": 4,
       "requiredFacts": [
-        "QUEST:O010"
+        {
+          "type": "QUEST",
+          "target": "O010"
+        }
       ],
       "exits": [
         "FOREST_EDGE",
@@ -555,7 +564,10 @@
       "x": 1,
       "y": 5,
       "requiredFacts": [
-        "QUEST:O010"
+        {
+          "type": "QUEST",
+          "target": "O010"
+        }
       ],
       "exits": [
         "PLAIN_SIGN",
@@ -580,7 +592,10 @@
       "x": 1,
       "y": 6,
       "requiredFacts": [
-        "QUEST:O012"
+        {
+          "type": "QUEST",
+          "target": "O012"
+        }
       ],
       "exits": [
         "STATION_OUTSKIRTS",
@@ -607,7 +622,10 @@
           "npcId": "ACADEMY_SUPPLIER"
         }
       ],
-      "requiredFact": "QUEST:O012"
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "O012"
+      }
     },
     {
       "id": "ACADEMY_PETS",
@@ -627,7 +645,10 @@
           "npcId": "ACADEMY_CARER"
         }
       ],
-      "requiredFact": "QUEST:O012"
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "O012"
+      }
     },
     {
       "id": "GNOME_CITY",
@@ -636,7 +657,10 @@
       "x": 1,
       "y": 10,
       "requiredFacts": [
-        "QUEST:O014"
+        {
+          "type": "QUEST",
+          "target": "O014"
+        }
       ],
       "exits": [
         "ACADEMY",
@@ -673,7 +697,10 @@
       "x": 1,
       "y": 11,
       "requiredFacts": [
-        "QUEST:O013"
+        {
+          "type": "QUEST",
+          "target": "O013"
+        }
       ],
       "exits": [
         "GNOME_CITY",
@@ -707,7 +734,10 @@
       "x": 0,
       "y": 10,
       "requiredFacts": [
-        "QUEST:O014"
+        {
+          "type": "QUEST",
+          "target": "O014"
+        }
       ],
       "exits": [
         "GNOME_CITY"
@@ -729,7 +759,10 @@
       "x": 2,
       "y": 10,
       "requiredFacts": [
-        "QUEST:O014"
+        {
+          "type": "QUEST",
+          "target": "O014"
+        }
       ],
       "exits": [
         "GNOME_CITY"
@@ -754,7 +787,10 @@
           "npcId": "FOREST_RECRUITER"
         }
       ],
-      "requiredFact": "QUEST:O014"
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "O014"
+      }
     },
     {
       "id": "GNOME_ROWAN_SHOP",
@@ -773,7 +809,10 @@
       "services": [
         "SUPPLIES"
       ],
-      "requiredFact": "QUEST:O014"
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "O014"
+      }
     },
     {
       "id": "GNOME_PORT_ROAD",
@@ -787,7 +826,10 @@
       "x": 2,
       "y": 11,
       "requiredFacts": [
-        "QUEST:N025"
+        {
+          "type": "QUEST",
+          "target": "N025"
+        }
       ],
       "exits": [
         "CITY_OUTSKIRTS",
@@ -801,7 +843,10 @@
       "x": 2,
       "y": 14,
       "requiredFacts": [
-        "QUEST:N025"
+        {
+          "type": "QUEST",
+          "target": "N025"
+        }
       ],
       "exits": [
         "GNOME_PORT_ROAD",
@@ -845,7 +890,10 @@
         "UNDINE_BAY",
         "IRON_HIGHLAND"
       ],
-      "requiredFact": "QUEST:N025"
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "N025"
+      }
     },
     {
       "id": "UNDINE_BUOY_ONE",
@@ -853,7 +901,10 @@
       "description": "修复队设置的近岸测流平台，记录水道流量与封印节点修复后的变化。",
       "x": 2,
       "y": 15,
-      "requiredFact": "QUEST:U005",
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "U005"
+      },
       "exits": [
         "UNDINE_WHARF",
         "UNDINE_BUOY_TWO"
@@ -870,7 +921,10 @@
         "UNDINE_BUOY_ONE",
         "UNDINE_BAY"
       ],
-      "requiredFact": "QUEST:U005"
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "U005"
+      }
     },
     {
       "id": "UNDINE_BAY",
@@ -882,7 +936,10 @@
         "UNDINE_BUOY_TWO",
         "UNDINE_WHARF"
       ],
-      "requiredFact": "QUEST:U005"
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "U005"
+      }
     },
     {
       "id": "UNDINE_ESTUARY",
@@ -895,7 +952,10 @@
         "UNDINE_SHALLOWS",
         "UNDINE_REEF"
       ],
-      "requiredFact": "QUEST:U005"
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "U005"
+      }
     },
     {
       "id": "UNDINE_SHIPYARD",
@@ -911,7 +971,10 @@
       "exits": [
         "UNDINE_WHARF"
       ],
-      "requiredFact": "QUEST:N025"
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "N025"
+      }
     },
     {
       "id": "GNOME_OLD_TRAIL",
@@ -920,7 +983,10 @@
       "x": 0,
       "y": 12,
       "requiredFacts": [
-        "QUEST:O015"
+        {
+          "type": "QUEST",
+          "target": "O015"
+        }
       ],
       "exits": [
         "CITY_OUTSKIRTS",
@@ -937,7 +1003,10 @@
       "x": 0,
       "y": 13,
       "requiredFacts": [
-        "QUEST:O015"
+        {
+          "type": "QUEST",
+          "target": "O015"
+        }
       ],
       "exits": [
         "GNOME_OLD_TRAIL",
@@ -962,7 +1031,10 @@
       "exits": [
         "GNOME_CITY"
       ],
-      "requiredFact": "QUEST:O014",
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "O014"
+      },
       "services": [
         "PVP"
       ]
@@ -973,7 +1045,10 @@
       "description": "浅溪穿过赤铜色山岩，湿地边缘分布着矿脉、林木、药草和兽踪。",
       "x": 1,
       "y": 17,
-      "requiredFact": "QUEST:O015",
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "O015"
+      },
       "exits": [
         "CITY_OUTSKIRTS"
       ],
@@ -987,7 +1062,10 @@
       "description": "铁色岩脊环绕山间湖泊，针叶林与高地药草沿湖岸分布。",
       "x": 1,
       "y": 18,
-      "requiredFact": "QUEST:N025",
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "N025"
+      },
       "exits": [
         "UNDINE_WHARF",
         "SILVER_FROSTWOOD"
@@ -1002,7 +1080,10 @@
       "description": "冷泉流过银白山林，霜色岩层、林木与兽踪构成一片新的采集区。",
       "x": 1,
       "y": 19,
-      "requiredFact": "QUEST:F001",
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "F001"
+      },
       "exits": [
         "IRON_HIGHLAND",
         "GOLD_DAWN_VALLEY"
@@ -1017,7 +1098,10 @@
       "description": "晨光映亮谷地矿层，温泉溪流滋养成熟林木与稀有药草。",
       "x": 1,
       "y": 20,
-      "requiredFact": "QUEST:J025",
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "J025"
+      },
       "exits": [
         "SILVER_FROSTWOOD"
       ],
@@ -1031,7 +1115,10 @@
       "description": "炉火与铁砧已经备好，工匠可在这里制作武器、工具和部件。",
       "x": 0,
       "y": 21,
-      "requiredFact": "QUEST:O014",
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "O014"
+      },
       "exits": [
         "GNOME_CITY"
       ]
@@ -1042,7 +1129,10 @@
       "description": "裁剪台与缝制架沿墙排列，皮匠可在这里制作防具、工具和包覆。",
       "x": 2,
       "y": 21,
-      "requiredFact": "QUEST:O014",
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "O014"
+      },
       "exits": [
         "GNOME_CITY"
       ]
@@ -1053,7 +1143,10 @@
       "description": "药草架与炼制台备齐，制药师可在这里炼制药剂、鱼油、试剂和工具。",
       "x": 0,
       "y": 22,
-      "requiredFact": "QUEST:O014",
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "O014"
+      },
       "exits": [
         "GNOME_CITY"
       ]
@@ -1064,7 +1157,10 @@
       "description": "灶台和食材处理台开放使用，可在这里制作料理与生产口粮。",
       "x": 2,
       "y": 22,
-      "requiredFact": "QUEST:O014",
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "O014"
+      },
       "exits": [
         "GNOME_CITY"
       ]
@@ -1083,7 +1179,10 @@
       ],
       "x": 0,
       "y": 15,
-      "requiredFact": "QUEST:N025",
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "N025"
+      },
       "exits": [
         "UNDINE_CITY",
         "UNDINE_SHALLOWS"
@@ -1103,7 +1202,10 @@
         "UNDINE_RESTORED_HERBS"
       ],
       "requiredFacts": [
-        "QUEST:N025"
+        {
+          "type": "QUEST",
+          "target": "N025"
+        }
       ],
       "services": [
         "PVP"
@@ -1115,7 +1217,10 @@
       "description": "市民在广场记录水道恢复的过程，也向后续修复工程捐赠补给。",
       "x": 0,
       "y": 17,
-      "requiredFact": "QUEST:U025",
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "U025"
+      },
       "npcs": [],
       "exits": [
         "UNDINE_CITY"
@@ -1131,7 +1236,10 @@
       "exits": [
         "UNDINE_ESTUARY"
       ],
-      "requiredFact": "QUEST:U025"
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "U025"
+      }
     },
     {
       "id": "UNDINE_RECORD_ROOM",
@@ -1139,7 +1247,10 @@
       "description": "工程人员保存水位、管线和封印节点记录，供四城修复队共同查阅。",
       "x": 2,
       "y": 18,
-      "requiredFact": "QUEST:N025",
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "N025"
+      },
       "npcs": [],
       "exits": [
         "UNDINE_CITY"
@@ -1152,7 +1263,10 @@
       "y": 26,
       "description": "恢复运转的灌溉设施将清水引入药圃，采药人重新整理了露草畦。",
       "requiredFacts": [
-        "QUEST:N055"
+        {
+          "type": "QUEST",
+          "target": "N055"
+        }
       ],
       "exits": [
         "CITY_OUTSKIRTS"
@@ -1168,7 +1282,10 @@
       "y": 13,
       "description": "矿场外庭东侧的岩洞仍有精英幻兽活动。清除干扰后，普通月光蛾会从矿壁裂隙中飞出。",
       "requiredFacts": [
-        "QUEST:N007"
+        {
+          "type": "QUEST",
+          "target": "N007"
+        }
       ],
       "exits": [
         "GNOME_MINE_GATE",
@@ -1185,7 +1302,10 @@
       "y": 12,
       "description": "旧工程的镇守构装体仍在塔内反复执行失控指令。塔外草丛栖息着普通芽灵，沿原路可以返回城外围。",
       "requiredFacts": [
-        "QUEST:O015"
+        {
+          "type": "QUEST",
+          "target": "O015"
+        }
       ],
       "exits": [
         "CITY_OUTSKIRTS"
@@ -1201,7 +1321,10 @@
       "y": 13,
       "description": "旧矿镇门构装体堵在厚重石门前，仍在执行废弃工程的封锁命令。运输斜井可返回城外围，另一条岔道通向深层岩洞。",
       "requiredFacts": [
-        "QUEST:N007"
+        {
+          "type": "QUEST",
+          "target": "N007"
+        }
       ],
       "exits": [
         "NOM_DEEP_CAVERN",
@@ -1217,7 +1340,10 @@
       "y": 9,
       "description": "旧矿口的岩穴兽群挤占了运输路，支撑梁也急需更换。矿工退到了安全处，委托冒险者清理入口。沿运输道可返回城外围。",
       "requiredFacts": [
-        "QUEST:O015"
+        {
+          "type": "QUEST",
+          "target": "O015"
+        }
       ],
       "exits": [
         "CITY_OUTSKIRTS",
@@ -1234,7 +1360,10 @@
       "y": 9,
       "description": "恢复的运输路通往旧矿内部，岩壁后传来不规律的回响。继续前行可抵达被遗忘的哨所。",
       "requiredFacts": [
-        "QUEST:N004"
+        {
+          "type": "QUEST",
+          "target": "N004"
+        }
       ],
       "exits": [
         "NOM_MINE_APPROACH",
@@ -1251,7 +1380,10 @@
       "y": 8,
       "description": "没有收录在新矿图上的旧哨所仍有守卫盘踞，遗物藏在支架后的旧物箱中。更深处通向石门前室。",
       "requiredFacts": [
-        "QUEST:N004"
+        {
+          "type": "QUEST",
+          "target": "N004"
+        }
       ],
       "exits": [
         "NOM_MINE_PASSAGE",
@@ -1268,7 +1400,10 @@
       "y": 8,
       "description": "石门后的刻纹并非矿区工程所建，早年的开采已经切断了部分纹路。旧守卫仍阻止陌生人靠近刻纹台。",
       "requiredFacts": [
-        "QUEST:N009"
+        {
+          "type": "QUEST",
+          "target": "N009"
+        }
       ],
       "exits": [
         "NOM_STONE_GATE",
@@ -1282,7 +1417,10 @@
       "y": 7,
       "description": "旧柜里的装运记录与拆卸架上的部件，将刻纹破损和早年的矿区工程连在一起。普通幻兽占据了废弃货堆。",
       "requiredFacts": [
-        "QUEST:N010"
+        {
+          "type": "QUEST",
+          "target": "N010"
+        }
       ],
       "exits": [
         "NOM_INNER_SEAL",
@@ -1299,7 +1437,10 @@
       "y": 7,
       "description": "早年的构件运输道通向旧装置平台。清理通路后，工匠才会把失稳样品安全运出去。",
       "requiredFacts": [
-        "QUEST:N012"
+        {
+          "type": "QUEST",
+          "target": "N012"
+        }
       ],
       "exits": [
         "NOM_OLD_YARD",
@@ -1316,7 +1457,10 @@
       "y": 7,
       "description": "工程人员留下的装置与地下纹路相连，平台便于更换部件和检查停用效果。",
       "requiredFacts": [
-        "QUEST:N013"
+        {
+          "type": "QUEST",
+          "target": "N013"
+        }
       ],
       "exits": [
         "NOM_TRANSPORT_ROAD",
@@ -1333,7 +1477,10 @@
       "y": 5,
       "description": "人工运输道在这里接入更古老的地下结构。入口守卫停止后，沿原路可以返回旧装置平台整备。",
       "requiredFacts": [
-        "QUEST:N016_CLEAR"
+        {
+          "type": "QUEST",
+          "target": "N016_CLEAR"
+        }
       ],
       "exits": [
         "NOM_OLD_DEVICE",
@@ -1347,7 +1494,10 @@
       "y": 4,
       "description": "工程造成的失控共振沿古代纹路传递，普通幻兽受到干扰。停止两侧构件后，附近的普通伙伴会重新出没。",
       "requiredFacts": [
-        "QUEST:N016"
+        {
+          "type": "QUEST",
+          "target": "N016"
+        }
       ],
       "exits": [
         "NOM_UNDERGROUND_ENTRY",
@@ -1364,7 +1514,10 @@
       "y": 3,
       "description": "旧构装守卫仍执行封锁命令，内庭之后通往封印室前庭。外庭通路可随时返回整备。",
       "requiredFacts": [
-        "QUEST:N019_OUTER"
+        {
+          "type": "QUEST",
+          "target": "N019_OUTER"
+        }
       ],
       "exits": [
         "NOM_RESONANCE_GALLERY",
@@ -1378,7 +1531,10 @@
       "y": 2,
       "description": "失控构装哨卫封锁着入口控制台，启动前必须先清理前庭。",
       "requiredFacts": [
-        "QUEST:N019"
+        {
+          "type": "QUEST",
+          "target": "N019"
+        }
       ],
       "exits": [
         "NOM_RUIN_INNER_COURT"
@@ -1394,7 +1550,10 @@
       "y": 27,
       "description": "从诺姆外围通向希尔芙的山路。坐标核验完成后，道路重新开放，可随时原路返回。",
       "requiredFacts": [
-        "QUEST:N025"
+        {
+          "type": "QUEST",
+          "target": "N025"
+        }
       ],
       "exits": [
         "CITY_OUTSKIRTS",
@@ -1408,7 +1567,10 @@
       "y": 27,
       "description": "希尔芙城正在停用从遗址运回的旧装置。工匠、巡守与训练师共同修复道路，为封印节点的调查准备物资。",
       "requiredFacts": [
-        "QUEST:N025"
+        {
+          "type": "QUEST",
+          "target": "N025"
+        }
       ],
       "exits": [
         "SYLPH_PASS",
@@ -1432,7 +1594,10 @@
       "y": 26,
       "description": "矿场外庭一侧的石门通向旧工程遗物库。前哨钥件修复了开门装置，里面的镇守者仍在执行旧命令。",
       "requiredFacts": [
-        "QUEST:N056"
+        {
+          "type": "QUEST",
+          "target": "N056"
+        }
       ],
       "exits": [
         "GNOME_MINE_GATE"
@@ -1445,7 +1610,10 @@
       "y": 8,
       "description": "学院外的旧道绕过城墙，通往城郊矿道。路旁旧工程留下的裂口还在落下细灰。",
       "requiredFacts": [
-        "QUEST:O013"
+        {
+          "type": "QUEST",
+          "target": "O013"
+        }
       ],
       "exits": [
         "ACADEMY",
@@ -1459,7 +1627,10 @@
       "y": 18,
       "description": "镇水构装体倒下后，水泵仍在抽取遗址中的力量。外墙封印的刻纹与诺姆碎片相同；修复师决定沿水道寻找被运走的装置。",
       "requiredFacts": [
-        "QUEST:U004"
+        {
+          "type": "QUEST",
+          "target": "U004"
+        }
       ],
       "exits": [
         "UNDINE_SHALLOWS",
@@ -1476,7 +1647,10 @@
       "x": 0,
       "y": 19,
       "requiredFacts": [
-        "QUEST:U012"
+        {
+          "type": "QUEST",
+          "target": "U012"
+        }
       ],
       "exits": [
         "UNDINE_ANCIENT_INLET",
@@ -1493,7 +1667,10 @@
       "x": 0,
       "y": 20,
       "requiredFacts": [
-        "QUEST:U015"
+        {
+          "type": "QUEST",
+          "target": "U015"
+        }
       ],
       "exits": [
         "U_DEEP_APPROACH"
@@ -1506,7 +1683,10 @@
       "x": 0,
       "y": 23,
       "requiredFacts": [
-        "QUEST:U060"
+        {
+          "type": "QUEST",
+          "target": "U060"
+        }
       ],
       "exits": [
         "UNDINE_SHALLOWS"
@@ -1522,7 +1702,10 @@
       "x": 2,
       "y": 23,
       "requiredFacts": [
-        "QUEST:U046"
+        {
+          "type": "QUEST",
+          "target": "U046"
+        }
       ],
       "exits": [
         "UNDINE_ANCIENT_INLET"
@@ -1536,7 +1719,10 @@
       "y": 28,
       "description": "山路一侧是停采的石场，另一侧的旧哨站仍传出构件碰撞声。巡守标记了返回城门的道路。",
       "requiredFacts": [
-        "QUEST:N025"
+        {
+          "type": "QUEST",
+          "target": "N025"
+        }
       ],
       "exits": [
         "SYLPH_CITY",
@@ -1553,7 +1739,10 @@
       "y": 27,
       "description": "镇风构装体停止后，哨站的引风装置仍在共振。拆下来的石墩曾是封印的一部分，巡守请求你从旧哨站查明装置的去向。",
       "requiredFacts": [
-        "QUEST:S004"
+        {
+          "type": "QUEST",
+          "target": "S004"
+        }
       ],
       "exits": [
         "SYLPH_RIDGE_ROAD",
@@ -1570,7 +1759,10 @@
       "x": 2,
       "y": 28,
       "requiredFacts": [
-        "QUEST:S012"
+        {
+          "type": "QUEST",
+          "target": "S012"
+        }
       ],
       "exits": [
         "SYLPH_OLD_POST",
@@ -1587,7 +1779,10 @@
       "x": 2,
       "y": 29,
       "requiredFacts": [
-        "QUEST:S015"
+        {
+          "type": "QUEST",
+          "target": "S015"
+        }
       ],
       "exits": [
         "S_DEEP_APPROACH"
@@ -1600,7 +1795,10 @@
       "x": 0,
       "y": 29,
       "requiredFacts": [
-        "QUEST:S056"
+        {
+          "type": "QUEST",
+          "target": "S056"
+        }
       ],
       "exits": [
         "SYLPH_OLD_POST"
@@ -1612,9 +1810,15 @@
       "name": "沙拉曼达城",
       "x": 1,
       "y": 24,
-      "requiredFact": "QUEST:U025",
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "U025"
+      },
       "requiredFacts": [
-        "QUEST:S025"
+        {
+          "type": "QUEST",
+          "target": "S025"
+        }
       ],
       "exits": [
         "UNDINE_CITY",
@@ -1638,9 +1842,15 @@
       "name": "灰烬工道",
       "x": 0,
       "y": 24,
-      "requiredFact": "QUEST:U025",
+      "requiredFact": {
+        "type": "QUEST",
+        "target": "U025"
+      },
       "requiredFacts": [
-        "QUEST:S025"
+        {
+          "type": "QUEST",
+          "target": "S025"
+        }
       ],
       "exits": [
         "SALAMANDER_CITY",
@@ -1658,7 +1868,10 @@
       "x": 2,
       "y": 24,
       "requiredFacts": [
-        "QUEST:F004"
+        {
+          "type": "QUEST",
+          "target": "F004"
+        }
       ],
       "exits": [
         "SALAMANDER_ASH_ROAD",
@@ -1676,7 +1889,10 @@
       "x": 1,
       "y": 25,
       "requiredFacts": [
-        "QUEST:F012"
+        {
+          "type": "QUEST",
+          "target": "F012"
+        }
       ],
       "exits": [
         "SALAMANDER_SEALED_WORKS",
@@ -1693,7 +1909,10 @@
       "x": 2,
       "y": 25,
       "requiredFacts": [
-        "QUEST:F015"
+        {
+          "type": "QUEST",
+          "target": "F015"
+        }
       ],
       "exits": [
         "F_CORE_APPROACH"
@@ -1709,7 +1928,10 @@
       "x": 1,
       "y": 23,
       "requiredFacts": [
-        "QUEST:F015"
+        {
+          "type": "QUEST",
+          "target": "F015"
+        }
       ],
       "exits": [
         "SALAMANDER_ASH_ROAD"
@@ -1725,7 +1947,10 @@
       "x": 2,
       "y": 30,
       "requiredFacts": [
-        "QUEST:F015"
+        {
+          "type": "QUEST",
+          "target": "F015"
+        }
       ],
       "exits": [
         "SALAMANDER_SEALED_WORKS"
@@ -1741,7 +1966,10 @@
       "x": 1,
       "y": 26,
       "requiredFacts": [
-        "QUEST:J005"
+        {
+          "type": "QUEST",
+          "target": "J005"
+        }
       ],
       "exits": [
         "SALAMANDER_CITY",
@@ -1758,7 +1986,10 @@
       "x": 1,
       "y": 28,
       "requiredFacts": [
-        "QUEST:J014"
+        {
+          "type": "QUEST",
+          "target": "J014"
+        }
       ],
       "exits": [
         "J_CORE_PERIMETER"
@@ -1771,7 +2002,10 @@
       "x": 0,
       "y": 25,
       "requiredFacts": [
-        "QUEST:J025"
+        {
+          "type": "QUEST",
+          "target": "J025"
+        }
       ],
       "exits": [
         "GNOME_CITY",
@@ -1790,7 +2024,10 @@
       "x": 1,
       "y": 29,
       "requiredFacts": [
-        "QUEST:J026"
+        {
+          "type": "QUEST",
+          "target": "J026"
+        }
       ],
       "exits": [
         "J_RESTORED_CROSSROADS",
@@ -1807,7 +2044,10 @@
       "x": 1,
       "y": 30,
       "requiredFacts": [
-        "QUEST:J027"
+        {
+          "type": "QUEST",
+          "target": "J027"
+        }
       ],
       "exits": [
         "J_RESTORED_CROSSROADS"
@@ -1820,7 +2060,10 @@
       "x": 0,
       "y": 30,
       "requiredFacts": [
-        "QUEST:E011"
+        {
+          "type": "QUEST",
+          "target": "E011"
+        }
       ],
       "exits": [
         "E_RESIDUAL_FIELD"
