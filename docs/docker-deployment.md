@@ -95,3 +95,7 @@ HTTPS由主机反向代理终止，8080仅绑定回环地址，代理不对外�
 ## 发布配置
 
 编译入口为Maven Wrapper 3.10.0、revision/Flatten统一版本；应用镜像为 IBM Semeru Runtime Open Edition 25，root运行，固定1GB堆，中文、UTF-8、Asia/Shanghai。应用非敏感配置随 `application-prod.yaml` 打包，Compose保存容器配置，同级密码文件独立管理。应用发布仓库固定为 `slf4j/avalon`，默认标签为 `latest`；机器号需按实际实例分配。代码配置完成不等于已推送镜像或已部署。
+
+### CosId 发号布局
+
+`application.yaml` 配置 `machine.leased.bits: 6`，生成器使用 `time-bits: 44`、`node-bits: 6`、`seq-bits: 13`，合计 63 位。支持同一发号域内 64 个机器槽位；毫秒时间跨度约 557.5 年，沿用起点 `2019-12-24T16:00:00Z`；每个实例每毫秒有 8192 个序列值的编码空间，实际吞吐还受序列重置策略和运行环境影响。所有实例使用相同配置。

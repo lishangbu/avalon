@@ -31,16 +31,17 @@ class CosIdPersistenceTest extends SpringIntegrationTest {
 	/** 两个运行时共享数据库时必须租用不同槽位，重启后仍不得重用已有编号。 */
 	@Test
 	void sharedDatabaseAllocatesDistinctSlotsWithoutStaticConfiguration() {
+		var layout = runtime.get("default", TimeBasedGenerator.class).layout();
 		var spec = RuntimeSpec.builder("avalon")
 			.store("db", StoreSpec.builder("jdbc").build())
-			.machine(MachineSpec.Leased.builder("db").ownerKey("test-" + UUID.randomUUID()).build())
-			.generator("default", GeneratorSpec.Snowflake.builder().build())
+			.machine(MachineSpec.Leased.builder("db").bits(6).ownerKey("test-" + UUID.randomUUID()).build())
+			.generator("default", GeneratorSpec.Snowflake.builder().layout(layout).build())
 			.build();
 		var options = RuntimeOptions.builder().client("db", dataSource).build();
-		var layout = runtime.get("default", TimeBasedGenerator.class).layout();
 		long first;
 		try (var other = CosIdRuntime.start(spec, options)) {
 			first = other.generator("default").generate();
+			assertTrue(layout.unpack(first).node() < 64);
 			assertNotEquals(layout.unpack(generator.generate()).node(), layout.unpack(first).node());
 		}
 		try (var restarted = CosIdRuntime.start(spec, options)) {
@@ -64,16 +65,20 @@ class CosIdPersistenceTest extends SpringIntegrationTest {
 	MeterRegistry meters;
 
 	@Test
-	void hibernateUsesTheRuntimeGeneratorWithDefaultLayoutAndObservableIssuance() {
+	void hibernateUsesTheRuntimeGeneratorWithConfiguredLayoutAndObservableIssuance() {
 		assertSame(generator, runtime.generator("default"));
 		var snowflake = runtime.get("default", TimeBasedGenerator.class);
-		assertEquals(GeneratorSpec.Snowflake.builder().build().layout(), snowflake.layout());
+		assertEquals(44, snowflake.layout().timeBits());
+		assertEquals(6, snowflake.layout().nodeBits());
+		assertEquals(13, snowflake.layout().seqBits());
+		assertEquals(63, snowflake.layout().totalBits());
 		assertEquals(Instant.parse("2019-12-24T16:00:00Z"), snowflake.layout().epoch());
 		long before = runtime.generated("default").orElseThrow();
 		var account = account();
 		transactions.run(() -> accounts.saveAndFlush(account));
 		assertTrue(runtime.generated("default").orElseThrow() > before);
 		var parts = snowflake.layout().unpack(account.getId());
+		assertTrue(parts.node() >= 0 && parts.node() < 64);
 		assertEquals(snowflake.layout().unpack(generator.generate()).node(), parts.node());
 		assertEquals(account.getId().longValue(), snowflake.layout().pack(parts.time(), parts.node(), parts.seq()));
 		var codec = runtime.get("default", IdCodec.class);

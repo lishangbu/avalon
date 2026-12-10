@@ -38,11 +38,14 @@ cosid:
   machine:
     leased:
       store: db
-      bits: 10
+      bits: 6
   generators:
     default:
       strategy: snowflake
-      # 使用 CosId 5 默认 Snowflake 布局；机器槽位由 JDBC 租约协调。
+      # 44 位毫秒时间、6 位机器号（64 个槽位）、13 位序列号，共 63 位。
+      time-bits: 44
+      node-bits: 6
+      seq-bits: 13
       regression:
         borrow-up-to: 5ms
         wait-up-to: 1s
