@@ -15,7 +15,7 @@
     <frontend-maven-plugin.version>2.0.2</frontend-maven-plugin.version>
     <spring-javaformat.version>0.0.48</spring-javaformat.version>
     <docker-maven-plugin.version>0.49.0</docker-maven-plugin.version>
-    <node.version>v24.22.0</node.version>
+    <node.version>v24.24.0</node.version>
     <skip.frontend>false</skip.frontend>
   </properties>
   <dependencies>
