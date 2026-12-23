@@ -1,3 +1,4 @@
+import {registerSession, sessionHeaders, useSession, type SessionCookies} from './support/session'
 import {expect, test} from '@playwright/test'
 import {randomUUID} from 'node:crypto'
 import {auditLayout} from './support/layout-audit'
@@ -7,32 +8,27 @@ test('好友申请接受、删除确认、拒绝与撤回可在刷新后恢复',
     test.setTimeout(90_000)
     const base = info.project.use.baseURL ?? 'http://localhost:8080'
     const suffix = randomUUID().replaceAll('-', '').slice(0, 8)
-    const peers: {name: string; refreshToken: string}[] = []
+    const peers: {name: string; cookies: SessionCookies}[] = []
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     for (let index = 0; index < 2; index++) {
         const name = `好友${suffix}${index}`
-        const registration = await page.request.post(`${base}/api/auth/register`, {
-            // 数字隔开测试前缀和十六进制随机串，避免拼接处随机命中严格英文短词。
-            data: {username: `friends_0${suffix}_${index}`, password: 'Friends-browser-123', device: '测试'},
+        const cookies = await registerSession(base, {
+            username: `friends_0${suffix}_${index}`,
+            password: 'Friends-browser-123',
+            device: '浏览器',
         })
-        expect(registration.ok()).toBe(true)
-        const tokens = await registration.json()
         const character = await page.request.post(`${base}/api/world/character`, {
-            headers: {Authorization: `Bearer ${tokens.accessToken}`},
+            headers: sessionHeaders(cookies),
             data: {name, profession: 'WARRIOR'},
         })
         expect(character.ok()).toBe(true)
-        peers.push({name, refreshToken: tokens.refreshToken})
+        peers.push({name, cookies})
     }
-    await page.context().addInitScript((token) => {
-        if (!localStorage.getItem('avalon.refresh-token')) localStorage.setItem('avalon.refresh-token', token)
-    }, peers[0]!.refreshToken)
+    await useSession(page.context(), peers[0]!.cookies)
     const context = await browser.newContext({viewport: info.project.use.viewport})
     try {
-        await context.addInitScript((token) => {
-            if (!localStorage.getItem('avalon.refresh-token')) localStorage.setItem('avalon.refresh-token', token)
-        }, peers[1]!.refreshToken)
+        await useSession(context, peers[1]!.cookies)
         const other = await context.newPage()
         other.on('pageerror', (error) => errors.push(error.message))
         await page.goto(`${base}/more`)

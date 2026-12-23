@@ -63,7 +63,7 @@ class SkillLearningFlowTest extends SpringIntegrationTest {
 
 	private Player ready() {
 		String name = "learn_" + UUID.randomUUID().toString().replace("-", "").substring(0, 10);
-		var tokens = registrations.register(name, "Learning-test-1234", "晨露浏览器");
+		var tokens = registerAndLogin(name, "Learning-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> {
@@ -72,7 +72,7 @@ class SkillLearningFlowTest extends SpringIntegrationTest {
 			inventory.grant(owner, "TEST_SMITE", "BOOK_SMITE", 1, false);
 			inventory.grant(owner, "TEST_SCREEN", "BOOK_LIGHT_SCREEN", 1, false);
 		});
-		return new Player(owner, Long.parseLong(creatureQueries.list(owner).getFirst().id()), tokens.accessToken());
+		return new Player(owner, Long.parseLong(creatureQueries.list(owner).getFirst().id()), tokens);
 	}
 
 	private SkillLearningRequest request(Player player, String code) {
@@ -182,7 +182,7 @@ class SkillLearningFlowTest extends SpringIntegrationTest {
 		assertEquals(1, quantity(player, "BOOK_WATER"));
 		client.get()
 			.uri("/api/creatures/" + player.pet() + "/learning")
-			.header("Authorization", "Bearer " + player.token())
+			.headers(headers -> sessionHeaders(headers, player.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)
@@ -191,7 +191,7 @@ class SkillLearningFlowTest extends SpringIntegrationTest {
 			.isEqualTo(3);
 		client.get()
 			.uri("/api/creatures/" + player.pet() + "/learning")
-			.header("Authorization", "Bearer " + outsider.token())
+			.headers(headers -> sessionHeaders(headers, outsider.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(404);
@@ -199,7 +199,7 @@ class SkillLearningFlowTest extends SpringIntegrationTest {
 		for (int repeat = 0; repeat < 2; repeat++)
 			client.post()
 				.uri("/api/creatures/" + outsider.pet() + "/learning")
-				.header("Authorization", "Bearer " + outsider.token())
+				.headers(headers -> sessionHeaders(headers, outsider.token()))
 				.contentType(MediaType.APPLICATION_JSON)
 				.body(outsiderRequest)
 				.exchange()

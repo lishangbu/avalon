@@ -100,7 +100,7 @@ class LifeCraftingFlowTest extends SpringIntegrationTest {
 	@MockitoBean
 	LifeToolRandom random;
 
-	private String accessToken;
+	private String sessionCookies;
 
 	/** 专业等级、金币和采集材料为夹具；跨专业辅料采购、制造及委托结算使用生产事务。 */
 	@Test
@@ -269,7 +269,7 @@ class LifeCraftingFlowTest extends SpringIntegrationTest {
 
 	private long ready(boolean learnArtisan) {
 		String name = "craft_" + UUID.randomUUID().toString().substring(0, 8);
-		accessToken = registrations.register(name, "Life-test-12345", "晨露浏览器").accessToken();
+		sessionCookies = registerAndLogin(name, "Life-test-12345", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> characters.grantExperience(owner, 7380));
@@ -392,7 +392,7 @@ class LifeCraftingFlowTest extends SpringIntegrationTest {
 		for (int attempt = 0; attempt < 2; attempt++)
 			client.post()
 				.uri("/api/life/production")
-				.header("Authorization", "Bearer " + accessToken)
+				.headers(headers -> sessionHeaders(headers, sessionCookies))
 				.contentType(MediaType.APPLICATION_JSON)
 				.body(request)
 				.exchange()

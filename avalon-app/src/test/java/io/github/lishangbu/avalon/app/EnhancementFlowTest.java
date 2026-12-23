@@ -114,7 +114,7 @@ class EnhancementFlowTest extends SpringIntegrationTest {
 
 	private long ready(boolean boundStone) {
 		String name = "enh_" + UUID.randomUUID().toString().substring(0, 8);
-		var token = registrations.register(name, "Enhance-test-1234", "晨露浏览器").accessToken();
+		var token = registerAndLogin(name, "Enhance-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		tokens.put(owner, token);
 		characters.create(owner, name, "WARRIOR");
@@ -308,6 +308,7 @@ class EnhancementFlowTest extends SpringIntegrationTest {
 		client.get().uri("/api/enhancement/access").exchange().expectStatus().isEqualTo(401);
 		client.post()
 			.uri("/api/enhancement/" + id)
+			.headers(this::csrfHeaders)
 			.contentType(MediaType.APPLICATION_JSON)
 			.body("{}")
 			.exchange()
@@ -316,7 +317,7 @@ class EnhancementFlowTest extends SpringIntegrationTest {
 		var token = tokens.get(owner);
 		client.get()
 			.uri("/api/enhancement/access")
-			.header("Authorization", "Bearer " + token)
+			.headers(headers -> sessionHeaders(headers, token))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)
@@ -325,7 +326,7 @@ class EnhancementFlowTest extends SpringIntegrationTest {
 			.isEqualTo(true);
 		String preview = client.get()
 			.uri("/api/enhancement/" + id)
-			.header("Authorization", "Bearer " + token)
+			.headers(headers -> sessionHeaders(headers, token))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)
@@ -334,7 +335,7 @@ class EnhancementFlowTest extends SpringIntegrationTest {
 		String request = "{\"requestId\":\"" + UUID.randomUUID() + "\",\"expected\":" + preview + "}";
 		String result = new String(client.post()
 			.uri("/api/enhancement/" + id)
-			.header("Authorization", "Bearer " + token)
+			.headers(headers -> sessionHeaders(headers, token))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(request)
 			.exchange()
@@ -350,7 +351,7 @@ class EnhancementFlowTest extends SpringIntegrationTest {
 		assertEquals(result,
 				client.post()
 					.uri("/api/enhancement/" + id)
-					.header("Authorization", "Bearer " + token)
+					.headers(headers -> sessionHeaders(headers, token))
 					.contentType(MediaType.APPLICATION_JSON)
 					.body(request)
 					.exchange()
@@ -361,7 +362,7 @@ class EnhancementFlowTest extends SpringIntegrationTest {
 		assertEquals(1, rolls.get());
 		client.post()
 			.uri("/api/enhancement/" + id)
-			.header("Authorization", "Bearer " + token)
+			.headers(headers -> sessionHeaders(headers, token))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body("null")
 			.exchange()
@@ -369,7 +370,7 @@ class EnhancementFlowTest extends SpringIntegrationTest {
 			.isEqualTo(400);
 		client.get()
 			.uri("/api/enhancement/" + id + "?mode=FREE")
-			.header("Authorization", "Bearer " + token)
+			.headers(headers -> sessionHeaders(headers, token))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(404);
@@ -377,7 +378,7 @@ class EnhancementFlowTest extends SpringIntegrationTest {
 		TestDoubles.install(new GrowthRules(), GrowthRules.class);
 		client.get()
 			.uri("/api/enhancement/" + id)
-			.header("Authorization", "Bearer " + token)
+			.headers(headers -> sessionHeaders(headers, token))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(409);

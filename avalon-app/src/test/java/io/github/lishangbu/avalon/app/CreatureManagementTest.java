@@ -64,11 +64,11 @@ class CreatureManagementTest extends SpringIntegrationTest {
 	private Player ready() {
 		// 测试账号使用数字隔开前缀和随机串，避免严格短词在拼接处随机命中。
 		String name = "pets_0" + UUID.randomUUID().toString().replace("-", "").substring(0, 10);
-		var tokens = registrations.register(name, "Management-test-1234", "晨露浏览器");
+		var tokens = registerAndLogin(name, "Management-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> creatures.grant(owner, "GIFT", "SPROUT"));
-		return new Player(owner, tokens.accessToken());
+		return new Player(owner, tokens);
 	}
 
 	private long capture(Player player, String source) {
@@ -179,7 +179,7 @@ class CreatureManagementTest extends SpringIntegrationTest {
 		assertEquals(current, pet(player, id));
 		client.post()
 			.uri("/api/creatures/release")
-			.header("Authorization", "Bearer " + other.token())
+			.headers(headers -> sessionHeaders(headers, other.token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(request(current))
 			.exchange()
@@ -187,7 +187,7 @@ class CreatureManagementTest extends SpringIntegrationTest {
 			.isEqualTo(404);
 		client.post()
 			.uri("/api/creatures/" + id + "/lock")
-			.header("Authorization", "Bearer " + player.token())
+			.headers(headers -> sessionHeaders(headers, player.token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body("{}")
 			.exchange()
@@ -233,7 +233,7 @@ class CreatureManagementTest extends SpringIntegrationTest {
 				new CreatureManagementRelease(request.requestId(), queries.list(player.owner()))));
 		client.get()
 			.uri("/api/creatures/encyclopedia")
-			.header("Authorization", "Bearer " + player.token())
+			.headers(headers -> sessionHeaders(headers, player.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)

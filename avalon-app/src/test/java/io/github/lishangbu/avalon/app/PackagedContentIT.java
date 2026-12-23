@@ -31,7 +31,9 @@ class PackagedContentIT {
 
 	private String base;
 
-	private String token;
+	private String session;
+
+	private String csrf;
 
 	@Test
 	void emptyDatabaseBootsCurrentJarAndKeepsAcademySuppliesTemporary() throws Exception {
@@ -54,12 +56,18 @@ class PackagedContentIT {
 					count++;
 				}
 				assertTrue(count > 0);
-				token = request("/api/auth/register",
-						Map.of("username", "pkg_" + UUID.randomUUID().toString().substring(0, 8), "password",
-								"Packaged-test-1234", "device", "验收"),
-						200)
-					.path("accessToken")
-					.asString();
+				String username = "pkg_" + UUID.randomUUID().toString().substring(0, 8);
+				csrf = loadCsrf();
+				request("/api/auth/register", Map.of("username", username, "password", "Packaged-test-1234"), 204);
+				var login = client.send(HttpRequest.newBuilder(URI.create(base + "/api/auth/login"))
+					.header("Content-Type", "application/x-www-form-urlencoded")
+					.header("Cookie", csrf)
+					.header("X-XSRF-TOKEN", csrf.substring("XSRF-TOKEN=".length()))
+					.POST(HttpRequest.BodyPublishers.ofString("username=" + username + "&password=Packaged-test-1234"))
+					.build(), HttpResponse.BodyHandlers.discarding());
+				assertEquals(204, login.statusCode());
+				session = cookie(login, "SESSION");
+				csrf = loadCsrf();
 				long character = request("/api/world/character", Map.of("name", "打包验收", "profession", "MAGE"), 200)
 					.path("id")
 					.asLong();
@@ -105,13 +113,36 @@ class PackagedContentIT {
 									"emptyDatabaseBoot", true, "staticAssets", count, "itemDetails", true,
 									"academyConsumption", true, "permanentInventoryUnchanged", true)));
 			}
+			try (var restarted = new PackagedGameProcess(database.getJdbcUrl(), database.getUsername(),
+					database.getPassword(), Path.of("target/packaged-session-restart.log"))) {
+				base = restarted.baseUrl;
+				request("/api/auth/session", null, 204);
+				assertEquals(1, request("/api/auth/sessions", null, 200).size());
+			}
 		}
+	}
+
+	private String loadCsrf() throws Exception {
+		var response = client.send(HttpRequest.newBuilder(URI.create(base + "/api/auth/csrf")).build(),
+				HttpResponse.BodyHandlers.discarding());
+		assertEquals(204, response.statusCode());
+		return cookie(response, "XSRF-TOKEN");
+	}
+
+	private String cookie(HttpResponse<?> response, String name) {
+		return response.headers()
+			.allValues("set-cookie")
+			.stream()
+			.filter(value -> value.startsWith(name + "="))
+			.map(value -> value.split(";", 2)[0])
+			.findFirst()
+			.orElseThrow();
 	}
 
 	private JsonNode request(String path, Object body, int expected) throws Exception {
 		var builder = HttpRequest.newBuilder(URI.create(base + path)).timeout(Duration.ofSeconds(15));
-		if (token != null)
-			builder.header("Authorization", "Bearer " + token);
+		builder.header("Cookie", session == null ? csrf : session + "; " + csrf);
+		builder.header("X-XSRF-TOKEN", csrf.substring("XSRF-TOKEN=".length()));
 		if (body != null)
 			builder.header("Content-Type", "application/json")
 				.POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body)));

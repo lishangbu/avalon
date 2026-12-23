@@ -1,3 +1,4 @@
+import {registerSession, sessionHeaders, useSession, type SessionCookies} from './support/session'
 import {expect, test} from '@playwright/test'
 import {randomUUID} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
@@ -13,75 +14,63 @@ test('聊天实时私聊、重连补齐、世界纯文本、战斗隐藏与换�
     if (info.project.name === 'desktop') await page.setViewportSize({width: 1440, height: 1000})
     const base = baseURL!
     const suffix = randomUUID().replaceAll('-', '').slice(0, 8)
-    const players: {name: string; id: string; refresh: string; access: string}[] = []
+    const players: {name: string; id: string; cookies: SessionCookies}[] = []
     for (let index = 0; index < 3; index++) {
         const name = `聊友0${suffix}${index}`
-        const registered = await page.request.post(`${base}/api/auth/register`, {
-            data: {username: `chat_0${suffix}_${index}`, password: 'Chat-browser-1234', device: '聊天验收'},
+        const cookies = await registerSession(base, {
+            username: `chat_0${suffix}_${index}`,
+            password: 'Chat-browser-1234',
+            device: '聊天验收',
         })
-        expect(registered.ok()).toBe(true)
-        const tokens = await registered.json()
         const created = await page.request.post(`${base}/api/world/character`, {
-            headers: {Authorization: `Bearer ${tokens.accessToken}`},
+            headers: sessionHeaders(cookies),
             data: {name, profession: 'WARRIOR'},
         })
         expect(created.ok()).toBe(true)
         const character = await created.json()
-        // 浏览器启动会轮换注册会话的访问令牌；API探针使用独立登录会话，不能继续拿旧注册令牌发请求。
-        const probe = await page.request.post(`${base}/api/auth/login`, {
-            data: {username: `chat_0${suffix}_${index}`, password: 'Chat-browser-1234', device: '聊天API验收'},
-        })
-        expect(probe.ok()).toBe(true)
-        const probeTokens = await probe.json()
-        players.push({name, id: character.id, refresh: tokens.refreshToken, access: probeTokens.accessToken})
+        players.push({name, id: character.id, cookies})
     }
     const a = players[0]!,
         b = players[1]!,
         c = players[2]!
     // 快捷入口使用真实已接受关系；申请和接受仍由双方各自认证，不能用数据库伪造好友。
     const friendship = await page.request.post(`${base}/api/friends`, {
-        headers: {Authorization: `Bearer ${a.access}`},
+        headers: sessionHeaders(a.cookies),
         data: {name: b.name},
     })
     expect(friendship.ok()).toBe(true)
     const friendId = (await friendship.json()).id
     const acceptedFriend = await page.request.post(`${base}/api/friends/${friendId}/accept`, {
-        headers: {Authorization: `Bearer ${b.access}`},
+        headers: sessionHeaders(b.cookies),
     })
     expect(acceptedFriend.ok()).toBe(true)
     // 第三人通过正式移动、接取和交付完成首个任务，生成真实个人通知；没有直接插入系统消息。
-    let cWorld = await (
-        await page.request.get(`${base}/api/world`, {headers: {Authorization: `Bearer ${c.access}`}})
-    ).json()
+    let cWorld = await (await page.request.get(`${base}/api/world`, {headers: sessionHeaders(c.cookies)})).json()
     for (const destination of ['STONE_PATH', 'SQUARE']) {
         const moved = await page.request.post(`${base}/api/world/move`, {
-            headers: {Authorization: `Bearer ${c.access}`},
+            headers: sessionHeaders(c.cookies),
             data: {destination, expectedRevision: cWorld.character.revision},
         })
         expect(moved.ok()).toBe(true)
         cWorld = {character: await moved.json()}
     }
     const accepted = await page.request.post(`${base}/api/quests/O001/accept`, {
-        headers: {Authorization: `Bearer ${c.access}`},
+        headers: sessionHeaders(c.cookies),
         data: {requestId: randomUUID(), expectedRevision: cWorld.character.revision},
     })
     expect(accepted.ok()).toBe(true)
     // 当前 O001 要求接取后实际到达宠物中心；不能沿用旧版在广场直接交付的夹具。
-    cWorld = await (
-        await page.request.get(`${base}/api/world`, {headers: {Authorization: `Bearer ${c.access}`}})
-    ).json()
+    cWorld = await (await page.request.get(`${base}/api/world`, {headers: sessionHeaders(c.cookies)})).json()
     const arrived = await page.request.post(`${base}/api/world/move`, {
-        headers: {Authorization: `Bearer ${c.access}`},
+        headers: sessionHeaders(c.cookies),
         data: {destination: 'PET_CENTER', expectedRevision: cWorld.character.revision},
     })
     expect(arrived.ok()).toBe(true)
-    const questState = await (
-        await page.request.get(`${base}/api/quests`, {headers: {Authorization: `Bearer ${c.access}`}})
-    ).json()
+    const questState = await (await page.request.get(`${base}/api/quests`, {headers: sessionHeaders(c.cookies)})).json()
     const current = questState.available.find((step: {id: string}) => step.id === 'O001')
     expect(current?.instance).toBeTruthy()
     const completed = await page.request.post(`${base}/api/quests/instances/commands`, {
-        headers: {Authorization: `Bearer ${c.access}`},
+        headers: sessionHeaders(c.cookies),
         data: {
             requestId: randomUUID(),
             instance: current.instance,
@@ -113,16 +102,12 @@ test('聊天实时私聊、重连补齐、世界纯文本、战斗隐藏与换�
         fixture(
             `UPDATE chat_settings SET last_sent_at=clock_timestamp()-interval '3 seconds' WHERE character_id=${id};`,
         )
-    await page.context().addInitScript((token) => {
-        if (!localStorage.getItem('avalon.refresh-token')) localStorage.setItem('avalon.refresh-token', token)
-    }, a.refresh)
+    await useSession(page.context(), a.cookies)
     const otherContext = await browser.newContext({viewport: info.project.use.viewport})
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     try {
-        await otherContext.addInitScript((token) => {
-            if (!localStorage.getItem('avalon.refresh-token')) localStorage.setItem('avalon.refresh-token', token)
-        }, b.refresh)
+        await useSession(otherContext, b.cookies)
         const other = await otherContext.newPage()
         other.on('pageerror', (error) => errors.push(error.message))
         await page.goto(`${base}/friends`)
@@ -144,9 +129,7 @@ test('聊天实时私聊、重连补齐、世界纯文本、战斗隐藏与换�
         await expect(panel.getByLabel('聊天内容')).toBeFocused()
         await page.goto(`${base}/world`)
         // 完整回归可能已经产生全服公告；用实际系统未读数作为基线，不假定新号的总未读必为0。
-        const initial = await (
-            await other.request.get(`${base}/api/chat`, {headers: {Authorization: `Bearer ${b.access}`}})
-        ).json()
+        const initial = await (await other.request.get(`${base}/api/chat`, {headers: sessionHeaders(b.cookies)})).json()
         const expectedUnread =
             initial.systemUnread +
             initial.conversations.reduce((sum: number, item: {unread: number}) => sum + item.unread, 0) +
@@ -194,7 +177,7 @@ test('聊天实时私聊、重连补齐、世界纯文本、战斗隐藏与换�
         await expect(panel.getByRole('log')).not.toContainText('重连后仍在的草稿')
         const missed = `断网期间消息${suffix}`
         const offline = await other.request.post(`${base}/api/chat/messages`, {
-            headers: {Authorization: `Bearer ${b.access}`},
+            headers: sessionHeaders(b.cookies),
             data: {requestId: randomUUID(), channel: 'PRIVATE', peer: a.name, text: missed},
         })
         expect(offline.ok()).toBe(true)
@@ -204,7 +187,7 @@ test('聊天实时私聊、重连补齐、世界纯文本、战斗隐藏与换�
                 `UPDATE chat_settings SET last_sent_at=clock_timestamp()-interval '3 seconds' WHERE character_id=${b.id}; UPDATE chat_message SET created_at=clock_timestamp()-interval '2 minutes' WHERE sender=${b.id};`,
             )
             const queued = await other.request.post(`${base}/api/chat/messages`, {
-                headers: {Authorization: `Bearer ${b.access}`},
+                headers: sessionHeaders(b.cookies),
                 data: {requestId: randomUUID(), channel: 'PRIVATE', peer: a.name, text: `补齐${suffix}第${index}条`},
             })
             expect(queued.ok()).toBe(true)
@@ -230,7 +213,7 @@ test('聊天实时私聊、重连补齐、世界纯文本、战斗隐藏与换�
         resetRate(b.id)
         const arriving = `阅读历史时的新消息${suffix}`
         const arrival = await other.request.post(`${base}/api/chat/messages`, {
-            headers: {Authorization: `Bearer ${b.access}`},
+            headers: sessionHeaders(b.cookies),
             data: {requestId: randomUUID(), channel: 'PRIVATE', peer: a.name, text: arriving},
         })
         expect(arrival.ok()).toBe(true)
@@ -330,13 +313,13 @@ test('聊天实时私聊、重连补齐、世界纯文本、战斗隐藏与换�
         await expect(panel).toBeHidden()
         const during = `战后查看的消息${suffix}`
         const received = await other.request.post(`${base}/api/chat/messages`, {
-            headers: {Authorization: `Bearer ${c.access}`},
+            headers: sessionHeaders(c.cookies),
             data: {requestId: randomUUID(), channel: 'PRIVATE', peer: a.name, text: during},
         })
         expect(received.ok()).toBe(true)
         await expect(panel).toBeHidden()
         const blocked = await other.request.get(`${base}/api/chat/messages?channel=PRIVATE&peer=${c.name}`, {
-            headers: {Authorization: `Bearer ${a.access}`},
+            headers: sessionHeaders(a.cookies),
         })
         expect(blocked.status()).toBe(409)
         fixture(`UPDATE player_character SET active_battle_id=NULL WHERE id=${a.id};`)
@@ -349,9 +332,7 @@ test('聊天实时私聊、重连补齐、世界纯文本、战斗隐藏与换�
             .click()
         await expect(panel.getByRole('log')).toContainText(during)
         // 换号在同一浏览器完成：旧角色正文、选中对端与草稿不得进入第三人的新面板。
-        await page.evaluate((token) => {
-            localStorage.setItem('avalon.refresh-token', token)
-        }, c.refresh)
+        await useSession(page.context(), c.cookies)
         await page.reload()
         await panel.getByRole('button', {name: /聊天/}).click()
         await expect(panel.getByRole('button', {name: '世界', exact: true})).toHaveAttribute('aria-pressed', 'true')

@@ -47,17 +47,17 @@ class FriendshipTest extends SpringIntegrationTest {
 
 	private Player player() {
 		String name = "friend_" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
-		var token = registrations.register(name, "Friend-test-1234", "晨露浏览器");
+		var token = registerAndLogin(name, "Friend-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		var character = characters.create(owner, name, "WARRIOR");
-		return new Player(owner, Long.parseLong(character.id()), name, token.accessToken());
+		return new Player(owner, Long.parseLong(character.id()), name, token);
 	}
 
 	private String request(Player source, Player target) {
 		return jsonMapper
 			.readTree(client.post()
 				.uri(PATH)
-				.headers(headers -> headers.setBearerAuth(source.token()))
+				.headers(headers -> sessionHeaders(headers, source.token()))
 				.contentType(MediaType.APPLICATION_JSON)
 				.body(Map.of("name", target.name()))
 				.exchange()
@@ -80,6 +80,7 @@ class FriendshipTest extends SpringIntegrationTest {
 		client.get().uri(PATH).exchange().expectStatus().isEqualTo(401);
 		client.post()
 			.uri(PATH)
+			.headers(this::csrfHeaders)
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(Map.of("name", recipient.name()))
 			.exchange()
@@ -87,7 +88,7 @@ class FriendshipTest extends SpringIntegrationTest {
 			.isEqualTo(401);
 		client.post()
 			.uri(PATH)
-			.headers(headers -> headers.setBearerAuth(sender.token()))
+			.headers(headers -> sessionHeaders(headers, sender.token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(Map.of("name", sender.name()))
 			.exchange()
@@ -95,7 +96,7 @@ class FriendshipTest extends SpringIntegrationTest {
 			.isEqualTo(400);
 		client.get()
 			.uri(PATH + "?after=-1")
-			.headers(headers -> headers.setBearerAuth(sender.token()))
+			.headers(headers -> sessionHeaders(headers, sender.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(400);
@@ -105,7 +106,7 @@ class FriendshipTest extends SpringIntegrationTest {
 		assertThrows(BusinessException.class, () -> queries.requireFriendOwner(sender.owner(), recipient.character()));
 		client.get()
 			.uri(PATH)
-			.headers(headers -> headers.setBearerAuth(sender.token()))
+			.headers(headers -> sessionHeaders(headers, sender.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)
@@ -116,7 +117,7 @@ class FriendshipTest extends SpringIntegrationTest {
 			.isEqualTo("OUTGOING");
 		var response = jsonMapper.readTree(client.get()
 			.uri(PATH)
-			.headers(headers -> headers.setBearerAuth(recipient.token()))
+			.headers(headers -> sessionHeaders(headers, recipient.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)
@@ -131,7 +132,7 @@ class FriendshipTest extends SpringIntegrationTest {
 				response.at("/entries/0").propertyNames());
 		client.get()
 			.uri(PATH)
-			.headers(headers -> headers.setBearerAuth(outsider.token()))
+			.headers(headers -> sessionHeaders(headers, outsider.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)
@@ -140,26 +141,26 @@ class FriendshipTest extends SpringIntegrationTest {
 			.value(List.class, actual -> Assertions.assertThat(actual).hasSize(0));
 		client.post()
 			.uri(PATH + "/" + id + "/accept")
-			.headers(headers -> headers.setBearerAuth(outsider.token()))
+			.headers(headers -> sessionHeaders(headers, outsider.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(404);
 		client.delete()
 			.uri(PATH + "/" + id)
-			.headers(headers -> headers.setBearerAuth(outsider.token()))
+			.headers(headers -> sessionHeaders(headers, outsider.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(204);
 		client.post()
 			.uri(PATH + "/" + id + "/accept")
-			.headers(headers -> headers.setBearerAuth(sender.token()))
+			.headers(headers -> sessionHeaders(headers, sender.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(409);
 		for (int attempt = 0; attempt < 2; attempt++)
 			client.post()
 				.uri(PATH + "/" + id + "/accept")
-				.headers(headers -> headers.setBearerAuth(recipient.token()))
+				.headers(headers -> sessionHeaders(headers, recipient.token()))
 				.exchange()
 				.expectStatus()
 				.isEqualTo(204);
@@ -167,7 +168,7 @@ class FriendshipTest extends SpringIntegrationTest {
 		assertEquals(sender.owner(), queries.requireFriendOwner(recipient.owner(), sender.character()));
 		client.get()
 			.uri(PATH)
-			.headers(headers -> headers.setBearerAuth(sender.token()))
+			.headers(headers -> sessionHeaders(headers, sender.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)
@@ -176,7 +177,7 @@ class FriendshipTest extends SpringIntegrationTest {
 			.isEqualTo("ACCEPTED");
 		client.delete()
 			.uri(PATH + "/" + id)
-			.headers(headers -> headers.setBearerAuth(recipient.token()))
+			.headers(headers -> sessionHeaders(headers, recipient.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(204);

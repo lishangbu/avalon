@@ -1,3 +1,4 @@
+import {sessionHeaders} from './support/session'
 // 验证地址直接访问、刷新、返回和会话失效边界。主动在服务端撤销会话，保证清理测试经过真实401和刷新失败，而不是模拟成功响应。
 import {expect, type Page, test} from '@playwright/test'
 import {randomUUID} from 'node:crypto'
@@ -39,11 +40,6 @@ test('直接访问与刷新均按服务端角色状态进入页面', async ({pag
 })
 
 test('移动弹层打开时会话失效应清理页面与旧账号数据', async ({page}) => {
-    let authorization = ''
-    page.on('request', (request) => {
-        const header = request.headers()['authorization']
-        if (header) authorization = header
-    })
     await page.goto('/login')
     const suffix = await register(page)
     await createCharacter(page, suffix)
@@ -60,17 +56,12 @@ test('移动弹层打开时会话失效应清理页面与旧账号数据', async
     await page.getByRole('button', {name: '村中广场', exact: true}).click()
     const dialog = page.locator('ion-modal').filter({has: page.locator('ion-title', {hasText: '村中广场'})})
     await expect(dialog).toBeVisible()
-    // 服务端撤销会话，浏览器内存仍持有旧 Token，下一次操作触发真实 401/刷新失败。
-    expect(authorization).not.toBe('')
-    const revoked = await page.request.post('/api/auth/logout', {
-        headers: {Authorization: authorization},
-    })
+    const cookies = await page.context().cookies()
+    const revoked = await page.request.post('/api/auth/logout', {headers: sessionHeaders(cookies)})
     expect(revoked.ok()).toBe(true)
-    await dialog.getByRole('button', {name: '关闭', exact: true}).click()
-    await page.getByRole('button', {name: '石板路', exact: true}).click()
     await expect(page).toHaveURL(/\/login$/)
     await expect(page.getByRole('dialog')).toHaveCount(0)
-    expect(await page.evaluate(() => localStorage.getItem('avalon.refresh-token'))).toBeNull()
+    expect((await page.context().cookies()).some(({name}) => name === 'SESSION')).toBe(false)
     await expect(page.getByText(`旅人${suffix}`, {exact: true})).toHaveCount(0)
     const next = await register(page)
     await expect(page.getByLabel('角色名', {exact: true})).toHaveValue('')

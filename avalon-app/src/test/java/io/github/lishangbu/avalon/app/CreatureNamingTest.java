@@ -54,7 +54,7 @@ class CreatureNamingTest extends SpringIntegrationTest {
 
 	Player ready() {
 		String name = "name_" + UUID.randomUUID().toString().substring(0, 8);
-		var token = registrations.register(name, "Naming-test-123", "晨露浏览器").accessToken();
+		var token = registerAndLogin(name, "Naming-test-123", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> {
@@ -128,14 +128,14 @@ class CreatureNamingTest extends SpringIntegrationTest {
 		client.get().uri(path).exchange().expectStatus().isEqualTo(401);
 		client.get()
 			.uri(path)
-			.headers(headers -> headers.setBearerAuth(other.token()))
+			.headers(headers -> sessionHeaders(headers, other.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(404);
 		var request = request(player, "青芽");
 		client.post()
 			.uri(path)
-			.headers(headers -> headers.setBearerAuth(other.token()))
+			.headers(headers -> sessionHeaders(headers, other.token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(request)
 			.exchange()
@@ -157,7 +157,7 @@ class CreatureNamingTest extends SpringIntegrationTest {
 					.executeUpdate());
 			client.post()
 				.uri(path)
-				.headers(headers -> headers.setBearerAuth(player.token()))
+				.headers(headers -> sessionHeaders(headers, player.token()))
 				.contentType(MediaType.APPLICATION_JSON)
 				.body(request)
 				.exchange()
@@ -170,7 +170,7 @@ class CreatureNamingTest extends SpringIntegrationTest {
 		}
 		client.post()
 			.uri(path)
-			.headers(headers -> headers.setBearerAuth(player.token()))
+			.headers(headers -> sessionHeaders(headers, player.token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(request)
 			.exchange()

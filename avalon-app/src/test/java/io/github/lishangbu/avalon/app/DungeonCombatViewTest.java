@@ -60,7 +60,7 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 
 	private Player player() {
 		String name = "combat_" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
-		var tokens = registrations.register(name, "Dungeon-test-1234", "晨露浏览器");
+		var tokens = registerAndLogin(name, "Dungeon-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> {
@@ -74,7 +74,7 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 			.createNativeQuery("UPDATE player_character SET location='FOREST_PEN' WHERE account_id=:owner")
 			.setParameter("owner", owner)
 			.executeUpdate());
-		return new Player(owner, characterQueries.find(owner).id(), tokens.accessToken());
+		return new Player(owner, characterQueries.find(owner).id(), tokens);
 	}
 
 	private long run(List<Player> players) {
@@ -114,7 +114,7 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 		// 不能伪造队友行动；失败也不能提前锁住自己本轮。
 		client.post()
 			.uri(path + "/submit")
-			.headers(headers -> headers.setBearerAuth(players.get(1).token()))
+			.headers(headers -> sessionHeaders(headers, players.get(1).token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(request)
 			.exchange()
@@ -123,7 +123,7 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 		assertTrue(queries.view(run, battle, players.get(1).owner()).canSubmit());
 		client.post()
 			.uri(path + "/submit")
-			.headers(headers -> headers.setBearerAuth(self.token()))
+			.headers(headers -> sessionHeaders(headers, self.token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(Map.of("requestId", UUID.randomUUID(), "revision", view.revision(), "round", view.round(), "orders",
 					orders))
@@ -133,7 +133,7 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 		for (int retry = 0; retry < 2; retry++)
 			client.post()
 				.uri(path + "/submit")
-				.headers(headers -> headers.setBearerAuth(self.token()))
+				.headers(headers -> sessionHeaders(headers, self.token()))
 				.contentType(MediaType.APPLICATION_JSON)
 				.body(request)
 				.exchange()
@@ -145,7 +145,7 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 		var other = players.get(1);
 		var response = jsonMapper.readTree(client.get()
 			.uri(path)
-			.headers(headers -> headers.setBearerAuth(other.token()))
+			.headers(headers -> sessionHeaders(headers, other.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)
@@ -169,13 +169,13 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 		client.get().uri(path).exchange().expectStatus().isEqualTo(401);
 		client.get()
 			.uri(path)
-			.headers(headers -> headers.setBearerAuth(player().token()))
+			.headers(headers -> sessionHeaders(headers, player().token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(404);
 		client.get()
 			.uri("/api/dungeon/runs/" + run + "/battles/1")
-			.headers(headers -> headers.setBearerAuth(other.token()))
+			.headers(headers -> sessionHeaders(headers, other.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(404);
@@ -187,7 +187,7 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 		var self = players.getFirst();
 		client.get()
 			.uri("/api/dungeon/runs/current")
-			.headers(headers -> headers.setBearerAuth(self.token()))
+			.headers(headers -> sessionHeaders(headers, self.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)
@@ -200,7 +200,7 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 		String path = "/api/dungeon/runs/" + run;
 		client.get()
 			.uri("/api/dungeon/runs/current")
-			.headers(headers -> headers.setBearerAuth(self.token()))
+			.headers(headers -> sessionHeaders(headers, self.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)
@@ -215,7 +215,7 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 			.isEqualTo(true);
 		client.post()
 			.uri(path + "/move")
-			.headers(headers -> headers.setBearerAuth(self.token()))
+			.headers(headers -> sessionHeaders(headers, self.token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(Map.of())
 			.exchange()
@@ -223,7 +223,7 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 			.isEqualTo(400);
 		client.post()
 			.uri(path + "/move")
-			.headers(headers -> headers.setBearerAuth(self.token()))
+			.headers(headers -> sessionHeaders(headers, self.token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(Map.of("location", 1))
 			.exchange()
@@ -231,13 +231,13 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 			.isEqualTo(409);
 		client.post()
 			.uri(path + "/rest")
-			.headers(headers -> headers.setBearerAuth(self.token()))
+			.headers(headers -> sessionHeaders(headers, self.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(204);
 		client.get()
 			.uri(path)
-			.headers(headers -> headers.setBearerAuth(self.token()))
+			.headers(headers -> sessionHeaders(headers, self.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)
@@ -248,19 +248,19 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 			.isEqualTo(true);
 		client.post()
 			.uri(path + "/begin")
-			.headers(headers -> headers.setBearerAuth(self.token()))
+			.headers(headers -> sessionHeaders(headers, self.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(409);
 		client.post()
 			.uri(path + "/ready")
-			.headers(headers -> headers.setBearerAuth(self.token()))
+			.headers(headers -> sessionHeaders(headers, self.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(204);
 		String battle = client.post()
 			.uri(path + "/begin")
-			.headers(headers -> headers.setBearerAuth(self.token()))
+			.headers(headers -> sessionHeaders(headers, self.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)
@@ -270,7 +270,7 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 			.asString();
 		client.post()
 			.uri(path + "/begin")
-			.headers(headers -> headers.setBearerAuth(players.get(1).token()))
+			.headers(headers -> sessionHeaders(headers, players.get(1).token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)
@@ -279,7 +279,7 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 			.isEqualTo(battle);
 		client.get()
 			.uri("/api/dungeon/runs/current")
-			.headers(headers -> headers.setBearerAuth(self.token()))
+			.headers(headers -> sessionHeaders(headers, self.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)
@@ -294,13 +294,13 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 			.isEqualTo(false);
 		client.post()
 			.uri(path + "/rest")
-			.headers(headers -> headers.setBearerAuth(self.token()))
+			.headers(headers -> sessionHeaders(headers, self.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(409);
 		client.post()
 			.uri(path + "/move")
-			.headers(headers -> headers.setBearerAuth(self.token()))
+			.headers(headers -> sessionHeaders(headers, self.token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(Map.of("location", 0))
 			.exchange()
@@ -309,13 +309,13 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 		var outsider = player();
 		client.get()
 			.uri(path)
-			.headers(headers -> headers.setBearerAuth(outsider.token()))
+			.headers(headers -> sessionHeaders(headers, outsider.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(404);
 		client.post()
 			.uri(path + "/ready")
-			.headers(headers -> headers.setBearerAuth(outsider.token()))
+			.headers(headers -> sessionHeaders(headers, outsider.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(404);
@@ -342,7 +342,7 @@ class DungeonCombatViewTest extends SpringIntegrationTest {
 		}
 		client.get()
 			.uri("/api/dungeon/runs/" + run + "/battles/" + battle)
-			.headers(headers -> headers.setBearerAuth(self.token()))
+			.headers(headers -> sessionHeaders(headers, self.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(404);

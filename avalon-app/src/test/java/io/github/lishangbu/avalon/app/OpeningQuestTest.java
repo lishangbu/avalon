@@ -176,17 +176,7 @@ class OpeningQuestTest extends SpringIntegrationTest {
 
 	Player player(String profession) {
 		String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, 10), username = "q_" + suffix;
-		String access = client.post()
-			.uri("/api/auth/register")
-			.contentType(MediaType.APPLICATION_JSON)
-			.body(Map.of("username", username, "password", "Opening-test-1234"))
-			.exchange()
-			.expectStatus()
-			.isEqualTo(200)
-			.returnResult(JsonNode.class)
-			.getResponseBody()
-			.at("/accessToken")
-			.asString();
+		String access = registerAndLogin(username, "Opening-test-1234", "浏览器");
 		long owner = accountQueries.accountId(username);
 		characters.create(owner, "冒险" + suffix, profession);
 		return new Player(owner, access);
@@ -202,7 +192,7 @@ class OpeningQuestTest extends SpringIntegrationTest {
 			.body(new QuestInstanceRequest(UUID.randomUUID().toString(),
 					questRuntime.steps(p.owner()).get(id).instance().id(),
 					questRuntime.steps(p.owner()).get(id).instance().round(), QuestOperation.DELIVER, id, null, null))
-			.header("Authorization", "Bearer " + p.access())
+			.headers(headers -> sessionHeaders(headers, p.access()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200);
@@ -303,11 +293,16 @@ class OpeningQuestTest extends SpringIntegrationTest {
 	@Test
 	void rejectsRemoteOutOfOrderAndForeignEquipment() {
 		Player p = player("WARRIOR");
-		client.post().uri("/api/quests/instances/commands").exchange().expectStatus().isEqualTo(401);
+		client.post()
+			.uri("/api/quests/instances/commands")
+			.headers(this::csrfHeaders)
+			.exchange()
+			.expectStatus()
+			.isEqualTo(401);
 		client.post()
 			.uri("/api/quests/O002_RECEIVE/accept")
 			.body(new QuestAcceptRequest(UUID.randomUUID().toString(), characterQueries.find(p.owner()).revision()))
-			.header("Authorization", "Bearer " + p.access())
+			.headers(headers -> sessionHeaders(headers, p.access()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(409);
@@ -315,7 +310,7 @@ class OpeningQuestTest extends SpringIntegrationTest {
 		client.post()
 			.uri("/api/quests/O002_RECEIVE/accept")
 			.body(new QuestAcceptRequest(UUID.randomUUID().toString(), characterQueries.find(p.owner()).revision()))
-			.header("Authorization", "Bearer " + p.access())
+			.headers(headers -> sessionHeaders(headers, p.access()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(409);
@@ -331,7 +326,7 @@ class OpeningQuestTest extends SpringIntegrationTest {
 			.orElseThrow();
 		client.post()
 			.uri("/api/inventory/equipment/" + weapon.id() + "/equip")
-			.header("Authorization", "Bearer " + p.access())
+			.headers(headers -> sessionHeaders(headers, p.access()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(404);
@@ -355,7 +350,7 @@ class OpeningQuestTest extends SpringIntegrationTest {
 				return client.post()
 					.uri("/api/quests/instances/commands")
 					.body(request)
-					.header("Authorization", "Bearer " + p.access())
+					.headers(headers -> sessionHeaders(headers, p.access()))
 					.exchange()
 					.expectStatus()
 					.isEqualTo(200)

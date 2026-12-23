@@ -1,3 +1,4 @@
+import {registerSession, sessionHeaders, useSession, type SessionCookies} from './support/session'
 import {expect, test} from '@playwright/test'
 import {randomUUID} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
@@ -11,13 +12,13 @@ test('副本发布补员、候补确认与刷新恢复', async ({browser, page},
     const suffix = randomUUID().replaceAll('-', '').slice(0, 10)
     const candidateContext = await browser.newContext(testInfo.project.use)
     const candidatePage = await candidateContext.newPage()
-    const tokens: {accessToken: string; refreshToken: string}[] = []
+    const tokens: {cookies: SessionCookies}[] = []
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     candidatePage.on('pageerror', (error) => errors.push(error.message))
     async function post(index: number, path: string, data?: unknown) {
         const response = await page.request.post(`${base}${path}`, {
-            headers: {Authorization: `Bearer ${tokens[index]!.accessToken}`},
+            headers: sessionHeaders(tokens[index]!.cookies),
             data,
         })
         expect(response.ok(), `${path}: ${response.status()}`).toBe(true)
@@ -25,11 +26,12 @@ test('副本发布补员、候补确认与刷新恢复', async ({browser, page},
     }
     try {
         for (let index = 0; index < 4; index++) {
-            const response = await page.request.post(`${base}/api/auth/register`, {
-                data: {username: `repl_${suffix}_${index}`, password: 'Dungeon-browser-123', device: '测试'},
+            const cookies = await registerSession(base, {
+                username: `repl_${suffix}_${index}`,
+                password: 'Dungeon-browser-123',
+                device: '浏览器',
             })
-            expect(response.ok()).toBe(true)
-            tokens.push(await response.json())
+            tokens.push({cookies})
             const name = `补员${suffix}${index}`
             await post(index, '/api/world/character', {name, profession: 'WARRIOR'})
             execFileSync(
@@ -69,9 +71,7 @@ test('副本发布补员、候补确认与刷新恢复', async ({browser, page},
             [page, 0],
             [candidatePage, 3],
         ] as const) {
-            await playerPage.context().addInitScript((token) => {
-                if (!localStorage.getItem('avalon.refresh-token')) localStorage.setItem('avalon.refresh-token', token)
-            }, tokens[index]!.refreshToken)
+            await useSession(playerPage.context(), tokens[index]!.cookies)
         }
         await page.goto(`${base}/dungeon/${run}`)
         await page.getByRole('button', {name: '发布补员招募', exact: true}).click()

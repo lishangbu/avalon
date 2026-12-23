@@ -334,7 +334,7 @@ class BattleFlowTest extends SpringIntegrationTest {
 
 	Player ready(String profession) {
 		String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, 10);
-		var tokens = registrations.register("battle_" + suffix, "Battle-test-1234", "晨露浏览器");
+		var tokens = registerAndLogin("battle_" + suffix, "Battle-test-1234", "晨露浏览器");
 		long owner = accounts.accountId("battle_" + suffix);
 		characters.create(owner, "捕捉" + suffix, profession);
 		move(owner, "STONE_PATH");
@@ -362,7 +362,7 @@ class BattleFlowTest extends SpringIntegrationTest {
 		move(owner, "SQUARE");
 		move(owner, "STONE_PATH");
 		move(owner, "RIVERSIDE");
-		return new Player(owner, tokens.accessToken());
+		return new Player(owner, tokens);
 	}
 
 	private void accept(long owner, String step) {
@@ -539,7 +539,7 @@ class BattleFlowTest extends SpringIntegrationTest {
 		assertThrows(BusinessException.class, () -> move(p.owner(), "FOREST_EDGE"));
 		client.get()
 			.uri("/api/battle")
-			.header("Authorization", "Bearer " + p.token())
+			.headers(headers -> sessionHeaders(headers, p.token()))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)
@@ -573,7 +573,7 @@ class BattleFlowTest extends SpringIntegrationTest {
 		var other = ready("MAGE");
 		client.post()
 			.uri("/api/battle/" + id + "/turn")
-			.header("Authorization", "Bearer " + other.token())
+			.headers(headers -> sessionHeaders(headers, other.token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(Map.of("requestId", UUID.randomUUID().toString(), "revision", 1, "round", 2, "orders", List.of(),
 					"surrender", true, "replacements", Map.of()))

@@ -91,10 +91,10 @@ class ChatIntegrationTest extends SpringIntegrationTest {
 	private Player player() {
 		String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
 		String name = "聊友0" + suffix;
-		var tokens = registrations.register("chat_0" + suffix, "Chat-test-1234", "晨露浏览器");
+		var tokens = registerAndLogin("chat_0" + suffix, "Chat-test-1234", "晨露浏览器");
 		long owner = accounts.accountId("chat_0" + suffix);
 		var c = characters.create(owner, name, "WARRIOR");
-		return new Player(owner, Long.parseLong(c.id()), name, tokens.accessToken());
+		return new Player(owner, Long.parseLong(c.id()), name, tokens);
 	}
 
 	private ChatSend privateMessage(Player peer, String text) {
@@ -104,7 +104,7 @@ class ChatIntegrationTest extends SpringIntegrationTest {
 	private JsonNode post(Player player, String path, Object body, int status) {
 		return jsonMapper.readTree(client.post()
 			.uri(path)
-			.headers(h -> h.setBearerAuth(player.token()))
+			.headers(h -> sessionHeaders(h, player.token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(body)
 			.exchange()
@@ -134,7 +134,7 @@ class ChatIntegrationTest extends SpringIntegrationTest {
 		assertFalse(queries.history(a.owner(), "PRIVATE", b.name(), 0).entries().getFirst().read());
 		client.post()
 			.uri("/api/chat/read")
-			.headers(h -> h.setBearerAuth(c.token()))
+			.headers(h -> sessionHeaders(h, c.token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(new ChatRead("PRIVATE", a.name(), id))
 			.exchange()
@@ -249,7 +249,7 @@ class ChatIntegrationTest extends SpringIntegrationTest {
 		transactions.run(() -> characters.setBattle(b.owner(), 123L, false));
 		try (var http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build()) {
 			var response = http.send(HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/chat/events"))
-				.header("Authorization", "Bearer " + b.token())
+				.header("Cookie", b.token())
 				.GET()
 				.build(), HttpResponse.BodyHandlers.ofInputStream());
 			assertEquals(200, response.statusCode());
@@ -260,20 +260,20 @@ class ChatIntegrationTest extends SpringIntegrationTest {
 				assertEquals(new SseTestEvent("changed", "changed"), SseTestEvent.read(reader));
 				client.get()
 					.uri("/api/chat")
-					.headers(h -> h.setBearerAuth(b.token()))
+					.headers(h -> sessionHeaders(h, b.token()))
 					.exchange()
 					.expectStatus()
 					.isEqualTo(409);
 				client.get()
 					.uri("/api/chat/messages?channel=PRIVATE&peer=" + a.name())
-					.headers(h -> h.setBearerAuth(b.token()))
+					.headers(h -> sessionHeaders(h, b.token()))
 					.exchange()
 					.expectStatus()
 					.isEqualTo(409);
 				post(b, "/api/chat/messages", privateMessage(a, "战斗中发送"), 409);
 				client.post()
 					.uri("/api/chat/read")
-					.headers(h -> h.setBearerAuth(b.token()))
+					.headers(h -> sessionHeaders(h, b.token()))
 					.contentType(MediaType.APPLICATION_JSON)
 					.body(new ChatRead("PRIVATE", a.name(), incoming.id()))
 					.exchange()

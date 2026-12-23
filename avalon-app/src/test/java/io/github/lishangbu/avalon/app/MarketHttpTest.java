@@ -28,6 +28,7 @@ class MarketHttpTest extends SpringIntegrationTest {
 				"returns/claim" }) {
 			client.post()
 				.uri("/api/market/" + endpoint)
+				.headers(this::csrfHeaders)
 				.contentType(MediaType.APPLICATION_JSON)
 				.body("{}")
 				.exchange()
@@ -36,11 +37,11 @@ class MarketHttpTest extends SpringIntegrationTest {
 		}
 		// HTTP是待测接口类型，不能把被禁止的导流词http用作新注册测试账号的前缀。
 		String name = "market0_" + UUID.randomUUID().toString().substring(0, 5);
-		var token = registrations.register(name, "Market-http-1234", "晨露浏览器").accessToken();
+		var token = registerAndLogin(name, "Market-http-1234", "晨露浏览器");
 		characters.create(accounts.accountId(name), name, "WARRIOR");
 		client.post()
 			.uri("/api/market/teaching")
-			.header("Authorization", "Bearer " + token)
+			.headers(headers -> sessionHeaders(headers, token))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(Map.of("accepted", true))
 			.exchange()
@@ -48,7 +49,7 @@ class MarketHttpTest extends SpringIntegrationTest {
 			.isEqualTo(409);
 		client.post()
 			.uri("/api/market/items")
-			.header("Authorization", "Bearer " + token)
+			.headers(headers -> sessionHeaders(headers, token))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body("null")
 			.exchange()

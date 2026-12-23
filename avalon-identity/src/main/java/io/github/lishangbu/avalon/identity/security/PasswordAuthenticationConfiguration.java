@@ -23,7 +23,7 @@ public class PasswordAuthenticationConfiguration {
 			var account = accounts.byUsername(username);
 			if (account == null)
 				throw new UsernameNotFoundException("账号或密码不正确");
-			return User.withUsername(account.getUsername())
+			return User.withUsername(account.getId().toString())
 				.password(account.getPasswordHash())
 				.authorities(account.getRoles().split(","))
 				.build();

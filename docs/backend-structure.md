@@ -47,16 +47,14 @@ persistence.mapper。
 
 应用层允许直接依赖 Jackson，不为单纯 JSON 读写强制建立适配层。纯业务规则尽量接收类型化对象；架构检查继续禁止 HTTP 层直接访问持久化、查询层调用命令及跨模块导入实体。
 
-认证也分离读写：SessionCommandService 签发、轮换、撤销；SessionQueryService 核验身份、查询设备；LoginCommandService 调用
-Spring Security 密码验证。严格刷新重放撤销继续先提交再返回401。认证通过 AccountRepository 直接读取 Account 实体，由 Hibernate 查询账号表，不依赖数据库视图。
+Spring Security 通过 AccountRepository 查询账号并认证。Spring Session JDBC 持久化认证上下文，设备查询和撤销使用组件的账号索引。
 
 查询一致性以当前领域语义为前提：角色归属不可变且没有删除功能，查询先解析账号对应的角色编号，再读取该领域列表；列表由单条 SQL
 返回。后续加入角色删除或转移时必须重新评估该边界。只读服务仍使用事务管理数据库会话，但不获取悲观写锁。
 
 中文注释覆盖各层包契约、用例主要步骤、字段业务含义、边界条件和失败传播，前端源码补充状态归属与请求生命周期说明。生成代码及第三方库不作为业务实现重新分层。
 
-`QuestRepository`、`InventoryRepository`、`CreatureRepository` 保存具体领域查询。`RefreshReceiptRepository` 管理刷新凭证，Spring 内存
-调度适配只调用 identity 的维护服务，不直接访问身份领域实体。未引入通用 BaseService、万能 Repository 或插件式规则引擎。
+`QuestRepository`、`InventoryRepository`、`CreatureRepository` 保存各自领域的查询。
 
 ## Java 类型与包组织
 
@@ -91,7 +89,7 @@ Spring Security 密码验证。严格刷新重放撤销继续先提交再返回4
 ## 主键生成
 
 普通实体使用 `@CosIdGenerated` 接入 Hibernate 插入前主键生成，创建时不填充 ID，也不继承 AssignedEntity。生成器复用当前 Spring 上下文中的 CosId，save 返回时主键已可用于建立关联；事务回滚不会回收或复用已生成编号。
-`AssignedEntity` 仅用于业务赋值主键：刷新令牌摘要 RefreshReceipt、复用战斗单位编号的 CombatVitals、复用首次库存编号的 InventoryGrant。补录奖励出处及市场拆分来源标识直接注入 Starter 的共享 CosId 生成器，不承担普通实体的手工赋值。
+`AssignedEntity` 仅用于业务赋值主键：复用战斗单位编号的 CombatVitals、复用首次库存编号的 InventoryGrant。补录奖励出处及市场拆分来源标识直接注入 Starter 的共享 CosId 生成器，不承担普通实体的手工赋值。
 
 ## 周期维护
 
@@ -137,12 +135,12 @@ Spring Security 密码验证。严格刷新重放撤销继续先提交再返回4
 ## 认证与异常
 
 RegistrationService 的外层流程使用 NOT_SUPPORTED，校验并计算 bcrypt 后调用独立 Spring Bean RegistrationWriter。Writer
-开启短事务，创建账号及首次会话；失败全部回滚。并发用户名冲突仍由数据库唯一约束兜底。Token 有效期、刷新轮换和重放撤销策略见后端架构。
+开启短事务并写入账号。并发用户名冲突由数据库唯一约束处理。浏览器完成注册后调用 Spring Security 登录入口创建会话。
 
 PersistenceExceptionMapper 仅将 account_username_key、player_character_name_key、player_character_account_id_key
 分类为409业务冲突。未知唯一约束、主键和内部来源冲突记录错误并返回通用500，不能冒充玩家重名。奖励幂等仍由持锁检查与保存原响应完成，不依赖捕获所有23505来实现。
 
-会话清理删除到期刷新凭证，设备会话历史的保留期限尚未另行确定。
+过期会话由 Spring Session JDBC 定期清理。
 
 代码沿用项目格式约定，使用中文注释说明事务与业务边界。
 

@@ -1,3 +1,4 @@
+import {sessionHeaders, type SessionCookies} from './session'
 /** 读取公开战局决定测试选招，所有行动仍通过页面提交；不写数据库战局或调用行动 API。 */
 import {writeFileSync} from 'node:fs'
 import {expect, type APIRequestContext, type Page, type TestInfo} from '@playwright/test'
@@ -5,7 +6,7 @@ import type {DungeonCombat, DungeonRun} from '../../src/features/dungeon/types'
 
 export async function finishDungeon(
     pages: Page[],
-    players: {token: string; request: APIRequestContext}[],
+    players: {cookies: SessionCookies; request: APIRequestContext}[],
     base: string,
     run: string,
     info: TestInfo,
@@ -14,7 +15,7 @@ export async function finishDungeon(
     async function read<T>(index: number, path: string): Promise<T> {
         const player = players[index]!
         const response = await player.request.get(`${base}/api/dungeon/runs/${run}${path}`, {
-            headers: {Authorization: `Bearer ${player.token}`},
+            headers: sessionHeaders(player.cookies),
         })
         expect(response.ok(), `读取副本${path}: ${response.status()}`).toBe(true)
         return response.json()

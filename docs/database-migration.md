@@ -4,6 +4,8 @@
 
 ## 初始化
 
+Spring Session JDBC 使用应用数据源，启动时通过组件提供的 PostgreSQL 脚本初始化 `spring_session` 和 `spring_session_attributes`。会话过期清理由组件执行。
+
 CosId 基础设施表是上述业务结构约定的例外：`cosid-store-jdbc` 使用应用 DataSource，并通过 `cosid.stores.db.options.initSchema=true` 创建和维护 `cosid_slot`、`cosid_namespace`、`cosid_range`，不映射成业务实体。共享数据库负责机器槽位租约和时间窗口；不得删除租约记录或清空这些表。
 
 创建 PostgreSQL 空数据库并授权后启动应用即可。所有 profile 默认使用 `spring.jpa.hibernate.ddl-auto=update`；DDL 执行错误会阻止启动。数据库账号需要建表、建索引、修改表和注释的权限。

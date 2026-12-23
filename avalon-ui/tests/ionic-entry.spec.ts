@@ -102,7 +102,7 @@ test('Ionic 浏览器冒险入口闭环', async ({page}, testInfo) => {
     await page.getByRole('button', {name: '退出登录', exact: true}).click()
     await page.locator('ion-modal').getByRole('button', {name: '退出登录', exact: true}).click()
     await expect(page.getByRole('button', {name: '进入冒险', exact: true})).toBeVisible()
-    expect(await page.evaluate(() => localStorage.getItem('avalon.refresh-token'))).toBeNull()
+    expect((await page.context().cookies()).some(({name}) => name === 'SESSION')).toBe(false)
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
     await page.getByLabel('账号', {exact: true}).fill(username)
     await page.getByLabel('密码', {exact: true}).fill(password)

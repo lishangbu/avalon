@@ -50,7 +50,7 @@ class BookRecyclingTest extends SpringIntegrationTest {
 
 	Player ready() {
 		String name = "book_" + UUID.randomUUID().toString().substring(0, 8);
-		var token = registration.register(name, "Book-recycle-123", "晨露浏览器").accessToken();
+		var token = registerAndLogin(name, "Book-recycle-123", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		location(owner, "SUPPLY_SHOP");
@@ -158,7 +158,7 @@ class BookRecyclingTest extends SpringIntegrationTest {
 		client.get().uri(path).exchange().expectStatus().isEqualTo(401);
 		client.post()
 			.uri(path)
-			.headers(headers -> headers.setBearerAuth(other.token()))
+			.headers(headers -> sessionHeaders(headers, other.token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(request)
 			.exchange()
@@ -167,7 +167,7 @@ class BookRecyclingTest extends SpringIntegrationTest {
 		location(player.owner(), "SQUARE");
 		client.post()
 			.uri(path)
-			.headers(headers -> headers.setBearerAuth(player.token()))
+			.headers(headers -> sessionHeaders(headers, player.token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(request)
 			.exchange()
@@ -180,7 +180,7 @@ class BookRecyclingTest extends SpringIntegrationTest {
 				.executeUpdate());
 		client.post()
 			.uri(path)
-			.headers(headers -> headers.setBearerAuth(player.token()))
+			.headers(headers -> sessionHeaders(headers, player.token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(request)
 			.exchange()
@@ -192,7 +192,7 @@ class BookRecyclingTest extends SpringIntegrationTest {
 				.executeUpdate());
 		client.post()
 			.uri(path)
-			.headers(headers -> headers.setBearerAuth(player.token()))
+			.headers(headers -> sessionHeaders(headers, player.token()))
 			.contentType(MediaType.APPLICATION_JSON)
 			.body(request)
 			.exchange()

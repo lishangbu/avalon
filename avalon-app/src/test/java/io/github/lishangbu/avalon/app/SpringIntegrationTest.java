@@ -49,6 +49,60 @@ abstract class SpringIntegrationTest {
 	RestTestClient client;
 
 	@Autowired
+	io.github.lishangbu.avalon.identity.application.command.RegistrationService sessionRegistrations;
+
+	String registerAndLogin(String username, String password, String device) {
+		sessionRegistrations.register(username, password);
+		return login(username, password, device);
+	}
+
+	String csrfCookie() {
+		var response = client.get()
+			.uri("/api/auth/csrf")
+			.exchange()
+			.expectStatus()
+			.isNoContent()
+			.returnResult(Void.class);
+		return response.getResponseCookies().getFirst("XSRF-TOKEN").getValue();
+	}
+
+	org.springframework.test.web.servlet.client.EntityExchangeResult<byte[]> loginResponse(String username,
+			String password, String device) {
+		var form = new org.springframework.util.LinkedMultiValueMap<String, String>();
+		form.add("username", username);
+		form.add("password", password);
+		form.add("device", device);
+		String csrf = csrfCookie();
+		return client.post()
+			.uri("/api/auth/login")
+			.contentType(org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED)
+			.cookie("XSRF-TOKEN", csrf)
+			.header("X-XSRF-TOKEN", csrf)
+			.body(form)
+			.exchange()
+			.expectBody()
+			.returnResult();
+	}
+
+	String login(String username, String password, String device) {
+		var response = loginResponse(username, password, device);
+		org.junit.jupiter.api.Assertions.assertEquals(204, response.getStatus().value());
+		return "SESSION=" + response.getResponseCookies().getFirst("SESSION").getValue() + "; XSRF-TOKEN="
+				+ csrfCookie();
+	}
+
+	void sessionHeaders(org.springframework.http.HttpHeaders headers, String cookies) {
+		headers.set(org.springframework.http.HttpHeaders.COOKIE, cookies);
+		headers.set("X-XSRF-TOKEN", cookies.substring(cookies.indexOf("; XSRF-TOKEN=") + "; XSRF-TOKEN=".length()));
+	}
+
+	void csrfHeaders(org.springframework.http.HttpHeaders headers) {
+		String csrf = csrfCookie();
+		headers.set(org.springframework.http.HttpHeaders.COOKIE, "XSRF-TOKEN=" + csrf);
+		headers.set("X-XSRF-TOKEN", csrf);
+	}
+
+	@Autowired
 	JsonMapper jsonMapper;
 
 	@BeforeEach

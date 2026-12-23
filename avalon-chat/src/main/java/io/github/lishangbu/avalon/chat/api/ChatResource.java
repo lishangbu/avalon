@@ -20,7 +20,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
-/** HTTP适配只接收频道、角色名和消息，不接受发送者账号；所有操作使用Bearer解析的当前身份。 */
+/** HTTP适配只接收频道、角色名和消息，不接受发送者账号；所有操作使用已认证的会话身份。 */
 @RestController
 @RequestMapping("/api/chat")
 @RequiredArgsConstructor
@@ -83,7 +83,7 @@ public class ChatResource {
 		commands.unblock(identity.id(), peer);
 	}
 
-	/** 仅流提示允许战斗中连接；同源Bearer头认证，令牌绝不写URL或日志。 */
+	/** 仅流提示允许战斗中连接；浏览器随同源请求发送会话 Cookie。 */
 	@GetMapping(value = "/events", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
 	public ResponseEntity<SseEmitter> events() {
 		// 禁止代理缓存或缓冲唤醒流，避免同源部署后消息提示堆积到连接关闭才到达。

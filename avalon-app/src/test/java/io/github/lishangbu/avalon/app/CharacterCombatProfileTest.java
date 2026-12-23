@@ -47,12 +47,12 @@ class CharacterCombatProfileTest extends SpringIntegrationTest {
 	@Test
 	void profileReflectsEquipmentAndLearnedSkillsWithoutRestoringResources() {
 		String name = "profile_" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
-		var tokens = registrations.register(name, "Profile-test-1234", "晨露浏览器");
+		var tokens = registerAndLogin(name, "Profile-test-1234", "晨露浏览器");
 		long owner = accounts.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		client.get()
 			.uri("/api/battle/character-profile")
-			.headers(headers -> headers.setBearerAuth(tokens.accessToken()))
+			.headers(headers -> sessionHeaders(headers, tokens))
 			.exchange()
 			.expectStatus()
 			.isEqualTo(200)

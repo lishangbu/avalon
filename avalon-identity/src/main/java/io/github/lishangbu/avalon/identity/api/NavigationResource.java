@@ -1,9 +1,8 @@
 package io.github.lishangbu.avalon.identity.api;
 
 import io.github.lishangbu.avalon.identity.application.command.NavigationCommandService;
-import io.github.lishangbu.avalon.identity.application.model.SessionViewer;
 import io.github.lishangbu.avalon.identity.application.query.NavigationQueryService;
-import io.github.lishangbu.avalon.identity.security.CurrentSession;
+import io.github.lishangbu.avalon.platform.CurrentAccount;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -18,20 +17,16 @@ public class NavigationResource {
 
 	private final NavigationCommandService commands;
 
-	private final CurrentSession identity;
+	private final CurrentAccount identity;
 
 	@GetMapping
 	public List<String> read() {
-		return queries.read(viewer().accountId());
+		return queries.read(identity.id());
 	}
 
 	@PutMapping
 	public List<String> save(@RequestBody(required = false) List<String> slots) {
-		return commands.save(viewer().accountId(), slots);
-	}
-
-	private SessionViewer viewer() {
-		return identity.viewer();
+		return commands.save(identity.id(), slots);
 	}
 
 }

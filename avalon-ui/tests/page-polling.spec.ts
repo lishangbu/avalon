@@ -1,3 +1,4 @@
+import {registerSession, sessionHeaders, useSession} from './support/session'
 // 使用真实招募接口验证请求生命周期；显式模拟 visibilitychange，不将其作为手机系统挂起的真机证明。
 import {expect, test} from '@playwright/test'
 import {randomUUID} from 'node:crypto'
@@ -8,14 +9,14 @@ test('招募页面离开及标签页隐藏停止轮询，恢复后重新读取',
     test.setTimeout(45_000)
     const suffix = randomUUID().replaceAll('-', '').slice(0, 10)
     const base = testInfo.project.use.baseURL ?? 'http://localhost:8080'
-    const response = await page.request.post(`${base}/api/auth/register`, {
-        data: {username: `poll_${suffix}`, password: 'Polling-browser-123', device: '测试'},
+    const cookies = await registerSession(base, {
+        username: `poll_${suffix}`,
+        password: 'Polling-browser-123',
+        device: '浏览器',
     })
-    expect(response.ok()).toBe(true)
-    const tokens = await response.json()
     const name = `轮询${suffix}`
     const character = await page.request.post(`${base}/api/world/character`, {
-        headers: {Authorization: `Bearer ${tokens.accessToken}`},
+        headers: sessionHeaders(cookies),
         data: {name, profession: 'WARRIOR'},
     })
     expect(character.ok()).toBe(true)
@@ -44,7 +45,7 @@ test('招募页面离开及标签页隐藏停止轮询，恢复后重新读取',
             stdio: ['pipe', 'pipe', 'pipe'],
         },
     )
-    await page.addInitScript((token) => localStorage.setItem('avalon.refresh-token', token), tokens.refreshToken)
+    await useSession(page.context(), cookies)
     let reads = 0
     page.on('request', (request) => {
         if (request.method() === 'GET' && new URL(request.url()).pathname === '/api/dungeon/lobbies/current') reads++

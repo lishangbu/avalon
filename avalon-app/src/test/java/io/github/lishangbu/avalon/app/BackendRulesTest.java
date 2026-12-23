@@ -98,7 +98,7 @@ class BackendRulesTest extends SpringIntegrationTest {
 	@Test
 	void tenthLevelOpensSixthPositionAndFullFailureRollsBack() {
 		String name = "cap_" + UUID.randomUUID().toString().replace("-", "").substring(0, 10);
-		registration.register(name, "Capacity-test-123", "晨露浏览器");
+		registration.register(name, "Capacity-test-123");
 		long owner = accountQueries.accountId(name);
 		characters.create(owner, name, "WARRIOR");
 		transactions.run(() -> {
@@ -129,34 +129,6 @@ class BackendRulesTest extends SpringIntegrationTest {
 	/**
 	 * 在设备插入阶段注入故障，确认账号和首次会话为同一事务。清理触发器后同名注册可成功，证明前一次失败没有留下账号。
 	 */
-	@Test
-	void firstSessionFailureRollsBackRegistrationAndCanRetry() {
-		String username = "atomic_" + UUID.randomUUID().toString().replace("-", "").substring(0, 10);
-		transactions.run(() -> {
-			em.createNativeQuery("CREATE FUNCTION reject_test_session() RETURNS trigger"
-					+ " LANGUAGE plpgsql AS $$ BEGIN IF" + " NEW.label='reject-registration-device' THEN RAISE"
-					+ " EXCEPTION 'test session failure'; END IF;" + " RETURN NEW; END $$")
-				.executeUpdate();
-			em.createNativeQuery("CREATE TRIGGER reject_test_session BEFORE INSERT ON"
-					+ " device_session FOR EACH ROW EXECUTE FUNCTION" + " reject_test_session()")
-				.executeUpdate();
-		});
-		try {
-			assertThrows(RuntimeException.class,
-					() -> registration.register(username, "Atomic-test-1234", "reject-registration-device"));
-			transactions.run(() -> assertEquals(0L,
-					em.createQuery("select count(a) from Account a where" + " username=:name", Long.class)
-						.setParameter("name", username)
-						.getSingleResult()));
-		}
-		finally {
-			transactions.run(() -> {
-				em.createNativeQuery("DROP TRIGGER reject_test_session ON" + " device_session").executeUpdate();
-				em.createNativeQuery("DROP FUNCTION reject_test_session()").executeUpdate();
-			});
-		}
-		assertNotNull(registration.register(username, "Atomic-test-1234", "晨露浏览器").accessToken());
-	}
 
 	/**
 	 * 独立库存与伙伴接口均要求认证；已认证但尚未创角时返回404，而不是空列表掩盖缺失的角色前置。
@@ -166,11 +138,11 @@ class BackendRulesTest extends SpringIntegrationTest {
 		client.get().uri("/api/inventory").exchange().expectStatus().isEqualTo(401);
 		client.get().uri("/api/creatures").exchange().expectStatus().isEqualTo(401);
 		String name = "empty_" + UUID.randomUUID().toString().replace("-", "").substring(0, 10);
-		var tokens = registration.register(name, "Domain-test-1234", "晨露浏览器");
+		var tokens = registerAndLogin(name, "Domain-test-1234", "浏览器");
 		for (String route : List.of("/api/inventory", "/api/creatures"))
 			client.get()
 				.uri(route)
-				.header("Authorization", "Bearer " + tokens.accessToken())
+				.headers(headers -> sessionHeaders(headers, tokens))
 				.exchange()
 				.expectStatus()
 				.isEqualTo(404);

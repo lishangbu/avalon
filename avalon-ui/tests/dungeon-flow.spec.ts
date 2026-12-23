@@ -1,3 +1,4 @@
+import {registerSession, sessionHeaders, useSession, type SessionCookies} from './support/session'
 // 夹具仅准备等级和前置；招募、三人确认、战间准备、回合和退出均由真实页面操作。
 import {expect, test, type APIRequestContext} from '@playwright/test'
 import {randomUUID} from 'node:crypto'
@@ -22,14 +23,14 @@ for (const complete of [false, true])
             ]
             const pages = [page, await contexts[1]!.newPage(), await contexts[2]!.newPage()]
             for (const playerPage of pages) playerPage.setDefaultTimeout(10_000)
-            const players: {token: string; name: string; request: APIRequestContext}[] = []
+            const players: {cookies: SessionCookies; name: string; request: APIRequestContext}[] = []
             const suffix = randomUUID().replaceAll('-', '').slice(0, 10)
             const errors: string[] = []
             const base = testInfo.project.use.baseURL ?? 'http://localhost:8080'
             async function post(index: number, path: string, data?: unknown) {
                 const player = players[index]!
                 const response = await player.request.post(`${base}${path}`, {
-                    headers: {Authorization: `Bearer ${player.token}`},
+                    headers: sessionHeaders(player.cookies),
                     data,
                 })
                 expect(response.ok(), `${path} status=${response.status()}`).toBe(true)
@@ -38,23 +39,17 @@ for (const complete of [false, true])
             try {
                 for (let i = 0; i < 3; i++) {
                     const context = contexts[i]!
-                    const response = await context.request.post(`${base}/api/auth/register`, {
-                        data: {username: `dung_${suffix}_${i}`, password: 'Dungeon-browser-123', device: '测试'},
+                    const cookies = await registerSession(base, {
+                        username: `dung_${suffix}_${i}`,
+                        password: 'Dungeon-browser-123',
+                        device: '浏览器',
                     })
-                    expect(response.ok()).toBe(true)
-                    const tokens = await response.json()
                     const name = `队员${suffix}${i}`
-                    players.push({token: tokens.accessToken, name, request: context.request})
+                    players.push({cookies, name, request: context.request})
                     // 浏览器刷新会轮换凭证；只读验收请求跟随页面实际使用的当前访问令牌。
-                    pages[i]!.on('request', (request) => {
-                        const authorization = request.headers().authorization
-                        if (authorization?.startsWith('Bearer ')) players[i]!.token = authorization.slice(7)
-                    })
+
                     await post(i, '/api/world/character', {name, profession: 'WARRIOR'})
-                    await context.addInitScript((token) => {
-                        if (!localStorage.getItem('avalon.refresh-token'))
-                            localStorage.setItem('avalon.refresh-token', token)
-                    }, tokens.refreshToken)
+                    await useSession(context, cookies)
                     pages[i]!.on('pageerror', (error) => errors.push(error.message))
                     execFileSync(
                         'docker',
@@ -138,7 +133,7 @@ for (const complete of [false, true])
                         .poll(
                             async () => {
                                 const response = await players[0]!.request.get(`${base}/api/dungeon/runs/${run}`, {
-                                    headers: {Authorization: `Bearer ${players[0]!.token}`},
+                                    headers: sessionHeaders(players[0]!.cookies),
                                 })
                                 return (await response.json()).canBegin
                             },
@@ -146,7 +141,7 @@ for (const complete of [false, true])
                         )
                         .toBe(false)
                     const refused = await players[0]!.request.post(`${base}/api/dungeon/runs/${run}/begin`, {
-                        headers: {Authorization: `Bearer ${players[0]!.token}`},
+                        headers: sessionHeaders(players[0]!.cookies),
                     })
                     expect(refused.status()).toBe(409)
                     await contexts[2]!.setOffline(false)
@@ -174,7 +169,7 @@ for (const complete of [false, true])
                     await recover()
                     const experience = async () => {
                         const response = await players[0]!.request.get(`${base}/api/world`, {
-                            headers: {Authorization: `Bearer ${players[0]!.token}`},
+                            headers: sessionHeaders(players[0]!.cookies),
                         })
                         expect(response.ok()).toBe(true)
                         return (await response.json()).character.experience as number

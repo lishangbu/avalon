@@ -1,28 +1,27 @@
-/**
- * 认证 HTTP 用例封装。成功登录才接收令牌；退出和撤销当前设备清理会话，由启动监听统一移除缓存。设备名称仅用于显示，不构成可信设备授权。
- */
+/** 登录创建浏览器会话，注销和撤销当前设备会清理页面状态。 */
 import {api} from '@/shared/http'
-import {acceptTokens, clearSession} from './session'
-import type {Device, Tokens} from './types'
+import {acceptSession, clearSession, notifySessionChange} from './session'
+import type {Device} from './types'
 
 export async function signIn(username: string, password: string, register: boolean) {
-    const tokens = await api<Tokens>(
-        register ? '/api/auth/register' : '/api/auth/login',
-        'POST',
-        {username, password, device: 'Web 浏览器'},
-        false,
-    )
-    acceptTokens(tokens)
+    if (register) await api('/api/auth/register', 'POST', {username, password}, false)
+    await api('/api/auth/login', 'POST', new URLSearchParams({username, password, device: 'Web 浏览器'}), false)
+    acceptSession()
+    notifySessionChange()
 }
 
 export async function signOut() {
     await api('/api/auth/logout', 'POST')
     clearSession()
+    notifySessionChange()
 }
 
 export const listDevices = () => api<Device[]>('/api/auth/sessions')
 
 export async function revokeDevice(device: Device) {
     await api(`/api/auth/sessions/${device.id}`, 'DELETE')
-    if (device.current) clearSession()
+    if (device.current) {
+        clearSession()
+        notifySessionChange()
+    }
 }

@@ -1,3 +1,4 @@
+import {sessionHeaders} from './session'
 import {expect, type Page, type TestInfo} from '@playwright/test'
 import {randomUUID} from 'node:crypto'
 import assert from 'node:assert/strict'
@@ -9,38 +10,24 @@ import {naturalOrders} from './battle-orders'
 
 /** 只省去重复训练的页面点击；每次移动、恢复、回合和经验均由正式服务结算。 */
 export function naturalTraining(page: Page, info: TestInfo) {
-    let authorization = ''
-    page.on('request', (request) => {
-        const header = request.headers().authorization
-        if (header?.startsWith('Bearer ')) authorization = header
-    })
-
     async function request(path: string, method: 'GET' | 'POST' = 'GET', data?: unknown) {
-        assert.match(authorization, /^Bearer /, '训练须复用页面登录身份')
-        // Node直接发HTTP，避免Playwright为数万次接口调用生成重复trace；页面仍保留失败轨迹。
-        const send = () =>
-            fetch(new URL(path, page.url()), {
-                method,
-                headers: {
-                    Authorization: authorization,
-                    ...(data === undefined ? {} : {'Content-Type': 'application/json'}),
-                },
-                body: data === undefined ? undefined : JSON.stringify(data),
-                signal: AbortSignal.timeout(15_000),
-            })
-        const previous = authorization
-        let response = await send()
-        if (response.status === 401) {
-            await response.text()
-            // 由页面恢复会话，避免与页面竞争刷新令牌；同一命令只重试一次。
-            if (authorization === previous) {
-                await page.reload()
-                await expect.poll(() => authorization).not.toBe(previous)
-            }
-            response = await send()
+        const url = new URL(path, page.url())
+        let cookies = await page.context().cookies(url.origin)
+        if (method === 'POST' && !cookies.some(({name}) => name === 'XSRF-TOKEN')) {
+            await page.request.get(url.origin + '/api/auth/csrf')
+            cookies = await page.context().cookies(url.origin)
         }
+        const response = await fetch(url, {
+            method,
+            headers:
+                method === 'POST'
+                    ? {...sessionHeaders(cookies), 'Content-Type': 'application/json'}
+                    : {Cookie: cookies.map(({name, value}) => name + '=' + value).join('; ')},
+            body: data === undefined ? undefined : JSON.stringify(data),
+            signal: AbortSignal.timeout(15_000),
+        })
         const body = await response.text()
-        assert(response.ok, `${method} ${path}: ${response.status} ${response.ok ? '' : body}`)
+        assert(response.ok, method + ' ' + path + ': ' + response.status + ' ' + body)
         return body ? JSON.parse(body) : undefined
     }
     async function world(): Promise<World & {character: Character}> {

@@ -7,13 +7,7 @@ import {router} from './router'
 import {queryClient} from '@/app/query-client'
 import {installTheme} from '@/app/theme'
 import {configureAuthentication} from '@/shared/http'
-import {
-    authenticated,
-    clearSession,
-    currentAccessToken,
-    restoreSession,
-    sessionGeneration,
-} from '@/features/auth/session'
+import {authenticated, clearSession, sessionGeneration} from '@/features/auth/session'
 import '@ionic/vue/css/core.css'
 import '@ionic/vue/css/normalize.css'
 import '@ionic/vue/css/structure.css'
@@ -23,8 +17,6 @@ import '@/styles/base.css'
 
 installTheme()
 configureAuthentication({
-    token: currentAccessToken,
-    restore: restoreSession,
     clear: clearSession,
     generation: sessionGeneration,
 })

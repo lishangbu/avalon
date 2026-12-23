@@ -1,3 +1,4 @@
+import {registerSession, sessionHeaders, useSession, type SessionCookies} from './support/session'
 import {expect, test} from '@playwright/test'
 import {randomUUID} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
@@ -9,27 +10,24 @@ test('自动匹配可在个人战斗中确认且必须结算后准备', async ({
     test.setTimeout(90_000)
     const base = testInfo.project.use.baseURL ?? 'http://localhost:8080'
     const suffix = randomUUID().replaceAll('-', '').slice(0, 10)
-    const tokens: {accessToken: string; refreshToken: string}[] = []
+    const tokens: {cookies: SessionCookies}[] = []
     let lobby: string | undefined
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
-    page.on('request', (request) => {
-        const authorization = request.headers().authorization
-        if (authorization?.startsWith('Bearer ') && tokens[0]) tokens[0].accessToken = authorization.slice(7)
-    })
     async function post(index: number, path: string, data?: unknown) {
         return page.request.post(`${base}${path}`, {
-            headers: {Authorization: `Bearer ${tokens[index]!.accessToken}`},
+            headers: sessionHeaders(tokens[index]!.cookies),
             data,
         })
     }
     try {
         for (let index = 0; index < 3; index++) {
-            const response = await page.request.post(`${base}/api/auth/register`, {
-                data: {username: `match_${suffix}_${index}`, password: 'Dungeon-browser-123', device: '测试'},
+            const cookies = await registerSession(base, {
+                username: `match_${suffix}_${index}`,
+                password: 'Dungeon-browser-123',
+                device: '浏览器',
             })
-            expect(response.ok()).toBe(true)
-            tokens.push(await response.json())
+            tokens.push({cookies})
             const name = `匹配${suffix}${index}`
             expect((await post(index, '/api/world/character', {name, profession: 'WARRIOR'})).ok()).toBe(true)
             execFileSync(
@@ -58,14 +56,12 @@ test('自动匹配可在个人战斗中确认且必须结算后准备', async ({
                 },
             )
         }
-        await page.context().addInitScript((token) => {
-            if (!localStorage.getItem('avalon.refresh-token')) localStorage.setItem('avalon.refresh-token', token)
-        }, tokens[0]!.refreshToken)
+        await useSession(page.context(), tokens[0]!.cookies)
         await page.goto(`${base}/dungeon-lobby`)
         await page.getByRole('button', {name: '自动匹配', exact: true}).click()
         await expect(page.getByText('1 / 3 人', {exact: true})).toBeVisible()
         const current = await page.request.get(`${base}/api/dungeon/lobbies/current`, {
-            headers: {Authorization: `Bearer ${tokens[0]!.accessToken}`},
+            headers: sessionHeaders(tokens[0]!.cookies),
         })
         lobby = (await current.json()).lobby.id
         const battle = await post(0, '/api/battle', {encounter: 'CITY_WILDS', requestId: randomUUID()})

@@ -20,14 +20,12 @@ class MaintenanceSchedulingTest {
 	@Test
 	void registersFixedTasksAfterApplicationStartup() throws Exception {
 		var scheduler = mock(ThreadPoolTaskScheduler.class);
-		var sessions = mock(SessionMaintenance.class);
 		var market = mock(MarketMaintenance.class);
 		var dungeon = mock(DungeonRoundMaintenance.class);
-		var startup = new MaintenanceScheduling().maintenanceStartup(scheduler, sessions, market, dungeon,
+		var startup = new MaintenanceScheduling().maintenanceStartup(scheduler, market, dungeon,
 				mock(ChatCommandService.class), mock(ChatRealtime.class), mock(BattleReplayJournal.class));
 		verifyNoInteractions(scheduler);
 		startup.run(null);
-		verify(scheduler).scheduleWithFixedDelay(any(Runnable.class), eq(Duration.ofHours(1)));
 		verify(scheduler).scheduleWithFixedDelay(any(Runnable.class), eq(Duration.ofHours(24)));
 		verify(scheduler).scheduleWithFixedDelay(any(Runnable.class), eq(Duration.ofSeconds(10)));
 		verify(scheduler, times(2)).scheduleWithFixedDelay(any(Runnable.class), eq(Duration.ofSeconds(1)));
@@ -55,8 +53,8 @@ class MaintenanceSchedulingTest {
 		scheduler.initialize();
 		try {
 			configuration
-				.maintenanceStartup(scheduler, mock(SessionMaintenance.class), mock(MarketMaintenance.class), dungeon,
-						mock(ChatCommandService.class), mock(ChatRealtime.class), mock(BattleReplayJournal.class))
+				.maintenanceStartup(scheduler, mock(MarketMaintenance.class), dungeon, mock(ChatCommandService.class),
+						mock(ChatRealtime.class), mock(BattleReplayJournal.class))
 				.run(null);
 			assertTrue(recovered.await(5, TimeUnit.SECONDS), "扫描异常后应继续重试");
 		}

@@ -1,3 +1,4 @@
+import {registerSession, sessionHeaders, useSession} from './support/session'
 import {expect, test} from '@playwright/test'
 import {randomUUID} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
@@ -5,13 +6,13 @@ import {execFileSync} from 'node:child_process'
 test('生活用品批量采购与按随身库存补齐，目标满足后不再扣款', async ({page, baseURL}, info) => {
     test.skip(process.env.AVALON_LOCAL_FIXTURES !== '1', '需要独立数据库及显式夹具开关')
     const suffix = randomUUID().replaceAll('-', '').slice(0, 12)
-    const registered = await page.request.post(`${baseURL}/api/auth/register`, {
-        data: {username: `buy_${suffix}`, password: 'Purchase-browser-1234', device: '采购验收'},
+    const cookies = await registerSession(baseURL!, {
+        username: `buy_${suffix}`,
+        password: 'Purchase-browser-1234',
+        device: '采购验收',
     })
-    expect(registered.ok()).toBe(true)
-    const tokens = await registered.json()
     const created = await page.request.post(`${baseURL}/api/world/character`, {
-        headers: {Authorization: `Bearer ${tokens.accessToken}`},
+        headers: sessionHeaders(cookies),
         data: {name: `采购${suffix}`, profession: 'WARRIOR'},
     })
     expect(created.ok()).toBe(true)
@@ -36,15 +37,11 @@ test('生活用品批量采购与按随身库存补齐，目标满足后不再�
             input: `UPDATE player_character SET location='SUPPLY_SHOP',gold=1000 WHERE id=${character.id};`,
         },
     )
-    await page.context().addInitScript((refresh) => {
-        if (!localStorage.getItem('avalon.refresh-token')) localStorage.setItem('avalon.refresh-token', refresh)
-    }, tokens.refreshToken)
+    await useSession(page.context(), cookies)
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     const purchases: {item: string; quantity: number}[] = []
-    let authorization = ''
     page.on('request', (request) => {
-        if (request.headers().authorization?.startsWith('Bearer ')) authorization = request.headers().authorization!
         if (request.method() === 'POST' && new URL(request.url()).pathname === '/api/life/production/buy')
             purchases.push(request.postDataJSON())
     })
@@ -90,8 +87,7 @@ test('生活用品批量采购与按随身库存补齐，目标满足后不再�
         {item: 'TOOL_WOOD_NEEDLE', quantity: 3},
     ])
     // 通过页面的新会话身份读取真实结果，避免拿已轮换的注册访问令牌断言。
-    expect(authorization).toMatch(/^Bearer /)
-    const world = await page.request.get(`${baseURL}/api/world`, {headers: {Authorization: authorization}})
+    const world = await page.request.get(`${baseURL}/api/world`)
     expect(world.ok()).toBe(true)
     expect((await world.json()).character.gold).toBe(900)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
