@@ -304,7 +304,9 @@ async function start(id: string) {
         <p class="muted">{{ selectedNpc.role }}</p>
         <p>{{ selectedNpc.description }}</p>
         <p class="npc-greeting">“{{ selectedNpc.greeting }}”</p>
+        <h3 v-if="npcConversations.length">对话</h3>
         <QuestConversations :conversations="npcConversations" />
+        <h3 v-if="localNpcQuests.length">任务</h3>
         <QuestActions
           :actions="localNpcQuests"
           :location="current.id"
@@ -335,59 +337,74 @@ async function start(id: string) {
           @enter="npcOpen = false"
           @busy="courseBusy = $event"
         />
-        <div class="stack">
-          <IonButton v-if="hasService('RECOVERY') && lobby?.recovery" :disabled="busy" @click="battle.recover()"
-            >全队免费恢复</IonButton
-          >
-          <IonButton v-if="hasService('STORAGE')" fill="outline" @click="visitService('/companions')"
-            >伙伴仓库</IonButton
-          >
-          <IonButton v-if="hasService('SHOP')" fill="outline" @click="visitService('/shop')">商店</IonButton>
-          <IonButton
-            v-if="hasService('RESEARCH') || (hasService('RESEARCH_FOLLOWUP') && research.data.value?.available)"
-            :disabled="!research.data.value?.available"
-            fill="outline"
-            @click="visitService('/evolution')"
-            >进化研究所</IonButton
-          >
-          <p
-            v-if="hasService('RESEARCH') && !research.data.value?.available && research.data.value?.requiredLevel"
-            class="muted"
-          >
-            需要达到 {{ research.data.value.requiredLevel }} 级。
-          </p>
-          <IonButton
-            v-if="hasService('ENHANCEMENT')"
-            :disabled="!enhancement.data.value?.available"
-            fill="outline"
-            @click="visitService('/enhancement')"
-            >装备强化{{ enhancement.data.value?.available ? '' : ' · 尚未开放' }}</IonButton
-          >
-          <p
-            v-if="
-              hasService('ENHANCEMENT') && !enhancement.data.value?.available && enhancement.data.value?.requiredLevel
-            "
-            class="muted"
-          >
-            需要达到 {{ enhancement.data.value.requiredLevel }} 级。
-          </p>
-          <IonButton
-            v-if="hasService('MARKET')"
-            :disabled="!market.data.value?.available"
-            fill="outline"
-            @click="visitService('/market')"
-            >交易所</IonButton
-          >
-          <p
-            v-if="hasService('MARKET') && !market.data.value?.available && market.data.value?.requiredLevel"
-            class="muted"
-          >
-            需要达到 {{ market.data.value.requiredLevel }} 级。
-          </p>
-          <IonButton v-if="hasService('DUNGEON')" fill="outline" @click="visitService('/dungeon-lobby')"
-            >副本招募</IonButton
-          >
-        </div>
+        <details
+          v-if="
+            hasService('RECOVERY') ||
+            hasService('STORAGE') ||
+            hasService('SHOP') ||
+            hasService('RESEARCH') ||
+            hasService('RESEARCH_FOLLOWUP') ||
+            hasService('ENHANCEMENT') ||
+            hasService('MARKET') ||
+            hasService('DUNGEON')
+          "
+          class="npc-services"
+        >
+          <summary>NPC 服务</summary>
+          <div class="stack">
+            <IonButton v-if="hasService('RECOVERY') && lobby?.recovery" :disabled="busy" @click="battle.recover()"
+              >全队免费恢复</IonButton
+            >
+            <IonButton v-if="hasService('STORAGE')" fill="outline" @click="visitService('/companions')"
+              >伙伴仓库</IonButton
+            >
+            <IonButton v-if="hasService('SHOP')" fill="outline" @click="visitService('/shop')">商店</IonButton>
+            <IonButton
+              v-if="hasService('RESEARCH') || (hasService('RESEARCH_FOLLOWUP') && research.data.value?.available)"
+              :disabled="!research.data.value?.available"
+              fill="outline"
+              @click="visitService('/evolution')"
+              >进化研究所</IonButton
+            >
+            <p
+              v-if="hasService('RESEARCH') && !research.data.value?.available && research.data.value?.requiredLevel"
+              class="muted"
+            >
+              需要达到 {{ research.data.value.requiredLevel }} 级。
+            </p>
+            <IonButton
+              v-if="hasService('ENHANCEMENT')"
+              :disabled="!enhancement.data.value?.available"
+              fill="outline"
+              @click="visitService('/enhancement')"
+              >装备强化{{ enhancement.data.value?.available ? '' : ' · 尚未开放' }}</IonButton
+            >
+            <p
+              v-if="
+                hasService('ENHANCEMENT') && !enhancement.data.value?.available && enhancement.data.value?.requiredLevel
+              "
+              class="muted"
+            >
+              需要达到 {{ enhancement.data.value.requiredLevel }} 级。
+            </p>
+            <IonButton
+              v-if="hasService('MARKET')"
+              :disabled="!market.data.value?.available"
+              fill="outline"
+              @click="visitService('/market')"
+              >交易所</IonButton
+            >
+            <p
+              v-if="hasService('MARKET') && !market.data.value?.available && market.data.value?.requiredLevel"
+              class="muted"
+            >
+              需要达到 {{ market.data.value.requiredLevel }} 级。
+            </p>
+            <IonButton v-if="hasService('DUNGEON')" fill="outline" @click="visitService('/dungeon-lobby')"
+              >副本招募</IonButton
+            >
+          </div>
+        </details>
       </section>
     </AppSheet>
     <AppSheet v-model="locationOpen" :busy="busy" :title="selected?.name ?? '地点'">
