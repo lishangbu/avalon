@@ -1,9 +1,5 @@
 # 单体同步 JDBC，虚拟线程处理请求，禁止在响应序列化阶段隐式读取数据库。
 spring:
-  session:
-    timeout: 30d
-    jdbc:
-      initialize-schema: always
   jackson:
     deserialization:
       fail-on-null-for-primitives: false
@@ -25,6 +21,11 @@ spring:
       ddl-auto: update
       naming:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategySnakeCaseImpl
+server:
+  servlet:
+    session:
+      cookie:
+        name: SESSION
 management:
   endpoints:
     web:

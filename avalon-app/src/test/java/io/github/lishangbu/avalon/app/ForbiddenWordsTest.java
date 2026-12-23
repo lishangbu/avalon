@@ -111,15 +111,6 @@ class ForbiddenWordsTest extends SpringIntegrationTest {
 				"TeSt" }) {
 			assertEquals(400, loginResponse(player.username(), PASSWORD, label).getStatus().value());
 		}
-		client.get()
-			.uri("/api/auth/sessions")
-			.header("Cookie", player.token())
-			.exchange()
-			.expectStatus()
-			.isEqualTo(200)
-			.expectBody()
-			.jsonPath("$.length()")
-			.isEqualTo(1);
 	}
 
 	@Test
@@ -128,20 +119,9 @@ class ForbiddenWordsTest extends SpringIntegrationTest {
 		sessionRegistrations.register(username, PASSWORD);
 		String label = "桌面　ＡＢＣ_记录";
 		String cookies = login(username, PASSWORD, label);
-		login(username, PASSWORD, " \t");
-		var devices = client.get()
-			.uri("/api/auth/sessions")
-			.header("Cookie", cookies)
-			.exchange()
-			.expectStatus()
-			.isEqualTo(200)
-			.expectBody(JsonNode.class)
-			.returnResult()
-			.getResponseBody();
-		assertTrue(java.util.stream.StreamSupport.stream(devices.spliterator(), false)
-			.anyMatch(device -> device.get("label").asString().equals(label)));
-		assertTrue(java.util.stream.StreamSupport.stream(devices.spliterator(), false)
-			.anyMatch(device -> device.get("label").asString().equals("浏览器")));
+		String replacement = login(username, PASSWORD, " \t");
+		client.get().uri("/api/auth/session").header("Cookie", cookies).exchange().expectStatus().isEqualTo(401);
+		client.get().uri("/api/auth/session").header("Cookie", replacement).exchange().expectStatus().isEqualTo(204);
 	}
 
 	/** 角色名格式合法也可能命中，拒绝后仍可在同一账号创建正常角色。 */

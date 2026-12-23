@@ -156,7 +156,6 @@ class DatabaseSchemaTest extends SpringIntegrationTest {
 					WHERE n.nspname = 'public' AND c.relkind IN ('r', 'v')
 					AND c.relname NOT IN ('databasechangelog', 'databasechangeloglock')
 					AND c.relname NOT IN ('cosid_range', 'cosid_slot', 'cosid_namespace')
-					AND c.relname NOT IN ('spring_session', 'spring_session_attributes')
 					AND a.attnum > 0 AND NOT a.attisdropped
 					""")) {
 				int columns = 0;

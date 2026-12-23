@@ -3,39 +3,29 @@ import ContentLink from '@/features/content/ContentLink.vue'
 /** 角色页展示服务器档案；主题独立于会话保存，退出账号不会重置设备偏好。 */
 import {ref} from 'vue'
 import {useRouter} from 'vue-router'
-import {useQuery, useQueryClient} from '@tanstack/vue-query'
 import {IonButton} from '@ionic/vue'
 import AppPage from '@/shared/ui/AppPage.vue'
 import AppSheet from '@/shared/ui/AppSheet.vue'
 import AppNotice from '@/shared/ui/AppNotice.vue'
 import {theme} from '@/app/theme'
 import {useWorld} from '@/features/world/queries'
-import {listDevices, revokeDevice, signOut} from '@/features/auth/api'
+import {signOut} from '@/features/auth/api'
 import {useAction} from '@/shared/useAction'
 import {usePageActive} from '@/shared/usePageActive'
 import {useCharacterCombatProfile} from '@/features/battle/profile'
 import {statNames} from '@/features/inventory/labels'
 
 const router = useRouter(),
-  client = useQueryClient(),
   active = usePageActive()
 const {data: world} = useWorld()
-const devices = useQuery({queryKey: ['devices'], queryFn: listDevices, enabled: active})
 const profile = useCharacterCombatProfile(active)
 const {busy, error, run} = useAction()
 const logoutOpen = ref(false)
-
-async function revoke(device: Awaited<ReturnType<typeof listDevices>>[number]) {
-  await run(async () => {
-    await revokeDevice(device)
-    await client.invalidateQueries({queryKey: ['devices']})
-  })
-}
 </script>
 <template>
   <AppPage tab="/character" title="角色">
-    <AppNotice v-if="error || devices.error.value || profile.error.value" tone="danger">
-      {{ error || devices.error.value?.message || profile.error.value?.message }}
+    <AppNotice v-if="error || profile.error.value" tone="danger">
+      {{ error || profile.error.value?.message }}
     </AppNotice>
     <template v-if="world?.character">
       <h1>{{ world.character.name }}</h1>
@@ -84,15 +74,6 @@ async function revoke(device: Awaited<ReturnType<typeof listDevices>>[number]) {
         <option value="dark">深色</option>
       </select></label
     >
-    <h2>登录设备</h2>
-    <div v-for="device in devices.data.value" :key="device.id" class="row">
-      <div class="row-title">
-        <strong>{{ device.label }}</strong><small v-if="device.current">当前设备</small>
-      </div>
-      <IonButton :disabled="busy" color="danger" fill="clear" @click="revoke(device)">
-        {{ device.current ? '退出此设备' : '撤销登录' }}
-      </IonButton>
-    </div>
     <IonButton
       :disabled="busy"
       class="equipment-link"

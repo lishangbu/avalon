@@ -47,7 +47,7 @@ persistence.mapper。
 
 应用层允许直接依赖 Jackson，不为单纯 JSON 读写强制建立适配层。纯业务规则尽量接收类型化对象；架构检查继续禁止 HTTP 层直接访问持久化、查询层调用命令及跨模块导入实体。
 
-Spring Security 通过 AccountRepository 查询账号并认证。Spring Session JDBC 持久化认证上下文，设备查询和撤销使用组件的账号索引。
+Spring Security 通过 AccountRepository 查询账号并认证。单体部署使用 Servlet 容器内存 HttpSession，登录状态检查通过当前会话接口完成。
 
 查询一致性以当前领域语义为前提：角色归属不可变且没有删除功能，查询先解析账号对应的角色编号，再读取该领域列表；列表由单条 SQL
 返回。后续加入角色删除或转移时必须重新评估该边界。只读服务仍使用事务管理数据库会话，但不获取悲观写锁。
@@ -140,7 +140,7 @@ RegistrationService 的外层流程使用 NOT_SUPPORTED，校验并计算 bcrypt
 PersistenceExceptionMapper 仅将 account_username_key、player_character_name_key、player_character_account_id_key
 分类为409业务冲突。未知唯一约束、主键和内部来源冲突记录错误并返回通用500，不能冒充玩家重名。奖励幂等仍由持锁检查与保存原响应完成，不依赖捕获所有23505来实现。
 
-过期会话由 Spring Session JDBC 定期清理。
+过期会话由 Servlet 容器管理。
 
 代码沿用项目格式约定，使用中文注释说明事务与业务边界。
 

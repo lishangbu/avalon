@@ -117,7 +117,6 @@ class PackagedContentIT {
 					database.getPassword(), Path.of("target/packaged-session-restart.log"))) {
 				base = restarted.baseUrl;
 				request("/api/auth/session", null, 204);
-				assertEquals(1, request("/api/auth/sessions", null, 200).size());
 			}
 		}
 	}

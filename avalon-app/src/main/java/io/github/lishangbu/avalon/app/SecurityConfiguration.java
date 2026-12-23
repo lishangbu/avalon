@@ -6,20 +6,18 @@ import io.github.lishangbu.avalon.platform.BusinessException;
 import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.UUID;
 import org.springframework.context.annotation.*;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.session.ConcurrentSessionFilter;
-import org.springframework.security.web.session.SessionInformationExpiredStrategy;
 import org.springframework.security.web.context.SecurityContextHolderFilter;
 import org.springframework.security.web.authentication.session.SessionAuthenticationException;
 import org.springframework.security.core.session.SessionRegistry;
+import org.springframework.security.core.session.SessionRegistryImpl;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
-import org.springframework.session.jdbc.JdbcIndexedSessionRepository;
-import org.springframework.session.security.SpringSessionBackedSessionRegistry;
+import org.springframework.security.web.session.HttpSessionEventPublisher;
 
 /** 浏览器通过同源 Cookie 发送会话 ID，Spring Security 校验写请求的 CSRF 令牌。 */
 @Configuration
@@ -49,12 +47,7 @@ public class SecurityConfiguration {
 						throw new InvalidLogin("设备名称包含不允许使用的内容，请修改后重试");
 					return label == null || label.isBlank() ? "浏览器" : label.substring(0, Math.min(label.length(), 80));
 				})
-				.successHandler((request, response, result) -> {
-					var session = request.getSession();
-					session.setAttribute(BrowserSessionResource.DEVICE_ID, UUID.randomUUID().toString());
-					session.setAttribute(BrowserSessionResource.DEVICE_LABEL, result.getDetails());
-					response.setStatus(204);
-				})
+				.successHandler((request, response, result) -> response.setStatus(204))
 				.failureHandler((request, response, failure) -> {
 					if (failure instanceof SessionAuthenticationException)
 						writeError(response, 409, "登录设备已达上限，请先退出其他设备");
@@ -90,8 +83,13 @@ public class SecurityConfiguration {
 	}
 
 	@Bean
-	SessionRegistry sessionRegistry(JdbcIndexedSessionRepository sessions) {
-		return new SpringSessionBackedSessionRegistry<>(sessions);
+	SessionRegistry sessionRegistry() {
+		return new SessionRegistryImpl();
+	}
+
+	@Bean
+	HttpSessionEventPublisher httpSessionEventPublisher() {
+		return new HttpSessionEventPublisher();
 	}
 
 	private static void writeError(HttpServletResponse response, int status, String message) throws IOException {

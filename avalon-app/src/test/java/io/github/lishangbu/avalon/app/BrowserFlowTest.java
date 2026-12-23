@@ -149,16 +149,6 @@ class BrowserFlowTest extends SpringIntegrationTest {
 		var credentials = credentials();
 		String first = register(credentials);
 		String second = login(credentials.get("username"), credentials.get("password"), "第二台");
-		var devices = client.get()
-			.uri("/api/auth/sessions")
-			.headers(headers -> sessionHeaders(headers, second))
-			.exchange()
-			.expectStatus()
-			.isEqualTo(200)
-			.expectBody(JsonNode.class)
-			.returnResult()
-			.getResponseBody();
-		assertEquals(1, devices.size());
 		String stranger = register(credentials());
 		client.get()
 			.uri("/api/auth/session")
@@ -166,12 +156,6 @@ class BrowserFlowTest extends SpringIntegrationTest {
 			.exchange()
 			.expectStatus()
 			.isEqualTo(401);
-		client.delete()
-			.uri("/api/auth/sessions/unknown")
-			.headers(headers -> sessionHeaders(headers, stranger))
-			.exchange()
-			.expectStatus()
-			.isEqualTo(404);
 		client.get()
 			.uri("/api/auth/session")
 			.headers(headers -> sessionHeaders(headers, second))

@@ -38,14 +38,14 @@ CosId Spring Boot Starter 自动装配共享雪花生成器。普通实体以 `@
 ## 身份及会话
 
 Spring Security 通过 AccountRepository 读取账号并验证 bcrypt 摘要。
-Spring Security 将认证上下文保存在 HttpSession。Spring Session JDBC 使用现有 PostgreSQL，应用重启后可继续使用有效会话。
-浏览器通过同源 Cookie 发送会话编号，写请求同时提交 CSRF 请求头。默认空闲超时为 30 天。
-每个账号默认最多有 3 个有效会话，达到上限时拒绝新登录。设备列表和撤销以已认证账号编号查询会话。
+Spring Security 将认证上下文保存在 Servlet 容器内存 HttpSession。单体应用重启后用户需要重新登录。
+浏览器通过同源 Cookie 发送会话编号，写请求同时提交 CSRF 请求头。会话保存在进程内，应用重启后需要重新登录。
+每个账号默认只有 1 个有效会话，新登录会使旧会话失效。客户端通过当前会话接口检查登录状态。
 密码计算不包裹业务写事务。API 使用错误 message 字段、状态码、雪花字符串 ID 和空响应 204。
 
 ## 调度与内容
 
-使用 Spring ThreadPoolTaskScheduler 内存调度，工作线程承接市场到期、副本回合与组队超时等扫描。Spring Session JDBC 定期清理过期会话。
+使用 Spring ThreadPoolTaskScheduler 内存调度，工作线程承接市场到期、副本回合与组队超时等扫描。Servlet 容器管理过期会话。
 间隔固定为 1 小时、10 秒、1 秒和 3 秒，fixedDelay 保证同一任务不重叠，不提供运行配置及禁用开关。
 业务截止时间持久化；启动完成后扫描已到期状态，不重放全部离线回合。每笔独立事务，失败留待重试，关闭最多等待 30 秒。
 当前只支持单实例调度，扩容须先实现任务领取协调。

@@ -80,7 +80,7 @@ podman compose -f deploy/compose.yaml up -d --force-recreate avalon
 
 数据库维护前先完成备份。自动重启策略只处理容器进程退出；Podman主机重启恢复还需启用 `podman-restart.service`，rootless运行时同时启用用户linger。
 
-HTTPS 由主机反向代理终止。代理应覆盖 `X-Forwarded-Proto` 为 `https`，使 Spring Session 签发带 Secure 标记的会话 Cookie。8080 仅绑定回环地址，代理不对外开放 `/actuator`。主机执行 `curl --fail http://127.0.0.1:8080/actuator/health/readiness`，返回200且status=UP后恢复流量。liveness地址为 `/actuator/health/liveness`；Compose本身不会因HTTP探测失败自动重启。各容器日志配置为 `json-file`、单文件上限10MB；Podman将该驱动名映射为k8s-file，不配置Docker专属的多文件保留参数。长期日志由平台另行收集。
+HTTPS 由主机反向代理终止。代理应覆盖 `X-Forwarded-Proto` 为 `https`，使 Servlet 容器签发带 Secure 标记的会话 Cookie。8080 仅绑定回环地址，代理不对外开放 `/actuator`。主机执行 `curl --fail http://127.0.0.1:8080/actuator/health/readiness`，返回200且status=UP后恢复流量。liveness地址为 `/actuator/health/liveness`；Compose本身不会因HTTP探测失败自动重启。各容器日志配置为 `json-file`、单文件上限10MB；Podman将该驱动名映射为k8s-file，不配置Docker专属的多文件保留参数。长期日志由平台另行收集。
 
 每天在数据库主机执行 [scripts/backup-postgres.sh](../scripts/backup-postgres.sh)，备份必须写入独立存储并至少保留最近 7 个日备份。升级前先执行一次带时间戳的备份，并记录当前镜像摘要和数据库结构变更。
 
