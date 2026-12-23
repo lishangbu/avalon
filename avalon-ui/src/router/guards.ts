@@ -9,7 +9,7 @@ import {battleOptions} from '@/features/battle/queries'
 import {dungeonCurrentOptions, dungeonRunOptions} from '@/features/dungeon/queries'
 import {HttpError} from '@/shared/http'
 import {lifeActivityEntries} from '@/features/life/activities'
-import {beginNavigation, failNavigation} from './state'
+import {beginNavigation, failNavigation, finishNavigation} from './state'
 
 const lifePaths = lifeActivityEntries.map((activity) => activity.path)
 
@@ -85,4 +85,6 @@ export function installGuards(router: Router) {
             return false
         }
     })
+    router.afterEach(() => finishNavigation())
+    router.onError(() => finishNavigation())
 }

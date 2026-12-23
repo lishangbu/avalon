@@ -285,6 +285,7 @@ async function change() {
     >
       <template v-if="transaction"
         ><h2>{{ transaction.expected.name }}</h2>
+        <p>将对这件装备执行“{{ transaction.operation === 'SELL' ? '出售' : '销毁' }}”操作。</p>
         <p>
           {{ transaction.expected.quality }} · Lv.{{ transaction.expected.requiredLevel }} · 强化 +{{
             transaction.expected.enhancementLevel

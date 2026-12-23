@@ -6,7 +6,7 @@ import {useRouter, useRoute} from 'vue-router'
 import {api} from '@/shared/http'
 import {IonApp, IonRouterOutlet} from '@ionic/vue'
 import {authenticated} from '@/features/auth/session'
-import {navigationError} from '@/router/state'
+import {navigationError, navigationLoading} from '@/router/state'
 import AppNotice from '@/shared/ui/AppNotice.vue'
 import ChatPanel from '@/features/chat/ChatPanel.vue'
 import {openPrivateChatKey} from '@/features/chat/entry'
@@ -42,6 +42,9 @@ watch(authenticated, () => generation.value++, {flush: 'sync'})
 </script>
 <template>
   <IonApp>
+    <div v-if="navigationLoading" class="navigation-loading" role="status" aria-live="polite">
+      <span class="loading-spinner" aria-hidden="true" />正在读取冒险状态…
+    </div>
     <AppNotice v-if="navigationError" class="navigation-error" tone="danger">{{ navigationError }}</AppNotice>
     <IonRouterOutlet :key="generation" />
     <ChatPanel
@@ -58,5 +61,33 @@ watch(authenticated, () => generation.value++, {flush: 'sync'})
   top: 60px;
   z-index: 10000;
   inset-inline: 12px;
+}
+
+.navigation-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  background: color-mix(in srgb, var(--ion-background-color) 86%, transparent);
+  color: var(--ion-text-color);
+  font-size: 14px;
+}
+
+.loading-spinner {
+  width: 24px;
+  height: 24px;
+  margin: auto;
+  border: 3px solid var(--game-border);
+  border-top-color: var(--ion-color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 </style>
