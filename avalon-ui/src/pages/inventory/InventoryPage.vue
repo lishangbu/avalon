@@ -2,7 +2,7 @@
 /** 背包分页只做投影展示。交易确认复制完整实例，服务器检查快照和幂等请求号。 */
 import {computed, ref, watch} from 'vue'
 import {useRoute, useRouter} from 'vue-router'
-import {useQueryClient} from '@tanstack/vue-query'
+import {useQuery, useQueryClient} from '@tanstack/vue-query'
 import {IonButton, IonIcon} from '@ionic/vue'
 import {chevronForwardOutline} from 'ionicons/icons'
 import AppPage from '@/shared/ui/AppPage.vue'
@@ -57,10 +57,29 @@ const selectedStackKey = ref<string>(),
   stackOpen = ref(false)
 // 堆叠详情随背包投影更新，避免领取或恢复后仍展示打开时的旧数量。
 const selectedStack = computed(() => bag.value?.stacks.find((stack) => stack.key === selectedStackKey.value))
+const protection = useQuery({
+  queryKey: ['pvp-protection'],
+  enabled: active,
+  queryFn: async () => (await api<{expiresAt: string | null}>('/api/battle/pvp/protection')).expiresAt,
+})
+const protectionAction = useAction(true)
+const protectionConfirm = ref(false)
 
 function inspectStack(stack: BagView['stacks'][number]) {
   selectedStackKey.value = stack.key
   stackOpen.value = true
+}
+
+function requestProtection() {
+  protectionConfirm.value = true
+}
+
+async function useProtection() {
+  if (await protectionAction.run(() => api('/api/battle/pvp/protection', 'POST', {requestId: crypto.randomUUID()}))) {
+    protectionConfirm.value = false
+    await protection.refetch()
+    await bagQuery.refetch()
+  }
 }
 
 const trade = useAction(true)
@@ -235,7 +254,27 @@ async function change() {
       >
       <p v-else>该堆叠已不在背包中。</p>
       <template #footer>
+        <IonButton
+          v-if="selectedStack?.code === 'PVP_TRUCE_TOKEN'"
+          :disabled="protectionAction.busy.value || !!protection.data.value"
+          @click="requestProtection"
+          >使用免战牌</IonButton
+        >
         <IonButton @click="stackOpen = false">关闭</IonButton>
+      </template>
+    </AppSheet>
+    <AppSheet v-model="protectionConfirm" :busy="protectionAction.busy.value" title="使用免战牌">
+      <AppNotice v-if="protectionAction.error.value" tone="danger">{{ protectionAction.error.value }}</AppNotice>
+      <p>使用 1 张免战牌，获得 30 分钟免战保护。</p>
+      <p>保护期间可以免受玩家攻击，主动攻击其他玩家后保护会立即解除。</p>
+      <p v-if="protection.data.value">当前免战保护至 {{ new Date(protection.data.value).toLocaleTimeString() }}。</p>
+      <template #footer>
+        <IonButton :disabled="protectionAction.busy.value" fill="outline" @click="protectionConfirm = false"
+          >取消</IonButton
+        >
+        <IonButton :disabled="protectionAction.busy.value || !!protection.data.value" @click="useProtection"
+          >确认使用</IonButton
+        >
       </template>
     </AppSheet>
     <AppSheet v-model="detailOpen" :busy="busy || confirmOpen" :title="selected?.name ?? '装备'">

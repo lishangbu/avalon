@@ -29,7 +29,6 @@ const protection = useQuery({
   refetchInterval: 5000,
 })
 let startRequest: {opponentCharacter: string; requestId: string} | undefined
-let protectionRequest: {requestId: string} | undefined
 function select(player: {id: string; name: string}) {
   selected.value = player
   confirm.value = true
@@ -52,26 +51,15 @@ async function attack() {
   await client.invalidateQueries()
   await router.push('/battle')
 }
-async function protect() {
-  await action.run(async () => {
-    protectionRequest ??= {requestId: crypto.randomUUID()}
-    await api('/api/battle/pvp/protection', 'POST', protectionRequest)
-    protectionRequest = undefined
-    await client.invalidateQueries()
-  })
-}
 </script>
 <template>
   <section aria-label="免战与附近训练师">
-    <AppNotice v-if="action.error.value || players.error.value || protection.error.value" tone="danger">
-      {{ action.error.value || players.error.value?.message || protection.error.value?.message }}
-    </AppNotice>
-    <p v-if="protection.data.value">免战保护至 {{ new Date(protection.data.value).toLocaleTimeString() }}</p>
-    <IonButton :disabled="action.busy.value || !!protection.data.value" fill="outline" @click="protect">
-      使用免战牌（30分钟）
-    </IonButton>
     <template v-if="allowed">
-      <p>此区域允许玩家对战。免战牌可保护你与正在采集的伙伴。</p>
+      <AppNotice v-if="action.error.value || players.error.value || protection.error.value" tone="danger">
+        {{ action.error.value || players.error.value?.message || protection.error.value?.message }}
+      </AppNotice>
+      <p v-if="protection.data.value">免战保护至 {{ new Date(protection.data.value).toLocaleTimeString() }}</p>
+      <p>此区域允许玩家对战。可在背包中使用免战牌，保护你与正在采集的伙伴。</p>
       <div v-for="player in players.data.value" :key="player.id" class="row">
         <span>{{ player.name }}</span>
         <IonButton :disabled="action.busy.value" fill="outline" @click="select(player)">攻击</IonButton>
