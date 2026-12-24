@@ -27,7 +27,7 @@ test('新故事从登记到领取伙伴与人物行装', async ({page}) => {
         const sheet = page
             .locator('ion-modal')
             .filter({visible: true})
-            .filter({has: page.locator('ion-title').filter({hasText: /^对话$/})})
+            .filter({has: page.locator('ion-title').filter({hasText: /^任务结果$/})})
         await expect(sheet).toBeVisible()
         await sheet.getByRole('button', {name: '继续', exact: true}).click()
         await expect(sheet).toHaveCount(0)

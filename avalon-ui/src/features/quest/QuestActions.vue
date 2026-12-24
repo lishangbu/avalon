@@ -51,7 +51,7 @@ function status(action: QuestAction) {
           当前条件尚未满足，可能需要完成前置任务或达到指定条件。
         </p>
         <QuestRewardPreview :step="action.id" />
-        <template v-if="action.location === location">
+        <div v-if="action.location === location" class="quest-action">
           <IonButton
             v-if="action.acceptRequired && !action.accepted"
             :disabled="busy || !action.acceptAvailable || pendingAcceptance"
@@ -61,7 +61,7 @@ function status(action: QuestAction) {
           <IonButton v-else :disabled="busy || !action.interactable" @click="$emit('interact', action.id)">
             {{ action.label }}
           </IonButton>
-        </template>
+        </div>
       </div>
     </template>
   </section>
@@ -80,5 +80,9 @@ function status(action: QuestAction) {
   color: var(--ion-color-primary);
   font-size: 12px;
   white-space: nowrap;
+}
+
+.quest-action {
+  margin-top: 10px;
 }
 </style>

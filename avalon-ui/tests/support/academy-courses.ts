@@ -36,7 +36,7 @@ export async function completeWarriorCourse(page: Page) {
     const dialogue = page
         .locator('ion-modal')
         .filter({visible: true})
-        .filter({has: page.locator('ion-title').filter({hasText: /^对话$/})})
+        .filter({has: page.locator('ion-title').filter({hasText: /^任务结果$/})})
     await dialogue.getByRole('button', {name: '继续', exact: true}).click()
     await closeNpc(page)
     await expect(dialogue).toHaveCount(0)
@@ -50,7 +50,7 @@ export async function completeBasicAcademyCourses(page: Page) {
         const dialogue = page
             .locator('ion-modal')
             .filter({visible: true})
-            .filter({has: page.locator('ion-title').filter({hasText: /^对话$/})})
+            .filter({has: page.locator('ion-title').filter({hasText: /^任务结果$/})})
         await dialogue.getByRole('button', {name: '继续', exact: true}).click()
         await closeNpc(page)
         await expect(dialogue).toHaveCount(0)
@@ -138,7 +138,7 @@ export async function completeAcademyWorkshops(page: Page) {
     const dialogue = page
         .locator('ion-modal')
         .filter({visible: true})
-        .filter({has: page.locator('ion-title').filter({hasText: /^对话$/})})
+        .filter({has: page.locator('ion-title').filter({hasText: /^任务结果$/})})
     await dialogue.getByRole('button', {name: '继续', exact: true}).click()
     await closeNpc(page)
     await expect(dialogue).toHaveCount(0)
@@ -228,7 +228,7 @@ export async function completeAcademyCapture(page: Page) {
     const dialogue = page
         .locator('ion-modal')
         .filter({visible: true})
-        .filter({has: page.locator('ion-title').filter({hasText: /^对话$/})})
+        .filter({has: page.locator('ion-title').filter({hasText: /^任务结果$/})})
     await dialogue.getByRole('button', {name: '继续', exact: true}).click()
     await closeNpc(page)
     await expect(dialogue).toHaveCount(0)

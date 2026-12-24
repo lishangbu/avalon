@@ -1,23 +1,39 @@
 <script setup lang="ts">
 import {computed, ref} from 'vue'
 import {useQuery} from '@tanstack/vue-query'
+import {IonButton} from '@ionic/vue'
 import {api} from '@/shared/http'
 import ContentLink from '@/features/content/ContentLink.vue'
+import AppNotice from '@/shared/ui/AppNotice.vue'
+import AppSheet from '@/shared/ui/AppSheet.vue'
 const props = defineProps<{step: string}>()
-const open = ref(false)
+const detailsOpen = ref(false)
 const rewards = useQuery({
   queryKey: computed(() => ['quests', 'rewards', props.step]),
   queryFn: () =>
     api<{code: string; name: string; quantity: number}[]>(`/api/quests/${encodeURIComponent(props.step)}/rewards`),
-  enabled: open,
+  enabled: true,
 })
 </script>
 <template>
-  <details @toggle="open = ($event.target as HTMLDetailsElement).open">
-    <summary>查看物品奖励</summary>
-    <p v-if="rewards.error.value" role="alert">{{ rewards.error.value.message }}</p>
-    <p v-else-if="rewards.isPending.value">正在读取奖励…</p>
-    <template v-else>
+  <div v-if="rewards.isPending.value" class="reward-summary muted">奖励读取中…</div>
+  <AppNotice v-else-if="rewards.error.value" tone="danger">{{ rewards.error.value.message }}</AppNotice>
+  <div v-else-if="rewards.data.value?.length" class="reward-summary">
+    <span
+      >奖励：{{
+        rewards.data.value
+          .slice(0, 2)
+          .map((item) => `${item.name} ×${item.quantity}`)
+          .join('、')
+      }}</span
+    >
+    <IonButton fill="clear" size="small" @click="detailsOpen = true">
+      {{ rewards.data.value.length > 2 ? '查看全部' : '详情' }}
+    </IonButton>
+  </div>
+  <div v-else class="reward-summary muted">无物品奖励</div>
+  <AppSheet v-model="detailsOpen" title="奖励详情">
+    <template v-if="rewards.data.value?.length">
       <ContentLink
         v-for="item in rewards.data.value"
         :key="item.code"
@@ -25,7 +41,17 @@ const rewards = useQuery({
         :code="item.code"
         :name="`${item.name} ×${item.quantity}`"
       />
-      <p v-if="!rewards.data.value?.length">此步骤没有物品奖励。</p>
     </template>
-  </details>
+    <p v-else>此步骤没有物品奖励。</p>
+  </AppSheet>
 </template>
+
+<style scoped>
+.reward-summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--game-muted);
+  font-size: 13px;
+}
+</style>

@@ -29,7 +29,7 @@ test('矿道方法可改选，材料交付后汇合并保留完成记录', async
     const dialog = page
         .locator('ion-modal')
         .filter({visible: true})
-        .filter({has: page.locator('ion-title').filter({hasText: /^对话$/})})
+        .filter({has: page.locator('ion-title').filter({hasText: /^任务结果$/})})
     await dialog.getByRole('button', {name: '继续', exact: true}).click()
     await expect(dialog).toHaveCount(0)
     await closeNpc(page)

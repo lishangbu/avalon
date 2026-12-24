@@ -302,7 +302,10 @@ async function start(id: string) {
           >重试接取</IonButton
         >
         <p class="muted">{{ selectedNpc.role }}</p>
-        <p>{{ selectedNpc.description }}</p>
+        <details class="npc-description">
+          <summary>人物介绍</summary>
+          <p>{{ selectedNpc.description }}</p>
+        </details>
         <p class="npc-greeting">“{{ selectedNpc.greeting }}”</p>
         <QuestActions
           :actions="localNpcQuests"
@@ -415,7 +418,7 @@ async function start(id: string) {
         >
       </template>
     </AppSheet>
-    <AppSheet v-model="dialogueOpen" title="对话"
+    <AppSheet v-model="dialogueOpen" title="任务结果"
       ><p>{{ interaction.dialogue.value?.dialogue }}</p>
       <p v-for="reward in interaction.dialogue.value?.rewards" :key="reward">{{ reward }}</p>
       <template #footer>
@@ -439,6 +442,16 @@ async function start(id: string) {
 
 .npc-services:not(:empty) {
   margin-top: 16px;
+}
+
+.npc-description {
+  margin: 8px 0;
+}
+
+.npc-description summary {
+  color: var(--ion-color-primary);
+  cursor: pointer;
+  font-size: 13px;
 }
 .quest-marker {
   font-size: 28px;

@@ -27,8 +27,8 @@ test('NPC状态、服务归属与共享详情', async ({page}, info) => {
     }
     async function command(npc: string, label: string) {
         await modal(npc).getByRole('button', {name: label, exact: true}).click()
-        await modal('对话').getByRole('button', {name: '继续', exact: true}).click()
-        await expect(modal('对话')).toHaveCount(0)
+        await modal('任务结果').getByRole('button', {name: '继续', exact: true}).click()
+        await expect(modal('任务结果')).toHaveCount(0)
     }
     async function close(npc: string) {
         await modal(npc).getByRole('button', {name: '关闭', exact: true}).click()
