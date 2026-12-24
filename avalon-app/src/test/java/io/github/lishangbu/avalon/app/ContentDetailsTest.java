@@ -99,7 +99,8 @@ class ContentDetailsTest extends SpringIntegrationTest {
 		long owner = accounts.accountId(username);
 		characters.create(owner, "晨露旅人", "WARRIOR");
 		var before = quests.state(owner);
-		assertTrue(rewards.items(owner, "O001").isEmpty());
+		assertEquals(1, rewards.items(owner, "O001").size());
+		assertEquals("EXPERIENCE", rewards.items(owner, "O001").getFirst().kind());
 		assertEquals(before, quests.state(owner));
 		assertThrows(BusinessException.class, () -> rewards.items(owner, "E015"));
 	}
