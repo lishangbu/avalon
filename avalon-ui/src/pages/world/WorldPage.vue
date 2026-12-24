@@ -2,7 +2,7 @@
 /** 页面组合地图、任务与地点授权操作；进入战斗后由路由守卫锁定战场。 */
 import {computed, nextTick, ref, watch} from 'vue'
 import {IonButton, IonIcon} from '@ionic/vue'
-import {chatbubbleOutline, contractOutline, expandOutline, listOutline, storefrontOutline} from 'ionicons/icons'
+import {contractOutline, expandOutline} from 'ionicons/icons'
 import {useRouter} from 'vue-router'
 import AppPage from '@/shared/ui/AppPage.vue'
 import AppNotice from '@/shared/ui/AppNotice.vue'
@@ -63,7 +63,6 @@ const displayedQuests = computed(() => {
   return available.filter((action) => action.location === current.value?.id || selected.includes(action.id))
 })
 const npcOpen = ref(false)
-const npcSection = ref<'quests' | 'dialogue' | 'services'>('quests')
 const courseBusy = ref(false)
 const npcSceneBusy = ref(false)
 const fieldSceneBusy = ref(false)
@@ -87,7 +86,6 @@ const hasService = (code: string) => selectedNpc.value?.services.includes(code) 
 const marker = (id: string) => npcQuestMarker(quests.data.value?.available ?? [], id, current.value?.id ?? '')
 function openNpc(id: string) {
   selectedNpcId.value = id
-  npcSection.value = 'quests'
   npcOpen.value = true
 }
 watch(
@@ -306,148 +304,90 @@ async function start(id: string) {
         <p class="muted">{{ selectedNpc.role }}</p>
         <p>{{ selectedNpc.description }}</p>
         <p class="npc-greeting">“{{ selectedNpc.greeting }}”</p>
-        <nav class="npc-sections" aria-label="NPC 功能">
-          <IonButton
-            :class="{selected: npcSection === 'quests'}"
-            :aria-pressed="npcSection === 'quests'"
-            aria-label="任务"
-            fill="clear"
-            title="任务"
-            @click="npcSection = 'quests'"
+        <QuestActions
+          :actions="localNpcQuests"
+          :location="current.id"
+          :busy="busy"
+          :pending-acceptance="Boolean(interaction.pendingAcceptance.value)"
+          @accept="accept"
+          @interact="interact"
+        />
+        <QuestConversations :conversations="npcConversations" />
+        <SceneActions
+          :key="selectedNpc.id"
+          :active="active && npcOpen"
+          :character-id="world.character.id"
+          :location="current.id"
+          :revision="world.character.revision"
+          :npc-id="selectedNpc.id"
+          @busy="npcSceneBusy = $event"
+        />
+        <AcademyCourses
+          v-if="hasService('ACADEMY')"
+          :active="active && npcOpen"
+          :location="current.id"
+          @enter="npcOpen = false"
+          @busy="courseBusy = $event"
+        />
+        <WorkshopCourses
+          v-if="hasService('WORKSHOP')"
+          :active="active && npcOpen"
+          @enter="npcOpen = false"
+          @busy="courseBusy = $event"
+        />
+        <div class="stack npc-services">
+          <IonButton v-if="hasService('RECOVERY') && lobby?.recovery" :disabled="busy" @click="battle.recover()"
+            >全队免费恢复</IonButton
           >
-            <IonIcon slot="icon-only" :icon="listOutline" />
-            <span v-if="localNpcQuests.length" class="npc-count">{{ localNpcQuests.length }}</span>
-          </IonButton>
-          <IonButton
-            :class="{selected: npcSection === 'dialogue'}"
-            :aria-pressed="npcSection === 'dialogue'"
-            aria-label="对话"
-            fill="clear"
-            title="对话"
-            @click="npcSection = 'dialogue'"
+          <IonButton v-if="hasService('STORAGE')" fill="outline" @click="visitService('/companions')"
+            >伙伴仓库</IonButton
           >
-            <IonIcon slot="icon-only" :icon="chatbubbleOutline" />
-            <span v-if="npcConversations.length" class="npc-count">{{ npcConversations.length }}</span>
-          </IonButton>
+          <IonButton v-if="hasService('SHOP')" fill="outline" @click="visitService('/shop')">商店</IonButton>
           <IonButton
-            :class="{selected: npcSection === 'services'}"
-            :aria-pressed="npcSection === 'services'"
-            aria-label="服务"
-            fill="clear"
-            title="服务"
-            @click="npcSection = 'services'"
+            v-if="hasService('RESEARCH') || (hasService('RESEARCH_FOLLOWUP') && research.data.value?.available)"
+            :disabled="!research.data.value?.available"
+            fill="outline"
+            @click="visitService('/evolution')"
+            >进化研究所</IonButton
           >
-            <IonIcon slot="icon-only" :icon="storefrontOutline" />
-          </IonButton>
-        </nav>
-        <template v-if="npcSection === 'dialogue'">
-          <QuestConversations :conversations="npcConversations" />
-          <p v-if="!npcConversations.length" class="muted">暂无新的对话。</p>
-        </template>
-        <template v-else-if="npcSection === 'quests'">
-          <QuestActions
-            :actions="localNpcQuests"
-            :location="current.id"
-            :busy="busy"
-            :pending-acceptance="Boolean(interaction.pendingAcceptance.value)"
-            @accept="accept"
-            @interact="interact"
-          />
-          <SceneActions
-            :key="selectedNpc.id"
-            :active="active && npcOpen"
-            :character-id="world.character.id"
-            :location="current.id"
-            :revision="world.character.revision"
-            :npc-id="selectedNpc.id"
-            @busy="npcSceneBusy = $event"
-          />
-          <AcademyCourses
-            v-if="hasService('ACADEMY')"
-            :active="active && npcOpen"
-            :location="current.id"
-            @enter="npcOpen = false"
-            @busy="courseBusy = $event"
-          />
-          <WorkshopCourses
-            v-if="hasService('WORKSHOP')"
-            :active="active && npcOpen"
-            @enter="npcOpen = false"
-            @busy="courseBusy = $event"
-          />
-        </template>
-        <template v-else>
-          <details
+          <p
+            v-if="hasService('RESEARCH') && !research.data.value?.available && research.data.value?.requiredLevel"
+            class="muted"
+          >
+            需要达到 {{ research.data.value.requiredLevel }} 级。
+          </p>
+          <IonButton
+            v-if="hasService('ENHANCEMENT')"
+            :disabled="!enhancement.data.value?.available"
+            fill="outline"
+            @click="visitService('/enhancement')"
+            >装备强化{{ enhancement.data.value?.available ? '' : ' · 尚未开放' }}</IonButton
+          >
+          <p
             v-if="
-              hasService('RECOVERY') ||
-              hasService('STORAGE') ||
-              hasService('SHOP') ||
-              hasService('RESEARCH') ||
-              hasService('RESEARCH_FOLLOWUP') ||
-              hasService('ENHANCEMENT') ||
-              hasService('MARKET') ||
-              hasService('DUNGEON')
+              hasService('ENHANCEMENT') && !enhancement.data.value?.available && enhancement.data.value?.requiredLevel
             "
-            class="npc-services"
+            class="muted"
           >
-            <summary>NPC 服务</summary>
-            <div class="stack">
-              <IonButton v-if="hasService('RECOVERY') && lobby?.recovery" :disabled="busy" @click="battle.recover()"
-                >全队免费恢复</IonButton
-              >
-              <IonButton v-if="hasService('STORAGE')" fill="outline" @click="visitService('/companions')"
-                >伙伴仓库</IonButton
-              >
-              <IonButton v-if="hasService('SHOP')" fill="outline" @click="visitService('/shop')">商店</IonButton>
-              <IonButton
-                v-if="hasService('RESEARCH') || (hasService('RESEARCH_FOLLOWUP') && research.data.value?.available)"
-                :disabled="!research.data.value?.available"
-                fill="outline"
-                @click="visitService('/evolution')"
-                >进化研究所</IonButton
-              >
-              <p
-                v-if="hasService('RESEARCH') && !research.data.value?.available && research.data.value?.requiredLevel"
-                class="muted"
-              >
-                需要达到 {{ research.data.value.requiredLevel }} 级。
-              </p>
-              <IonButton
-                v-if="hasService('ENHANCEMENT')"
-                :disabled="!enhancement.data.value?.available"
-                fill="outline"
-                @click="visitService('/enhancement')"
-                >装备强化{{ enhancement.data.value?.available ? '' : ' · 尚未开放' }}</IonButton
-              >
-              <p
-                v-if="
-                  hasService('ENHANCEMENT') &&
-                  !enhancement.data.value?.available &&
-                  enhancement.data.value?.requiredLevel
-                "
-                class="muted"
-              >
-                需要达到 {{ enhancement.data.value.requiredLevel }} 级。
-              </p>
-              <IonButton
-                v-if="hasService('MARKET')"
-                :disabled="!market.data.value?.available"
-                fill="outline"
-                @click="visitService('/market')"
-                >交易所</IonButton
-              >
-              <p
-                v-if="hasService('MARKET') && !market.data.value?.available && market.data.value?.requiredLevel"
-                class="muted"
-              >
-                需要达到 {{ market.data.value.requiredLevel }} 级。
-              </p>
-              <IonButton v-if="hasService('DUNGEON')" fill="outline" @click="visitService('/dungeon-lobby')"
-                >副本招募</IonButton
-              >
-            </div>
-          </details>
-        </template>
+            需要达到 {{ enhancement.data.value.requiredLevel }} 级。
+          </p>
+          <IonButton
+            v-if="hasService('MARKET')"
+            :disabled="!market.data.value?.available"
+            fill="outline"
+            @click="visitService('/market')"
+            >交易所</IonButton
+          >
+          <p
+            v-if="hasService('MARKET') && !market.data.value?.available && market.data.value?.requiredLevel"
+            class="muted"
+          >
+            需要达到 {{ market.data.value.requiredLevel }} 级。
+          </p>
+          <IonButton v-if="hasService('DUNGEON')" fill="outline" @click="visitService('/dungeon-lobby')"
+            >副本招募</IonButton
+          >
+        </div>
       </section>
     </AppSheet>
     <AppSheet v-model="locationOpen" :busy="busy" :title="selected?.name ?? '地点'">
@@ -497,39 +437,8 @@ async function start(id: string) {
   color: var(--ion-color-medium);
 }
 
-.npc-sections {
-  display: flex;
-  gap: 8px;
-  margin: 16px 0;
-  padding: 4px;
-  border: 1px solid var(--game-border);
-  border-radius: 10px;
-}
-
-.npc-sections ion-button {
-  position: relative;
-  flex: 1;
-  min-height: 42px;
-  color: var(--game-muted);
-}
-
-.npc-sections ion-button.selected {
-  color: var(--ion-color-primary);
-  background: var(--game-tint);
-  border-radius: 8px;
-}
-
-.npc-count {
-  position: absolute;
-  top: 2px;
-  right: 18%;
-  min-width: 16px;
-  padding: 1px 4px;
-  border-radius: 9px;
-  background: var(--ion-color-primary);
-  color: var(--ion-color-primary-contrast);
-  font-size: 10px;
-  line-height: 1.2;
+.npc-services:not(:empty) {
+  margin-top: 16px;
 }
 .quest-marker {
   font-size: 28px;
