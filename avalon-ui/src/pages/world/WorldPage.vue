@@ -302,10 +302,7 @@ async function start(id: string) {
           >重试接取</IonButton
         >
         <p class="muted">{{ selectedNpc.role }}</p>
-        <details class="npc-description">
-          <summary>人物介绍</summary>
-          <p>{{ selectedNpc.description }}</p>
-        </details>
+        <p class="npc-description">{{ selectedNpc.description }}</p>
         <p class="npc-greeting">“{{ selectedNpc.greeting }}”</p>
         <QuestActions
           :actions="localNpcQuests"
@@ -448,11 +445,6 @@ async function start(id: string) {
   margin: 8px 0;
 }
 
-.npc-description summary {
-  color: var(--ion-color-primary);
-  cursor: pointer;
-  font-size: 13px;
-}
 .quest-marker {
   font-size: 28px;
   font-weight: 800;

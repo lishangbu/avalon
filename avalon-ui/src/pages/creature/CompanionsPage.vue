@@ -7,6 +7,7 @@ import {IonButton, IonIcon} from '@ionic/vue'
 import {chevronForwardOutline, lockClosedOutline} from 'ionicons/icons'
 import AppPage from '@/shared/ui/AppPage.vue'
 import AppNotice from '@/shared/ui/AppNotice.vue'
+import AppSheet from '@/shared/ui/AppSheet.vue'
 import ReleaseSheet from '@/features/creature/ReleaseSheet.vue'
 import CreaturePortrait from '@/features/creature/CreaturePortrait.vue'
 import {useCreature, useEncyclopedia} from '@/features/creature/queries'
@@ -23,9 +24,32 @@ const creatures = useCreature(active),
   encyclopedia = useEncyclopedia(active)
 const placement = usePlacement()
 const comparedSpecies = ref<string[]>([])
+const comparisonOpen = ref(false)
+const search = ref('')
+const elementFilter = ref('ALL')
+const collectionFilter = ref('ALL')
+const selectedEntry = ref<NonNullable<typeof encyclopedia.data.value>[number]>()
+const selectedOpen = computed({
+  get: () => Boolean(selectedEntry.value),
+  set: (value) => {
+    if (!value) selectedEntry.value = undefined
+  },
+})
 const compared = computed(
   () => encyclopedia.data.value?.filter((entry) => comparedSpecies.value.includes(entry.species)) ?? [],
 )
+const filteredEntries = computed(
+  () =>
+    encyclopedia.data.value?.filter((entry) => {
+      const matchesSearch = !search.value || entry.name.toLowerCase().includes(search.value.trim().toLowerCase())
+      const matchesElement = elementFilter.value === 'ALL' || entry.element === elementFilter.value
+      const matchesCollection =
+        collectionFilter.value === 'ALL' ||
+        (collectionFilter.value === 'COLLECTED' ? entry.collected : !entry.collected)
+      return matchesSearch && matchesElement && matchesCollection
+    }) ?? [],
+)
+const elements = computed(() => [...new Set((encyclopedia.data.value ?? []).map((entry) => entry.element))])
 const comparisonDimensions = [
   {key: 'health', name: '生命'},
   {key: 'mana', name: '魔力'},
@@ -64,6 +88,10 @@ function positionName(position: number) {
 }
 
 function selectCategory(category: string) {
+  if (category === 'encyclopedia') {
+    void router.push('/encyclopedia')
+    return
+  }
   tab.value = category
   selected.value = []
 }
@@ -101,54 +129,96 @@ function confirmRelease() {
       {{ creatures.error.value?.message || encyclopedia.error.value?.message || placement.error.value }}
     </AppNotice>
     <template v-if="tab === 'encyclopedia'">
-      <h2>幻兽七维对比</h2>
-      <p>最多选择4种幻兽，统一按50级成长公式计算七项能力。不计特性、技能、装备及战斗状态；同物种同等级能力一致。</p>
-      <div v-if="compared.length" class="comparison-scroll">
-        <table aria-label="50级幻兽七维对比">
-          <thead>
-            <tr>
-              <th scope="col">能力</th>
-              <th v-for="entry in compared" :key="entry.species" scope="col">{{ entry.name }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="dimension in comparisonDimensions" :key="dimension.key">
-              <th scope="row">{{ dimension.name }}</th>
-              <td v-for="entry in compared" :key="entry.species">{{ entry.comparisonStats[dimension.key] }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <IonButton v-if="comparedSpecies.length" fill="clear" @click="comparedSpecies = []">清空对比</IonButton>
-      <IonButton
-        v-if="encyclopedia.data.value?.some((entry) => entry.collected && !entry.rewarded)"
-        :disabled="placement.busy.value"
-        @click="placement.claimCollection()"
-        >领取图鉴奖励
-      </IonButton>
-      <article v-for="entry in encyclopedia.data.value" :key="entry.species" class="row">
-        <div class="row-title">
-          <strong>{{ entry.name }}</strong><small>{{ entry.element }}</small>
-        </div>
-        <p>{{ entry.collected ? `已收集 · 持有 ${entry.owned}` : '尚未收集' }}</p>
-        <label
-          ><input
-            v-model="comparedSpecies"
-            type="checkbox"
-            :value="entry.species"
-            :disabled="comparedSpecies.length >= 4 && !comparedSpecies.includes(entry.species)"
-          />对比{{ entry.name }}</label
+      <div class="encyclopedia-summary">
+        <strong
+          >已收集 {{ encyclopedia.data.value?.filter((entry) => entry.collected).length ?? 0 }} /
+          {{ encyclopedia.data.value?.length ?? 0 }}</strong
         >
-        <p v-if="entry.rewarded">首次收集奖励已领取</p>
-        <details>
-          <summary>图鉴介绍</summary>
-          <p>{{ entry.description }}</p>
-        </details>
-        <p v-for="ability in entry.abilities" :key="ability.slot">
-          {{ ability.slot === 'H' ? '隐藏' : '普通' }}：{{ ability.name }}
-          <ContentLink kind="ability" :code="ability.name" name="查看特性效果" />
-        </p>
-      </article>
+        <IonButton
+          v-if="encyclopedia.data.value?.some((entry) => entry.collected && !entry.rewarded)"
+          :disabled="placement.busy.value"
+          fill="clear"
+          size="small"
+          @click="placement.claimCollection()"
+          >领取可用奖励</IonButton
+        >
+      </div>
+      <div class="encyclopedia-filters">
+        <label class="form-field">搜索<input v-model="search" placeholder="搜索幻兽名称" /></label>
+        <label class="form-field"
+          >元素<select v-model="elementFilter">
+            <option value="ALL">全部元素</option>
+            <option v-for="element in elements" :key="element" :value="element">{{ element }}</option>
+          </select></label
+        >
+        <label class="form-field"
+          >状态<select v-model="collectionFilter">
+            <option value="ALL">全部状态</option>
+            <option value="COLLECTED">已收集</option>
+            <option value="MISSING">未收集</option>
+          </select></label
+        >
+      </div>
+      <p v-if="!filteredEntries.length" class="empty">没有符合条件的幻兽。</p>
+      <IonButton v-if="compared.length" fill="outline" @click="comparisonOpen = true"
+        >查看七维对比（{{ compared.length }}）</IonButton
+      >
+      <button
+        v-for="entry in filteredEntries"
+        :key="entry.species"
+        class="encyclopedia-card"
+        @click="selectedEntry = entry"
+      >
+        <CreaturePortrait :source="entry.image" :name="entry.name" />
+        <span
+          ><strong>{{ entry.name }}</strong
+          ><small
+            >{{ entry.element }} · {{ entry.collected ? `已收集 · 持有 ${entry.owned}` : '尚未收集' }}</small
+          ></span
+        >
+        <IonIcon :icon="chevronForwardOutline" />
+      </button>
+      <AppSheet v-model="selectedOpen" :title="selectedEntry?.name ?? '幻兽详情'">
+        <template v-if="selectedEntry">
+          <CreaturePortrait :source="selectedEntry.image" :name="selectedEntry.name" />
+          <p>
+            {{ selectedEntry.element }} ·
+            {{ selectedEntry.collected ? `图鉴已解锁 · 持有 ${selectedEntry.owned} 只` : '尚未解锁' }}
+          </p>
+          <p>{{ selectedEntry.description }}</p>
+          <h3>特性</h3>
+          <p v-for="ability in selectedEntry.abilities" :key="ability.slot">
+            {{ ability.slot === 'H' ? '隐藏' : '普通' }}：{{ ability.name }}
+            <ContentLink kind="ability" :code="ability.name" name="查看详情" />
+          </p>
+          <IonButton
+            :disabled="comparedSpecies.length >= 4 && !comparedSpecies.includes(selectedEntry.species)"
+            fill="outline"
+            @click="
+              comparedSpecies = comparedSpecies.includes(selectedEntry.species)
+                ? comparedSpecies.filter((species) => species !== selectedEntry!.species)
+                : [...comparedSpecies, selectedEntry!.species]
+            "
+          >
+            {{ comparedSpecies.includes(selectedEntry.species) ? '移出对比' : '加入对比' }}
+          </IonButton>
+        </template>
+      </AppSheet>
+      <AppSheet v-model="comparisonOpen" title="七维对比">
+        <p>统一按 50 级成长公式计算，不计特性、技能、装备和战斗状态。</p>
+        <div class="comparison-scroll">
+          <table aria-label="50级幻兽七维对比">
+            <tbody>
+              <tr v-for="dimension in comparisonDimensions" :key="dimension.key">
+                <th>{{ dimension.name }}</th>
+                <td v-for="entry in compared" :key="entry.species">
+                  {{ entry.name }} {{ entry.comparisonStats[dimension.key] }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </AppSheet>
     </template>
     <template v-else>
       <template v-if="tab === 'party'"
@@ -211,6 +281,61 @@ function confirmRelease() {
 .comparison-scroll table {
   width: 100%;
   border-collapse: collapse;
+}
+
+.encyclopedia-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.encyclopedia-filters {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.encyclopedia-filters .form-field {
+  margin: 0;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.encyclopedia-card {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  min-height: 72px;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--game-border);
+  background: transparent;
+  color: var(--ion-text-color);
+  text-align: left;
+}
+
+.encyclopedia-card span {
+  flex: 1;
+  min-width: 0;
+}
+
+.encyclopedia-card small {
+  display: block;
+  margin-top: 5px;
+}
+
+@media (max-width: 360px) {
+  .encyclopedia-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .encyclopedia-filters .form-field:first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .comparison-scroll th,
