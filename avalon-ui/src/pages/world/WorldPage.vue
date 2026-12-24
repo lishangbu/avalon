@@ -336,7 +336,11 @@ async function start(id: string) {
           @busy="courseBusy = $event"
         />
         <div class="stack npc-services">
-          <IonButton v-if="hasService('RECOVERY') && lobby?.recovery" :disabled="busy" @click="battle.recover()"
+          <IonButton
+            v-if="hasService('RECOVERY') && lobby?.recovery"
+            :disabled="busy"
+            fill="outline"
+            @click="battle.recover()"
             >全队免费恢复</IonButton
           >
           <IonButton v-if="hasService('STORAGE')" fill="outline" @click="visitService('/companions')"
@@ -469,7 +473,8 @@ async function start(id: string) {
 }
 
 .npc-services ion-button {
-  --color: var(--game-health);
+  --color: var(--ion-text-color);
+  --border-color: var(--game-health);
 }
 
 .quest-marker {

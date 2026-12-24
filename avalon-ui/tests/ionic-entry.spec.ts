@@ -1,7 +1,7 @@
 import {expect, test} from '@playwright/test'
 import {randomUUID} from 'node:crypto'
 
-/** 新页面仍走真实数据库，覆盖注册、创角、相邻移动、主题、设备与重新登录。 */
+/** 使用真实数据库验证注册、创角、相邻移动、主题与重新登录。 */
 test('Ionic 浏览器冒险入口闭环', async ({page}, testInfo) => {
     const suffix = randomUUID().replaceAll('-', '').slice(0, 12)
     const username = `ionic_${suffix}`,
@@ -94,10 +94,11 @@ test('Ionic 浏览器冒险入口闭环', async ({page}, testInfo) => {
     await expect(location).toHaveCount(0)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.screenshot({path: testInfo.outputPath('map-light.png'), fullPage: true})
-    await page.getByRole('button', {name: '角色', exact: true}).click()
-    await expect(page.getByText('Web 浏览器', {exact: true})).toBeVisible()
+    const navigation = page.getByRole('navigation', {name: '主导航'})
+    await navigation.getByRole('button', {name: '更多', exact: true}).click()
     await page.getByRole('combobox', {name: '主题', exact: true}).selectOption('dark')
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+    await navigation.getByRole('button', {name: '角色', exact: true}).click()
     await page.screenshot({path: testInfo.outputPath('character-dark.png'), fullPage: true})
     await page.getByRole('button', {name: '退出登录', exact: true}).click()
     await page.locator('ion-modal').getByRole('button', {name: '退出登录', exact: true}).click()

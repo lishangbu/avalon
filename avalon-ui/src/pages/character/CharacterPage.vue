@@ -1,13 +1,12 @@
 <script lang="ts" setup>
 import ContentLink from '@/features/content/ContentLink.vue'
-/** 角色页展示服务器档案；主题独立于会话保存，退出账号不会重置设备偏好。 */
+/** 角色页展示服务器档案。 */
 import {ref} from 'vue'
 import {useRouter} from 'vue-router'
 import {IonButton} from '@ionic/vue'
 import AppPage from '@/shared/ui/AppPage.vue'
 import AppSheet from '@/shared/ui/AppSheet.vue'
 import AppNotice from '@/shared/ui/AppNotice.vue'
-import {theme} from '@/app/theme'
 import {useWorld} from '@/features/world/queries'
 import {signOut} from '@/features/auth/api'
 import {useAction} from '@/shared/useAction'
@@ -66,14 +65,6 @@ const logoutOpen = ref(false)
         </article>
       </section>
     </template>
-    <h2>外观</h2>
-    <label class="form-field" for="theme"
-      >主题<select id="theme" v-model="theme">
-        <option value="system">跟随系统</option>
-        <option value="light">浅色</option>
-        <option value="dark">深色</option>
-      </select></label
-    >
     <IonButton
       :disabled="busy"
       class="equipment-link"
