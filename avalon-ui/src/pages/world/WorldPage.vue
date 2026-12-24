@@ -301,7 +301,7 @@ async function start(id: string) {
           @click="retryAcceptance"
           >重试接取</IonButton
         >
-        <p class="muted">{{ selectedNpc.role }}</p>
+        <p class="npc-role">{{ selectedNpc.role }}</p>
         <p class="npc-description">{{ selectedNpc.description }}</p>
         <p class="npc-greeting">“{{ selectedNpc.greeting }}”</p>
         <QuestActions
@@ -443,6 +443,33 @@ async function start(id: string) {
 
 .npc-description {
   margin: 8px 0;
+  color: var(--game-muted);
+}
+
+.npc-role {
+  display: inline-block;
+  margin: 4px 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--game-tint);
+  color: var(--ion-color-primary);
+  font-size: 13px;
+}
+
+.npc-greeting {
+  padding: 10px 12px;
+  border-left: 3px solid var(--game-gold);
+  background: color-mix(in srgb, var(--game-gold) 12%, var(--game-surface));
+  color: var(--game-gold);
+}
+
+.npc-services {
+  padding-top: 12px;
+  border-top: 1px solid var(--game-border);
+}
+
+.npc-services ion-button {
+  --color: var(--game-health);
 }
 
 .quest-marker {

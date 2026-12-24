@@ -48,7 +48,7 @@ const rewards = useQuery({
   display: flex;
   align-items: center;
   gap: 4px;
-  color: var(--game-muted);
+  color: var(--game-gold);
   font-size: 13px;
 }
 </style>

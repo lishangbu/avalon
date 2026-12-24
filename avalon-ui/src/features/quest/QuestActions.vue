@@ -23,6 +23,13 @@ function status(action: QuestAction) {
   if (action.acceptRequired) return '条件不足'
   return action.interactable ? '可操作' : '暂不可操作'
 }
+
+function statusClass(action: QuestAction) {
+  if (action.accepted && action.interactable) return 'ready'
+  if (action.accepted) return 'active'
+  if (action.acceptRequired && !action.acceptAvailable) return 'blocked'
+  return 'available'
+}
 </script>
 
 <template>
@@ -43,7 +50,9 @@ function status(action: QuestAction) {
       </h3>
       <div v-for="action in items" :key="action.id" class="row quest-card">
         <div class="row-title">
-          <strong>{{ action.title }}</strong><span class="quest-status">{{ status(action) }}</span>
+          <strong>{{ action.title }}</strong><span class="quest-status" :class="statusClass(action)">{{
+            status(action)
+          }}</span>
         </div>
         <p v-if="action.guide">{{ action.guide }}</p>
         <p v-if="action.accepted && !action.interactable" class="muted">已接取，完成任务要求后回来交付。</p>
@@ -77,9 +86,21 @@ function status(action: QuestAction) {
 }
 
 .quest-status {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--game-tint);
   color: var(--ion-color-primary);
   font-size: 12px;
   white-space: nowrap;
+}
+.quest-status.ready {
+  color: var(--game-gold);
+}
+.quest-status.active {
+  color: var(--ion-color-primary);
+}
+.quest-status.blocked {
+  color: var(--game-muted);
 }
 
 .quest-action {
